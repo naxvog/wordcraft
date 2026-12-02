@@ -608,5 +608,280 @@
 "n": 7179,
 "title": "Rulers: use the productivity component set",
 "state": "MERGED"
+},
+{
+"n": 2011,
+"title": "Design: apply paragraph spacing presets to built-in styles (#1913)",
+"state": "MERGED"
+},
+{
+"n": 2186,
+"title": "Right-to-left text: Latin text keeps its digits, spaces and punctuation in order (#2150)",
+"state": "MERGED"
+},
+{
+"n": 2457,
+"title": "fix(ui): AutoSave writes off the UI thread, so typing never waits for the disk",
+"state": "CLOSED"
+},
+{
+"n": 2468,
+"title": "perf(layout): cache the keep-with-next lookahead shape through the paragraph cache",
+"state": "CLOSED"
+},
+{
+"n": 2944,
+"title": "Preserve DOCX field instructions and correct math/TOC layout",
+"state": "DELETED"
+},
+{
+"n": 3228,
+"title": "TOC: leave the caret after the table, not inside its own title",
+"state": "MERGED"
+},
+{
+"n": 3513,
+"title": "fix(engine): support quoted literals and preserve bare 'a' in date pictures",
+"state": "MERGED"
+},
+{
+"n": 3832,
+"title": "Layout: a paragraph kept with a table needs its header rows and the start of its first row",
+"state": "MERGED"
+},
+{
+"n": 3834,
+"title": "Layout: a paragraph kept with a table counts its space after",
+"state": "MERGED"
+},
+{
+"n": 3925,
+"title": "#3639: Header and footer commands change the section of the header the caret is in",
+"state": "MERGED"
+},
+{
+"n": 3972,
+"title": "Reconcile inline objects with U+FFFC markers on .json open",
+"state": "MERGED"
+},
+{
+"n": 4055,
+"title": "Mail merge: a recipient list over what it keeps is refused while it is read",
+"state": "MERGED"
+},
+{
+"n": 4169,
+"title": "Equations: Left and Right step into an equation next to the caret, as in Word",
+"state": "MERGED"
+},
+{
+"n": 4188,
+"title": "A selected picture survives Enter and breaks (#4126)",
+"state": "MERGED"
+},
+{
+"n": 4266,
+"title": "#4190: read text languages from .doc and RTF files",
+"state": "CLOSED"
+},
+{
+"n": 4436,
+"title": "Layout: a picture alone in multiple spacing fits at the page foot by itself; a list label adds no leading below it",
+"state": "MERGED"
+},
+{
+"n": 4640,
+"title": "Index numbering definition lookups (#3615)",
+"state": "MERGED"
+},
+{
+"n": 4675,
+"title": "Thai proofing: spelling, suggestions and line breaking (kham-core)",
+"state": "CLOSED"
+},
+{
+"n": 4823,
+"title": "PDF: reuse paragraph-prefix lookups for figure tags (#3614)",
+"state": "MERGED"
+},
+{
+"n": 5274,
+"title": "Proofing: detect the language of Latin and Cyrillic text on typing, paste and open (#3353)",
+"state": "CLOSED"
+},
+{
+"n": 5447,
+"title": "Pictures: an inserted or pasted picture fits the table cell, column or section it goes in (#5428)",
+"state": "CLOSED"
+},
+{
+"n": 5505,
+"title": "Compare: mark a whole inserted/deleted paragraph's mark (paragraphs half of #3750)",
+"state": "MERGED"
+},
+{
+"n": 5735,
+"title": "Watermark: picture watermarks and transparency (#3001)",
+"state": "CLOSED"
+},
+{
+"n": 5870,
+"title": "Compare: diff footnote and endnote content (#5842)",
+"state": "MERGED"
+},
+{
+"n": 5887,
+"title": "Layout: a justified line with a tab shrinks the spaces after its last tab (#5847)",
+"state": "MERGED"
+},
+{
+"n": 6170,
+"title": "DOCX: a HYPERLINK field with no result stays a field when the file is read",
+"state": "CLOSED"
+},
+{
+"n": 6186,
+"title": "Paragraph dialog: indents in points win over indents in characters",
+"state": "CLOSED"
+},
+{
+"n": 6370,
+"title": "#6326: text typed into an inserted table row keeps the row's font",
+"state": "CLOSED"
+},
+{
+"n": 6381,
+"title": "#6013: a new table's cells are in the language of the text it is inserted in",
+"state": "CLOSED"
+},
+{
+"n": 6395,
+"title": "#5534: floating pictures are drawn over the shading of the paragraphs below them",
+"state": "CLOSED"
+},
+{
+"n": 6442,
+"title": "fix: save existing files on KIO/OneDrive in safe_save",
+"state": "CLOSED"
+},
+{
+"n": 6487,
+"title": "Layout: the underline and selection over hanging spaces stop at the margin (#6434)",
+"state": "CLOSED"
+},
+{
+"n": 6511,
+"title": "#5947: a paragraph style resets direct formatting as Word does",
+"state": "CLOSED"
+},
+{
+"n": 6523,
+"title": "Layout: page-anchored frames in a table cell stay in the cell",
+"state": "MERGED"
+},
+{
+"n": 6529,
+"title": "Layout: turned text in a merged cell wraps to its rows' minimum height",
+"state": "MERGED"
+},
+{
+"n": 6699,
+"title": "M7: explain the one-based sheet selector requirement",
+"state": "CLOSED"
+},
+{
+"n": 6701,
+"title": "M6: describe accepted page layout command inputs",
+"state": "CLOSED"
+},
+{
+"n": 6772,
+"title": "Shapes: a thick line's stroke ends inside its arrowheads (#6767)",
+"state": "MERGED"
+},
+{
+"n": 6802,
+"title": "M14: list null among supported spreadsheet cell values",
+"state": "CLOSED"
+},
+{
+"n": 6812,
+"title": "M14: explain rejected custom table separators",
+"state": "CLOSED"
+},
+{
+"n": 6814,
+"title": "M14: trim author whitespace exposed by removed controls",
+"state": "CLOSED"
+},
+{
+"n": 6825,
+"title": "M14: prevent selection occurrence wrap on 32-bit targets",
+"state": "CLOSED"
+},
+{
+"n": 6876,
+"title": "#6851: tracked changes are dated in local time, as Word reads w:date",
+"state": "MERGED"
+},
+{
+"n": 6903,
+"title": "Pictures: an inserted or pasted picture fits the table cell, column or section it goes in (#5428) (#5447)",
+"state": "MERGED"
+},
+{
+"n": 7027,
+"title": "M14: accept fullwidth signs in measurements",
+"state": "CLOSED"
+},
+{
+"n": 7030,
+"title": "M14: preserve saturation in point-to-twip conversion",
+"state": "CLOSED"
+},
+{
+"n": 7088,
+"title": "M14: keep locale category fallbacks independent",
+"state": "CLOSED"
+},
+{
+"n": 7091,
+"title": "Integrate shared absolute animation configuration roots",
+"state": "CLOSED"
+},
+{
+"n": 7093,
+"title": "Keep font discovery paths absolute",
+"state": "CLOSED"
+},
+{
+"n": 7240,
+"title": "M14: reject unknown style sets before changing the document",
+"state": "CLOSED"
+},
+{
+"n": 7245,
+"title": "fix(engine): reject blank session Quick Parts names",
+"state": "CLOSED"
+},
+{
+"n": 7254,
+"title": "M14: keep the detection preference when proofing validation fails",
+"state": "CLOSED"
+},
+{
+"n": 7258,
+"title": "fix(mailings): reject blank recipient searches",
+"state": "CLOSED"
+},
+{
+"n": 7260,
+"title": "fix(region): treat suffixed C and POSIX locales as unset",
+"state": "CLOSED"
+},
+{
+"n": 7836,
+"title": "#7818: Review \u203a Delete: Delete All Comments in Document and Delete All Resolved Comments",
+"state": "MERGED"
 }
 ]

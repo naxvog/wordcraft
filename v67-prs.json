@@ -8,9 +8,7 @@
 "mine": true,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 2552,
@@ -21,9 +19,7 @@
 "mine": true,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 3823,
@@ -34,9 +30,7 @@
 "mine": true,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 4635,
@@ -113,9 +107,7 @@
 "mine": true,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 5455,
@@ -126,9 +118,7 @@
 "mine": true,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 5457,
@@ -150,9 +140,7 @@
 "mine": true,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 6003,
@@ -163,9 +151,7 @@
 "mine": true,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 108,
@@ -955,9 +941,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 1588,
@@ -1608,11 +1592,12 @@
 "draft": false,
 "head": "527fa3a5636f19e8e82e1234ab2fd949de92bccb",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/cmd/edit.rs",
+"crates/engine/src/cmd/paste.rs"
+],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 2057,
@@ -2016,6 +2001,7 @@
 "crates/engine/src/cmd/para.rs",
 "crates/engine/src/cmd/paste.rs",
 "crates/engine/src/cmd/text/delete.rs",
+"crates/engine/src/cmd/tools/specs.rs",
 "crates/layout/src/flow.rs",
 "crates/layout/src/pass.rs"
 ],
@@ -2755,9 +2741,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 2508,
@@ -4422,9 +4406,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 3465,
@@ -4446,9 +4428,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 3473,
@@ -4987,9 +4967,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 3884,
@@ -5063,9 +5041,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 4045,
@@ -5150,9 +5126,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 4136,
@@ -5372,9 +5346,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 4338,
@@ -5399,9 +5371,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 4342,
@@ -6097,7 +6067,8 @@
 "mine": false,
 "conflicts": [
 "crates/doc/src/resolve.rs",
-"crates/fonts/src/fontdb/fallback.rs"
+"crates/fonts/src/fontdb/fallback.rs",
+"crates/layout/src/para.rs"
 ],
 "render": true,
 "stale": []
@@ -6955,9 +6926,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 4905,
@@ -7128,9 +7097,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 5003,
@@ -7141,9 +7108,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 5004,
@@ -7154,9 +7119,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 5005,
@@ -7303,9 +7266,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 5061,
@@ -7315,6 +7276,7 @@
 "head": "fd694a06b7a66d14c073c4854cb9a04377e31d3d",
 "mine": false,
 "conflicts": [
+"crates/engine/src/cmd/paste.rs",
 "crates/engine/src/cmd/text/delete.rs",
 "crates/engine/src/session/query.rs",
 "crates/engine/src/session/run.rs"
@@ -8549,11 +8511,12 @@
 "draft": false,
 "head": "a874fc801674cf3accba65ef52b3e9eeea50d664",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/doc/src/document.rs",
+"crates/doc/src/lib.rs"
+],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 5483,
@@ -9227,9 +9190,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 5864,
@@ -9406,15 +9367,9 @@
 "title": "docx, engine: preserve and resolve row/cell ins/del and tblPrExChange revisions",
 "author": "neilcawse",
 "draft": false,
-"head": "53a1b5d056b49192664df93866f823b947f6725b",
+"head": "c0d04e7225d64b4d71fa2d31b40915a0ca0e054d",
 "mine": false,
-"conflicts": [
-"crates/doc/src/edit.rs",
-"crates/doc/src/table.rs",
-"crates/engine/src/cmd/fmt_revisions.rs",
-"crates/engine/src/cmd/review/changes.rs",
-"crates/engine/src/cmd/tools/compare.rs"
-],
+"conflicts": [],
 "render": false,
 "stale": [
 "new commits"
@@ -9552,7 +9507,7 @@
 "title": "Draw: Action Pen natural gestures \u2014 circle to select, cross out to delete, join/split, caret insert, new line (#5984)",
 "author": "alosslessdev",
 "draft": false,
-"head": "b07946e2df1dcb5af4efe4e147980cdcad5691b3",
+"head": "93e86c0182371e721267e24688030049d771fe67",
 "mine": false,
 "conflicts": [],
 "render": false,
@@ -9804,9 +9759,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 6127,
@@ -10097,9 +10050,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 6220,
@@ -10411,7 +10362,8 @@
 "mine": false,
 "conflicts": [
 "crates/doc/src/edit.rs",
-"crates/engine/src/cmd/column.rs"
+"crates/engine/src/cmd/column.rs",
+"crates/engine/src/cmd/tools/actions.rs"
 ],
 "render": false,
 "stale": []
@@ -10520,9 +10472,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 6425,
@@ -10580,11 +10530,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits",
-"measured with its own craft-libs pins",
-"main changed lib.rs, table.rs"
-]
+"stale": []
 },
 {
 "n": 6474,
@@ -11185,7 +11131,9 @@
 "draft": false,
 "head": "e560f620a8dedcbb9e01d13468df0b2d51620c63",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/cmd/paste.rs"
+],
 "render": false,
 "stale": []
 },
@@ -12374,13 +12322,9 @@
 "title": "fix(layout,fonts,engine): skip oversized table headers, clamp modern wrapping floats, clip fixed-table images, and align Verdana/Roboto metrics",
 "author": "neilcawse",
 "draft": false,
-"head": "762029bc0d86b24963fb2dc3b95dba3057a35de0",
+"head": "b691d609d01aa08a4ee8edd5170efcb5002c039c",
 "mine": false,
-"conflicts": [
-"crates/engine/src/cmd/objects/group.rs",
-"crates/fonts/src/word.rs",
-"crates/layout/src/floats.rs"
-],
+"conflicts": [],
 "render": true,
 "stale": []
 },
@@ -12450,9 +12394,11 @@
 "mine": false,
 "conflicts": [
 "Cargo.lock",
+"crates/doc/src/edit.rs",
 "crates/doc/src/para/inline_object.rs",
 "crates/doc/src/props/char_props.rs",
-"crates/engine/src/cmd/column.rs"
+"crates/engine/src/cmd/column.rs",
+"crates/engine/src/cmd/tools/actions.rs"
 ],
 "render": true,
 "stale": []
@@ -12466,9 +12412,11 @@
 "mine": false,
 "conflicts": [
 "Cargo.lock",
+"crates/doc/src/edit.rs",
 "crates/doc/src/para/inline_object.rs",
 "crates/doc/src/props/char_props.rs",
-"crates/engine/src/cmd/column.rs"
+"crates/engine/src/cmd/column.rs",
+"crates/engine/src/cmd/tools/actions.rs"
 ],
 "render": true,
 "stale": []
@@ -12482,9 +12430,11 @@
 "mine": false,
 "conflicts": [
 "Cargo.lock",
+"crates/doc/src/edit.rs",
 "crates/doc/src/para/inline_object.rs",
 "crates/doc/src/props/char_props.rs",
-"crates/engine/src/cmd/column.rs"
+"crates/engine/src/cmd/column.rs",
+"crates/engine/src/cmd/tools/actions.rs"
 ],
 "render": true,
 "stale": []
@@ -12498,9 +12448,11 @@
 "mine": false,
 "conflicts": [
 "Cargo.lock",
+"crates/doc/src/edit.rs",
 "crates/doc/src/para/inline_object.rs",
 "crates/doc/src/props/char_props.rs",
 "crates/engine/src/cmd/column.rs",
+"crates/engine/src/cmd/tools/actions.rs",
 "crates/layout/src/flow.rs",
 "crates/layout/src/para/lines.rs"
 ],
@@ -12512,11 +12464,9 @@
 "title": "Fix automatic text and border contrast against dark page, cell, paragraph, and box backgrounds",
 "author": "neilcawse",
 "draft": false,
-"head": "06e302266a5ce3de87ca95a84028747e20fb4fea",
+"head": "e6a4518607f28123fc208d4810945dea4ec2936e",
 "mine": false,
-"conflicts": [
-"crates/layout/src/lib.rs"
-],
+"conflicts": [],
 "render": true,
 "stale": []
 },
@@ -12736,11 +12686,13 @@
 "title": "Compare: content in an SDT wrapped inside a text run is no longer lost (#6291)",
 "author": "reubgr",
 "draft": false,
-"head": "5726b9a6d74bb98db8cc122547f533d96ebdd672",
+"head": "69fcded6bf1deb294794274138860a79c6ae6d52",
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": []
+"stale": [
+"new commits"
+]
 },
 {
 "n": 8123,
@@ -12796,6 +12748,7 @@
 "head": "cc509a0dbe2576bcd64a90973f9eaf172efeb913",
 "mine": false,
 "conflicts": [
+"crates/doc/src/edit.rs",
 "crates/engine/src/cmd.rs",
 "crates/engine/src/cmd/review/changes.rs"
 ],
@@ -12964,7 +12917,7 @@
 "title": "Office add-ins: strict manifests, per-action permissions, pane trust, sync timeout (stacked on #2586)",
 "author": "alosslessdev",
 "draft": false,
-"head": "64fd3bc6b445273b649a1225082303fbe35714eb",
+"head": "a7172517a835c2d04a6c2cb3ecfac4a02c064b35",
 "mine": false,
 "conflicts": [],
 "render": true,
@@ -13044,7 +12997,10 @@
 "head": "7fca496215787714cae51a3bedcc1da6b04c4558",
 "mine": false,
 "conflicts": [
-"crates/doc/src/edit.rs"
+"crates/doc/src/edit.rs",
+"crates/engine/src/cmd/column.rs",
+"crates/engine/src/cmd/tools/actions.rs",
+"crates/engine/src/cmd/tools/compare.rs"
 ],
 "render": false,
 "stale": []
@@ -13222,7 +13178,8 @@
 "head": "be2e9accf84ac577065a8b693ad56b574de1104f",
 "mine": false,
 "conflicts": [
-"crates/fonts/src/word.rs"
+"crates/fonts/src/word.rs",
+"crates/layout/src/para/builder.rs"
 ],
 "render": true,
 "stale": []
@@ -13274,6 +13231,7 @@
 "head": "aad7d5df843ec571dcb9b455200a875a8b69e836",
 "mine": false,
 "conflicts": [
+"crates/layout/src/para.rs",
 "crates/layout/src/para/builder.rs"
 ],
 "render": true,
@@ -13831,29 +13789,40 @@
 "title": "Share the drawn object size lookup",
 "author": "yoriswind",
 "draft": false,
-"head": "f9671dc57a02d899c5bc8a33ce43726c1fc6cd1d",
+"head": "3a090e7b302ae16975f44ea4022208b1d158c252",
 "mine": false,
 "conflicts": [],
 "render": false,
 "stale": []
 },
 {
-"n": 9982,
-"title": "Keep graphic combining marks with their bases",
+"n": 9985,
+"title": "Reuse text box anchor lookups within a ribbon pass",
 "author": "yoriswind",
 "draft": false,
-"head": "6fb4d009ac1436c30f3f8c53141398f090a35d62",
+"head": "4b299fcd78f99e3bed7bf69fed772ef08ec54e1e",
 "mine": false,
 "conflicts": [],
-"render": true,
+"render": false,
 "stale": []
 },
 {
-"n": 9983,
-"title": "Keep only visible source emphasis in Merge Formatting",
+"n": 9988,
+"title": "Omit spelled-out list numbers past 999999",
 "author": "yoriswind",
 "draft": false,
-"head": "808a8f9032954c1596ee3831d5c06bc77e0f995c",
+"head": "a32eb9b095ce09f9a4949abbf63493a9783d869d",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 9992,
+"title": "Integration batch integration-wordcraft-20261207-13",
+"author": "autocraft-bot",
+"draft": false,
+"head": "3abcdfe227f6afbd830caeacc8a5ce9f4f003be4",
 "mine": false,
 "conflicts": [],
 "render": false,

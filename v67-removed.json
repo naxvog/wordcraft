@@ -1313,5 +1313,15 @@
 "n": 8333,
 "title": "#8332: a failed command between a tracked cut and its paste leaves the move",
 "state": "MERGED"
+},
+{
+"n": 9982,
+"title": "Keep graphic combining marks with their bases",
+"state": "MERGED"
+},
+{
+"n": 9983,
+"title": "Keep only visible source emphasis in Merge Formatting",
+"state": "MERGED"
 }
 ]

@@ -1,11 +1,11 @@
 This issue tracks how close WordCraft's DOCX → PDF output is to Word's, measured with the
 [docxide-pdf](https://github.com/sverrejb/docxide-pdf) test suite, and what each open PR that touches layout,
-rendering, fonts, DOCX reading or PDF export does to that score. It's regenerated as benches finish; last updated 2026-12-07 06:11 UTC.
+rendering, fonts, DOCX reading or PDF export does to that score. It's regenerated as benches finish; last updated 2026-12-07 06:53 UTC.
 
 ## Summary for reviewers
 
-`main` 5197a76d8 scores **75.22** SSIM against Word's PDFs; docxide-pdf, in the same setup, scores 88.84
-(13.6 points ahead). That's with every craft-libs crate at craft-libs `main` 8669e71d5, as for every PR below;
+`main` 3248ef926 scores **75.22** SSIM against Word's PDFs; docxide-pdf, in the same setup, scores 88.84
+(13.6 points ahead). That's with every craft-libs crate at craft-libs `main` cb4cc19f2, as for every PR below;
 with the craft-libs versions `main` pins it scores 75.22, so +0.00 waits in craft-libs
 for a PR that updates the pins. Merging the 11 PRs below, in this order, gives **76.49 (+1.27)**,
 measured on one branch with all of them merged (see *Combined branch*).
@@ -84,7 +84,7 @@ These raised the score when they were benched, but now conflict with `main` in c
 | #2533 | finwarman | Fit floating text box frames to their content | **+0.001** | 1↑ 0↓ | – | ✅ | changes requested | +1742 −34 | `8073a9009` on `9a6d89420`, 21 d ago |
 | #6622 | Menonro | Layout: the spaces before a justified line's first character don't shrink and give no room for it (#6621) | **+0.001** | 1↑ 0↓ | – | ✅ | – | +76 −15 | `fc0439eda` on `5ac7c9664`, 21 d ago |
 
-**Coverage:** 246 PRs benched (84 change the score), 70 of them stale; 5 queued for the
+**Coverage:** 252 PRs benched (86 change the score), 70 of them stale; 0 queued for the
 next round; 616 conflict with `main`.
 
 <details><summary><b>How it's measured</b></summary>
@@ -120,14 +120,14 @@ next round; 616 conflict with `main`.
   not installed, so WordCraft draws those documents in metric-compatible substitutes (Carlito, Caladea, …) while
   Word's references use the originals. docxide-pdf runs in the same container without its private font set.
 
-| `main` 5197a76d8 | SSIM | Jaccard | Pages matching | Line match |
+| `main` 3248ef926 | SSIM | Jaccard | Pages matching | Line match |
 |---|---|---|---|---|
 | WordCraft | 75.22 | 57.28 | 1189/1220 | 93.7 |
 | docxide-pdf (for reference) | 88.84 | 79.41 | 1203/1220 | 95.2 |
 
 </details>
 
-<details><summary><b>Every PR that changes the score (84)</b></summary>
+<details><summary><b>Every PR that changes the score (86)</b></summary>
 
 Sorted by SSIM change. The sum of these rows is not what all of them together would give: several touch the
 same fixtures (see *Combined branch*).
@@ -173,6 +173,7 @@ same fixtures (see *Combined branch*).
 | #6509 | Menonro | Layout: a word stays on its line only if it is no more than a thousandth of a point too wide (#6508) | +0.002 | +0.003 | +0 | 4 (2↑ 1↓) | squeeze-threshold-after-space +2.0, lithuanian_public_information_law +1.1 | case61 -0.8 | `4cfe9ffd1` on `a46af76c7`, 10 d ago |
 | #6620 | Menonro | Layout: the text after a centre tab stays within its line (#6619) | +0.002 | +0.002 | +0 | 4 (3↑ 1↓) | clean_energy_regulator_act +1.3, western_australia_owner_drivers_act +1.2, wa_child_services_regulations +0.9 | carbon_farming_initiative_rule -1.3 | `4b79e28d8` on `c6c2a816e`, 15 d ago |
 | #2645 | OPUZZLES | #2532: keep imported picture soft edges | +0.002 | +0.003 | +0 | 1 (1↑ 0↓) | case57 +1.9 | – | `4cc7f8420` on `58cc5b81e`, 5 d ago |
+| #7928 | neilcawse | Fix automatic text and border contrast against dark page, cell, paragraph, and box backgrounds | +0.001 | +0.000 | +0 | 2 (1↑ 0↓) | radiographer_interventional_job_desc +1.9 | – | `e6a451860` on `cb4cc19f2`, today |
 | #3588 | dpkruse | #3585: automatic text is white on dark cell and paragraph shading | +0.001 | +0.000 | +0 | 2 (1↑ 0↓) | radiographer_interventional_job_desc +1.8 | – | `739f2962d` on `d6b5b16bb`, 19 d ago ⚠ stale: new commits |
 | #2488 | Nghiathan13 | Layout: In Front of Text objects draw over the whole page's text (#1993) | +0.001 | +0.002 | +0 | 5 (2↑ 0↓) | through-picture-columns +0.7, text-box-story-pictures +0.6 | – | `d69845dfd` on `129230011`, 18 d ago |
 | #6526 | finwarman | Layout: behind-text objects in table cells paint by z-order | +0.001 | +0.002 | +0 | 1 (1↑ 0↓) | behind-text-layer +1.5 | – | `0ec8f9a60` on `5ac7c9664`, 21 d ago ⚠ stale: new commits |
@@ -214,33 +215,34 @@ same fixtures (see *Combined branch*).
 | #6219 | pakiat | Paragraph defaults: a file without w:pPrDefault gets Word's 8 pt after | -0.017 | -0.009 | +0 | 1 (0↑ 1↓) | – | tabbed_cjk_justify -21.1 | `7a7522d7f` on `8669e71d5`, today |
 | #7007 | kevinj24fr | Layout: a justified line takes one more word by a share that depends on its spaces | -0.019 | -0.016 | +0 | 7 (3↑ 3↓) | squeeze-lead-space +21.7, squeeze-threshold-after-hyphen +3.5, squeeze-threshold-after-space +1.8 | czech_village_budget_commentary -43.9, ul-trail-space-runs -3.7, squeeze-keep-slack -2.5 | `605514ad2` on `c6c2a816e`, 15 d ago ⚠ stale: new commits |
 | #7917 | voidm4p | Fonts: line metrics follow Windows rules on every platform, and Office cloud fonts are found | -0.020 | -0.007 | +0 | 3 (2↑ 1↓) | environmental_law_clinic_china +2.1, multi_font +0.8 | slovak_constitution_amendment_check -27.2 | `6a6307ac9` on `8669e71d5`, today |
+| #7769 | neilcawse | fix(layout,fonts,engine): skip oversized table headers, clamp modern wrapping floats, clip fixed-table images, and align Verdana/Roboto metrics | -0.029 | -0.011 | +0 | 2 (0↑ 1↓) | – | nested-table-picture-width -35.4 | `b691d609d` on `cb4cc19f2`, today |
 | #4066 | jpc7k1 | Layout: keep with next splits the kept paragraph on the Mac, its last lines going over (#3850) | -0.029 | -0.024 | +0 | 2 (1↑ 1↓) | uk_commercial_lease_template +1.6 | feminist_voice_dissertation -37.5 | `d85a05224` on `a46af76c7`, 10 d ago |
 | #6795 | TheGalitube | Honor preferred cell widths with mismatched table grids | -0.058 | -0.046 | +0 | 34 (5↑ 21↓) | autofit-saved-grid-absolute-plain-address +32.5, autofit-saved-grid-absolute-nested-address +32.2, text-box-table-autofit-wide +16.1 (+2 more) | parish_housing_data_profile -35.5, italian_academic_cv_form -33.2, turkish_journal_article_template -17.7 (+18 more) | `2600ca092` on `58cc5b81e`, 5 d ago |
 | #6671 | Menonro | Layout: text set out of its table cell is cut off at the cell's edges (#6670) | -0.088 | +0.026 | +0 | 18 (9↑ 3↓) | cell-label-double-level-center-para-left-text0 +2.1, cell-label-narrow-20-level-center-para-left-text0 +1.7, cell-label-narrow-35-level-center-para-left-text0 +1.6 (+6 more) | case204 -42.5, case210 -42.5, nested-table-picture-width -35.4 | `66f4ab36c` on `c6c2a816e`, 15 d ago |
 | #2578 | finwarman | Reserve page-colour clearance in initial header stories | -0.100 | -0.079 | -1 | 2 (0↑ 2↓) | – | traditional_skills_job_form -65.9, czech_village_council_minutes_2025 -55.8 | `850a6ee11` on `58cc5b81e`, 5 d ago |
 
-**Benched, no change on the suite (162):** #3823, #6003, #1306, #1563, #1588, #1713, #1715, #2056, #2117, #2120, #2316, #2356, #2384, #2496, #2514, #2655, #2719, #2817, #2869, #3072, #3119, #3148, #3185, #3253, #3332, #3472, #3506, #3567, #3825, #3878, #3996, #4089, #4142, #4214, #4260, #4316, #4338, #4339, #4413, #4445, #4493, #4521, #4565, #4571, #4580, #4581, #4656, #4791, #4795, #4797, #4901, #4905, #4932, #5002, #5004, #5006, #5041, #5067, #5071, #5134, #5153, #5159, #5177, #5200, #5283, #5293, #5302, #5362, #5422, #5470, #5516, #5557, #5576, #5628, #5764, #5767, #5791, #5831, #5872, #5891, #5950, #5951, #5953, #5986, #5991, #6092, #6100, #6103, #6112, #6122, #6142, #6171, #6197, #6313, #6347, #6363, #6399, #6401, #6406, #6422, #6425, #6471, #6485, #6489, #6524, #6545, #6573, #6576, #6580, #6582, #6607, #6611, #6614, #6616, #6649, #6662, #6665, #6678, #6737, #6744, #6796, #6864, #6881, #6991, #7008, #7009, #7055, #7061, #7077, #7087, #7105, #7203, #7649, #7766, #7774, #7831, #8056, #8067, #8101, #8114, #8137, #8162, #8238, #8264, #8294, #8354, #8356, #8603, #8611, #8651, #8653, #8679, #8963, #8987, #8997, #9252, #9532, #9541, #9550, #9555, #9556, #9837. These may
+**Benched, no change on the suite (166):** #3823, #6003, #1306, #1563, #1588, #1713, #1715, #2056, #2117, #2120, #2316, #2356, #2384, #2496, #2514, #2655, #2719, #2817, #2869, #3072, #3119, #3148, #3185, #3253, #3332, #3472, #3506, #3567, #3825, #3878, #3996, #4089, #4142, #4214, #4260, #4316, #4338, #4339, #4413, #4445, #4493, #4521, #4565, #4571, #4580, #4581, #4656, #4791, #4795, #4797, #4901, #4905, #4932, #5002, #5004, #5006, #5041, #5067, #5071, #5134, #5153, #5159, #5177, #5200, #5283, #5293, #5302, #5362, #5422, #5470, #5516, #5557, #5576, #5628, #5764, #5767, #5791, #5831, #5872, #5891, #5950, #5951, #5953, #5986, #5991, #6092, #6100, #6103, #6112, #6122, #6142, #6171, #6197, #6313, #6347, #6363, #6399, #6401, #6406, #6422, #6425, #6471, #6485, #6489, #6524, #6545, #6573, #6576, #6580, #6582, #6607, #6611, #6614, #6616, #6649, #6662, #6665, #6678, #6737, #6744, #6796, #6864, #6881, #6991, #7008, #7009, #7055, #7061, #7077, #7087, #7105, #7203, #7649, #7766, #7774, #7831, #8056, #8067, #8101, #8114, #8137, #8162, #8238, #8264, #8294, #8297, #8354, #8356, #8603, #8611, #8651, #8653, #8679, #8963, #8987, #8997, #9252, #9532, #9541, #9550, #9555, #9556, #9837, #9888, #9952, #9958. These may
 still be right; the suite just has no document that exercises them.
 
 </details>
 
 ## Combined branch
 
-**Every PR with a positive score**: 11 PRs merged into `main` 8669e71d5 in this order, at these heads (merge commit `d8a4a71cc`, made in the bench job and not pushed): #5443 `869303eb0`, #5458 `b6b192db1`, #5439 `417337bb4`, #2552 `a00783f49`, #6632 `d71fd10fa`, #1172 `764530e39`, #6957 `010120fc3`, #6566 `d034736ce`, #2834 `c14375951`, #2674 `8812f4d7d`, #7442 `b31146a25`. Left out: code conflict with `main`: #2463, #2465, #2488, #2493, #2508, #2523, #2533, #2645, #3588, #3604, #4065, #4638, #4840, #5095, #5166, #5170, #5176, #5630, #5808, #6497, #6509, #6526, #6538, #6542, #6571, #6586, #6606, #6620, #6622, #6640, #6646, #6652, #6659, #6808, #7060; code conflict with PRs merged before it: #5455, #5457, #3462.
+**Every PR with a positive score**: 11 PRs merged into `main` cb4cc19f2 in this order, at these heads (merge commit `ee51b1e9c`, made in the bench job and not pushed): #5443 `869303eb0`, #5458 `b6b192db1`, #5439 `417337bb4`, #2552 `a00783f49`, #6632 `d71fd10fa`, #1172 `764530e39`, #6957 `010120fc3`, #6566 `d034736ce`, #2834 `c14375951`, #2674 `8812f4d7d`, #7442 `b31146a25`. Left out: code conflict with `main`: #2463, #2465, #2488, #2493, #2508, #2523, #2533, #2645, #3588, #3604, #4065, #4638, #4840, #5095, #5166, #5170, #5176, #5630, #5808, #6497, #6509, #6526, #6538, #6542, #6571, #6586, #6606, #6620, #6622, #6640, #6646, #6652, #6659, #6808, #7060; code conflict with PRs merged before it: #5455, #5457, #7928, #3462.
 
 | | SSIM | Jaccard | Pages matching | Line match |
 |---|---|---|---|---|
-| `main` 8669e71d5 | 75.22 | 57.28 | 1189/1220 | 93.7 |
+| `main` cb4cc19f2 | 75.22 | 57.28 | 1189/1220 | 93.7 |
 | combined | 76.49 (+1.268) | 58.75 (+1.474) | 1189/1220 (+0) | 93.7 (-0.00) |
 
 The merged PRs' individual SSIM changes add up to +1.277; the difference to the combined +1.268 is where
 they overlap or interact. 137 fixtures change (91↑ 16↓). Regressions over 0.5: slovak_pedagogical_practice_agreement -32.1, oahu_burial_council_minutes -14.1, nested-adjacent-negative-large-offset -10.5, czech_municipal_grant_form -8.5, nested-adjacent-negative-positive -7.8, text-box-table-autofit-wide -4.0, vml-textbox-fill-color -3.7, vml-textbox-fill-default -3.7 (+8 more).
 
-**The same without #2792**: 11 PRs merged into `main` 8669e71d5 in this order, at these heads (merge commit `821e4d4b3`, made in the bench job and not pushed): #5443 `869303eb0`, #5458 `b6b192db1`, #5439 `417337bb4`, #2552 `a00783f49`, #6632 `d71fd10fa`, #1172 `764530e39`, #6957 `010120fc3`, #6566 `d034736ce`, #2834 `c14375951`, #2674 `8812f4d7d`, #7442 `b31146a25`. Left out: code conflict with `main`: #2463, #2465, #2488, #2493, #2508, #2523, #2533, #2645, #3588, #3604, #4065, #4638, #4840, #5095, #5166, #5170, #5176, #5630, #5808, #6497, #6509, #6526, #6538, #6542, #6571, #6586, #6606, #6620, #6622, #6640, #6646, #6652, #6659, #6808, #7060; code conflict with PRs merged before it: #5455, #5457, #3462; left out on purpose: #2792.
+**The same without #2792**: 11 PRs merged into `main` cb4cc19f2 in this order, at these heads (merge commit `3dcca4ee1`, made in the bench job and not pushed): #5443 `869303eb0`, #5458 `b6b192db1`, #5439 `417337bb4`, #2552 `a00783f49`, #6632 `d71fd10fa`, #1172 `764530e39`, #6957 `010120fc3`, #6566 `d034736ce`, #2834 `c14375951`, #2674 `8812f4d7d`, #7442 `b31146a25`. Left out: code conflict with `main`: #2463, #2465, #2488, #2493, #2508, #2523, #2533, #2645, #3588, #3604, #4065, #4638, #4840, #5095, #5166, #5170, #5176, #5630, #5808, #6497, #6509, #6526, #6538, #6542, #6571, #6586, #6606, #6620, #6622, #6640, #6646, #6652, #6659, #6808, #7060; code conflict with PRs merged before it: #5455, #5457, #7928, #3462; left out on purpose: #2792.
 
 | | SSIM | Jaccard | Pages matching | Line match |
 |---|---|---|---|---|
-| `main` 8669e71d5 | 75.22 | 57.28 | 1189/1220 | 93.7 |
+| `main` cb4cc19f2 | 75.22 | 57.28 | 1189/1220 | 93.7 |
 | combined | 76.49 (+1.268) | 58.75 (+1.474) | 1189/1220 (+0) | 93.7 (-0.00) |
 
 The merged PRs' individual SSIM changes add up to +1.277; the difference to the combined +1.268 is where
@@ -249,10 +251,10 @@ they overlap or interact. 137 fixtures change (91↑ 16↓). Regressions over 0.
 ## Not benched
 
 - **Code conflicts with `main`** (616 PRs): not rerun until rebased.
-- **Change no rendering file** (171): not benched.
+- **Change no rendering file** (172): not benched.
 - **Doesn't build once merged with `main`:** #1303, #2512, #3160, #4408, #4645, #5451, #5737, #6361, #6400.
 - **Doesn't build with craft-libs `main`** (builds with the craft-libs versions it pins): –.
-- **Removed from this list** since they're no longer open: merged #5073, #2860, #3933, #4393, #4474, #4836, #5062, #5494, #5569, #5601, #5616, #5810, #5824, #5880, #5971, #6048, #6085, #6207, #6477, #6507, #6547, #6589, #6658, #6666, #6690, #6695, #6696, #6698, #6703, #6706, #6709, #6714, #6719, #6724, #6725, #6759, #6776, #6785, #6789, #6793, #6818, #6826, #1757, #2345, #2711, #3022, #4219, #4964, #5074, #5096, #5129, #5638, #3198, #4852, #5899, #6144, #6162, #6522, #6704, #6809, #6827, #6828, #6835, #6856, #5852, #5859, #5916, #5919, #6077, #6123, #6160, #6742, #6913, #7179, #2011, #2186, #3228, #3513, #3832, #3834, #3925, #3972, #4055, #4169, #4188, #4436, #4640, #4823, #5505, #5870, #5887, #6523, #6529, #6772, #6876, #6903, #7836, #1259, #2340, #2341, #3089, #3309, #3833, #4321, #4322, #4582, #4614, #4619, #5545, #5546, #5749, #5869, #5888, #5954, #6091, #6114, #6337, #6361, #6446, #6457, #6459, #6519, #6520, #6525, #6528, #6535, #6578, #6581, #6587, #6628, #6634, #6642, #6941, #6943, #6974, #6979, #6980, #6986, #7067, #7068, #7108, #7110, #7177, #7262, #7276, #7608, #7660, #7662, #7725, #7875, #7877, #7880, #7909, #7910, #7911, #7914, #7998, #8003, #8121, #8149, #8260, #8271, #8282, #8283, #8284, #8331, #8333; closed without merging #1791, #5702, #5703, #5723, #3024, #3587, #4460, #5187, #5462, #5665, #5940, #5995, #6218, #6309, #6458, #6527, #6654, #1630, #2063, #2064, #2065, #3764, #5351, #5778, #6081, #6082, #6107, #1528, #1953, #3077, #3960, #3961, #3964, #3980, #3993, #4134, #4183, #4186, #4278, #4688, #4874, #5407, #5670, #5834, #6178, #6813, #7166, #2457, #2468, #4266, #4675, #5274, #5447, #5735, #6170, #6186, #6370, #6381, #6395, #6442, #6487, #6511, #6699, #6701, #6802, #6812, #6814, #6825, #7027, #7030, #7088, #7091, #7093, #7240, #7245, #7254, #7258, #7260, #1432, #3935, #5412, #5427, #5433, #5631, #5850, #5901, #6136, #6902, #6908, #7089, #7925, #8127, #8193, #8300; deleted #5325, #2944.
+- **Removed from this list** since they're no longer open: merged #5073, #2860, #3933, #4393, #4474, #4836, #5062, #5494, #5569, #5601, #5616, #5810, #5824, #5880, #5971, #6048, #6085, #6207, #6477, #6507, #6547, #6589, #6658, #6666, #6690, #6695, #6696, #6698, #6703, #6706, #6709, #6714, #6719, #6724, #6725, #6759, #6776, #6785, #6789, #6793, #6818, #6826, #1757, #2345, #2711, #3022, #4219, #4964, #5074, #5096, #5129, #5638, #3198, #4852, #5899, #6144, #6162, #6522, #6704, #6809, #6827, #6828, #6835, #6856, #5852, #5859, #5916, #5919, #6077, #6123, #6160, #6742, #6913, #7179, #2011, #2186, #3228, #3513, #3832, #3834, #3925, #3972, #4055, #4169, #4188, #4436, #4640, #4823, #5505, #5870, #5887, #6523, #6529, #6772, #6876, #6903, #7836, #1259, #2340, #2341, #3089, #3309, #3833, #4321, #4322, #4582, #4614, #4619, #5545, #5546, #5749, #5869, #5888, #5954, #6091, #6114, #6337, #6361, #6446, #6457, #6459, #6519, #6520, #6525, #6528, #6535, #6578, #6581, #6587, #6628, #6634, #6642, #6941, #6943, #6974, #6979, #6980, #6986, #7067, #7068, #7108, #7110, #7177, #7262, #7276, #7608, #7660, #7662, #7725, #7875, #7877, #7880, #7909, #7910, #7911, #7914, #7998, #8003, #8121, #8149, #8260, #8271, #8282, #8283, #8284, #8331, #8333, #9982, #9983; closed without merging #1791, #5702, #5703, #5723, #3024, #3587, #4460, #5187, #5462, #5665, #5940, #5995, #6218, #6309, #6458, #6527, #6654, #1630, #2063, #2064, #2065, #3764, #5351, #5778, #6081, #6082, #6107, #1528, #1953, #3077, #3960, #3961, #3964, #3980, #3993, #4134, #4183, #4186, #4278, #4688, #4874, #5407, #5670, #5834, #6178, #6813, #7166, #2457, #2468, #4266, #4675, #5274, #5447, #5735, #6170, #6186, #6370, #6381, #6395, #6442, #6487, #6511, #6699, #6701, #6802, #6812, #6814, #6825, #7027, #7030, #7088, #7091, #7093, #7240, #7245, #7254, #7258, #7260, #1432, #3935, #5412, #5427, #5433, #5631, #5850, #5901, #6136, #6902, #6908, #7089, #7925, #8127, #8193, #8300; deleted #5325, #2944.
 - **PDF export issues the bench can't see** (it compares rendered pages): file size (#5309), reproducible output
   (#3083, #4300), `/Suspects` in `/MarkInfo` (#3410), tracked-change colours with markup
   (#5232, #5233), the numeral display mode (#4461), embedded objects (#5393), Arabic chart text (#4199),

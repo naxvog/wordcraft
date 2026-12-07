@@ -1,16 +1,12 @@
 [
 {
 "n": 1172,
-"title": "Layout: picture-only lines keep no descent, line spacing may hang into the bottom margin, paragraph border groups take between borders and end at page breaks",
+"title": "Layout: at-least and exact spaced picture lines, page-bottom leading under borders and in keep with next, paragraph border groups take between borders and end at page breaks",
 "author": "naxvog",
 "draft": false,
-"head": "9f193fa8c83f0d2eda6089c95cab3ccfa4adc2b6",
+"head": "764530e39994c4a3ea549a588fda4b993f8a0e81",
 "mine": true,
-"conflicts": [
-"crates/layout/src/flow.rs",
-"crates/layout/src/para/lines.rs",
-"crates/layout/src/para/model.rs"
-],
+"conflicts": [],
 "render": true,
 "stale": [
 "new commits"
@@ -21,7 +17,7 @@
 "title": "Layout: a left tab whose text doesn't fit moves to the next line with it (#2531)",
 "author": "naxvog",
 "draft": false,
-"head": "0202623274ae2272300b8c85bd2cea1f2f982179",
+"head": "a00783f498dbe28e8f1578609032f7622ffccaf4",
 "mine": true,
 "conflicts": [],
 "render": true,
@@ -34,7 +30,7 @@
 "title": "Layout: in older documents, tabs behind a float keep their text on the row",
 "author": "naxvog",
 "draft": false,
-"head": "1bd8041c123219e35c6b72c7e96dbcda5d4f63c0",
+"head": "660b3b4a1214c187afe003398b2eaaa92dc15105",
 "mine": true,
 "conflicts": [],
 "render": true,
@@ -47,7 +43,7 @@
 "title": "Table of contents: leave a heading's tracked deletions out of its entry (#4535)",
 "author": "naxvog",
 "draft": false,
-"head": "65d96b550cadf6c245aa6f08be5b77c202069cd0",
+"head": "03c9ab23117f55c62f4978db856863a6f79e0841",
 "mine": true,
 "conflicts": [],
 "render": false,
@@ -58,7 +54,7 @@
 "title": "Engine: guard Session::run's pre-checks and after-command hooks (#3721)",
 "author": "naxvog",
 "draft": false,
-"head": "3985b2c42b8814f3af8d8fec4cc7fb818d0dff92",
+"head": "bd15615c88afeb6fb4ebb82c5db9f0d8e07539e1",
 "mine": true,
 "conflicts": [],
 "render": false,
@@ -69,7 +65,7 @@
 "title": "MCP: log paths refused by the automation roots (#4396)",
 "author": "naxvog",
 "draft": false,
-"head": "9ce0194df038adcefc5c36bf85d6266553494757",
+"head": "6c784e44c7d3f3429f79f46e91471bd70de1990b",
 "mine": true,
 "conflicts": [],
 "render": false,
@@ -91,7 +87,7 @@
 "title": "References: a new TOC gives numbered entries a stop for the tab after the number (#4185)",
 "author": "naxvog",
 "draft": false,
-"head": "df47ddebdb96d83ad09bc7693aa75affa7108390",
+"head": "64fc4882bbac1b1fc91733219236fc81940cbf21",
 "mine": true,
 "conflicts": [],
 "render": false,
@@ -113,18 +109,20 @@
 "title": "Tables: a nested table in an older-mode document keeps its edge at its cell's text",
 "author": "naxvog",
 "draft": false,
-"head": "de04a1fc7c473183d382f6fc3d470fe9968a374d",
+"head": "869303eb061dcb16cd9c74d751e706b308375945",
 "mine": true,
 "conflicts": [],
 "render": true,
-"stale": []
+"stale": [
+"new commits"
+]
 },
 {
 "n": 5455,
 "title": "Layout: contextual spacing reaches across a continuous section break, as in Word",
 "author": "naxvog",
 "draft": false,
-"head": "c83a31b006919dba83b12707e0965bb23463f80a",
+"head": "6fac39b321985481d77b0caa44794e57837b8c5d",
 "mine": true,
 "conflicts": [],
 "render": true,
@@ -141,31 +139,33 @@
 "mine": true,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 5458,
 "title": "Layout: a cell's end mark below its floating table adds no line, as in Word",
 "author": "naxvog",
 "draft": false,
-"head": "7207e8835da4ed6d02fd6a129b297f027babb471",
+"head": "b6b192db193f134b9f043339924f46f637b43561",
 "mine": true,
 "conflicts": [],
 "render": true,
-"stale": []
+"stale": [
+"new commits"
+]
 },
 {
 "n": 6003,
 "title": "Text effects: tracked WordArt runs keep their legacy effects (follow-up to #2548)",
 "author": "naxvog",
 "draft": false,
-"head": "8e9e7e2d407abb826f436c8c303ebc763cae895b",
+"head": "da0598ffc5978de3069662e3c9cb564c1a386337",
 "mine": true,
 "conflicts": [],
 "render": true,
-"stale": []
+"stale": [
+"new commits"
+]
 },
 {
 "n": 108,
@@ -310,7 +310,13 @@
 "mine": false,
 "conflicts": [
 "Cargo.lock",
-"crates/engine/src/session/documents.rs"
+"crates/engine/src/cmd/file.rs",
+"crates/engine/src/io.rs",
+"crates/engine/src/io/safe_save.rs",
+"crates/engine/src/session.rs",
+"crates/engine/src/session/documents.rs",
+"crates/engine/src/session/lifecycle.rs",
+"crates/engine/src/session/snapshot.rs"
 ],
 "render": false,
 "stale": []
@@ -640,23 +646,10 @@
 "head": "7e001ef9ae81d112d8c9e60a76e57bf6088fd6bd",
 "mine": false,
 "conflicts": [
-"crates/engine/src/cmd.rs",
 "crates/engine/src/cmd/draw.rs",
 "crates/engine/src/cmd/equation.rs",
-"crates/engine/src/cmd/insert.rs"
-],
-"render": false,
-"stale": []
-},
-{
-"n": 1259,
-"title": "security: use explicit u64 literal for 2 GB file size limit",
-"author": "ahutsunshin",
-"draft": false,
-"head": "e3db9896fba2084b8f2d35762c9ea6251c4d763c",
-"mine": false,
-"conflicts": [
-"crates/engine/src/io.rs"
+"crates/engine/src/cmd/insert.rs",
+"crates/engine/src/cmd/mod.rs"
 ],
 "render": false,
 "stale": []
@@ -723,6 +716,7 @@
 "conflicts": [
 "crates/engine/src/session/layout.rs",
 "crates/layout/src/flow.rs",
+"crates/layout/src/pass.rs",
 "xtask/src/main.rs"
 ],
 "render": true,
@@ -746,7 +740,9 @@
 "draft": false,
 "head": "9cd386d973ca80534c457ccfe2906fa6ec4e1d32",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/cmd/file.rs"
+],
 "render": true,
 "stale": []
 },
@@ -806,27 +802,6 @@
 "mine": false,
 "conflicts": [
 "crates/mcp/src/backend.rs",
-"crates/mcp/src/server.rs"
-],
-"render": false,
-"stale": []
-},
-{
-"n": 1432,
-"title": "Agents: approve MCP access to an already open document",
-"author": "m1ssha",
-"draft": true,
-"head": "fcb096755586520c864bf19b5a79a063a6ef667e",
-"mine": false,
-"conflicts": [
-"Cargo.lock",
-"apps/wordcraft-cli/src/main.rs",
-"crates/control-key/src/lib.rs",
-"crates/engine/Cargo.toml",
-"crates/engine/src/session.rs",
-"crates/mcp/Cargo.toml",
-"crates/mcp/src/backend.rs",
-"crates/mcp/src/lib.rs",
 "crates/mcp/src/server.rs",
 "crates/mcp/src/tools.rs"
 ],
@@ -884,11 +859,16 @@
 "title": "Tables: a page break inside a vertical merge takes the merged cell's text along (#1485)",
 "author": "dfgodvan",
 "draft": false,
-"head": "1755e1890012ba2381586786cee4cb85ee8abceb",
+"head": "648eb2d1c681132396ef5076cc536ea37c6a90ec",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/layout/src/table.rs",
+"crates/layout/src/table_flow.rs"
+],
 "render": true,
-"stale": []
+"stale": [
+"new commits"
+]
 },
 {
 "n": 1489,
@@ -925,6 +905,7 @@
 "crates/docx/src/read/props.rs",
 "crates/docx/src/write/settings.rs",
 "crates/docx/src/write/settings_merge.rs",
+"crates/engine/src/cmd.rs",
 "crates/engine/src/cmd/citations/generated.rs",
 "crates/engine/src/cmd/file.rs",
 "crates/engine/src/cmd/options.rs",
@@ -943,6 +924,7 @@
 "mine": false,
 "conflicts": [
 "crates/engine/src/cmd/file.rs",
+"crates/engine/src/lib.rs",
 "crates/formats/src/model.rs",
 "crates/formats/src/model/from_doc.rs",
 "crates/formats/src/rtf.rs",
@@ -969,7 +951,7 @@
 "title": "Open, Save and Share against cloud storage",
 "author": "wdunn001",
 "draft": false,
-"head": "765b831968c0d9b3d62d8a9bb651caaa30d93f7d",
+"head": "710021f51318fbc0b5234735789f68777a6d625b",
 "mine": false,
 "conflicts": [],
 "render": true,
@@ -1051,9 +1033,11 @@
 "title": "Fix Thai dictionary line breaking and safe emergency wrapping",
 "author": "prasertsakd",
 "draft": false,
-"head": "20b8c276f3941b56ba9df59fa54d4f31b3abca7d",
+"head": "f2a44c41790bf083d7ee8f009a553d6065eeac43",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"Cargo.lock"
+],
 "render": true,
 "stale": [
 "new commits"
@@ -1080,10 +1064,11 @@
 "title": "Layout: less memory on long tables",
 "author": "dfgodvan",
 "draft": false,
-"head": "7619f3c28aa2346b59eff445f03d45838cdc177d",
+"head": "9c27e0222b32181f53c4c0ba8442111cdf4bf6c9",
 "mine": false,
 "conflicts": [
-"Cargo.lock"
+"Cargo.lock",
+"crates/layout/src/table_flow.rs"
 ],
 "render": true,
 "stale": []
@@ -1280,6 +1265,8 @@
 "head": "c69a74327a3782ac89551b5118bdf67a574516ff",
 "mine": false,
 "conflicts": [
+"crates/doc/src/table.rs",
+"crates/engine/src/cmd/review.rs",
 "crates/engine/src/cmd/review/changes.rs",
 "crates/engine/src/cmd/review/comments.rs",
 "crates/engine/src/cmd/tools.rs",
@@ -1323,6 +1310,7 @@
 "head": "8746f8f0bd5edc7f9bd2e35b61e8b6c606c537a2",
 "mine": false,
 "conflicts": [
+"apps/wordcraft-cli/src/main.rs",
 "crates/docx/src/flat.rs",
 "crates/docx/src/lib.rs",
 "crates/docx/src/package.rs",
@@ -1332,6 +1320,7 @@
 "crates/docx/src/write/embed.rs",
 "crates/docx/src/write/parts.rs",
 "crates/engine/src/cmd/file.rs",
+"crates/engine/src/cmd/tools/specs.rs",
 "crates/engine/src/io.rs"
 ],
 "render": true,
@@ -1360,7 +1349,9 @@
 "draft": false,
 "head": "b92caf0ae2c25dc86c50b0c99be391bd8075ab53",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/io.rs"
+],
 "render": false,
 "stale": []
 },
@@ -1382,6 +1373,7 @@
 "crates/docx/src/write/story/object.rs",
 "crates/docx/src/write/story/para.rs",
 "crates/engine/src/cmd/insert/items.rs",
+"crates/engine/src/cmd/references/fields.rs",
 "crates/engine/src/cmd/references/toc.rs",
 "crates/formats/src/model.rs",
 "crates/formats/src/model/to_doc.rs",
@@ -1414,6 +1406,7 @@
 "head": "357db4794540d043caf2d46b90a9957283314530",
 "mine": false,
 "conflicts": [
+"crates/doc/src/table.rs",
 "crates/docx/src/read/story/blocks.rs",
 "crates/docx/src/write/props.rs",
 "crates/docx/src/write/story/blocks.rs",
@@ -1435,7 +1428,9 @@
 "mine": false,
 "conflicts": [
 "crates/layout/src/boxes.rs",
+"crates/layout/src/headers.rs",
 "crates/layout/src/page.rs",
+"crates/layout/src/pass.rs",
 "crates/layout/src/table_flow.rs"
 ],
 "render": true,
@@ -1566,6 +1561,7 @@
 "conflicts": [
 "Cargo.lock",
 "Cargo.toml",
+"crates/engine/src/cmd/mod.rs",
 "crates/engine/src/cmd/options.rs",
 "crates/engine/src/lib.rs",
 "crates/engine/src/session.rs",
@@ -1597,8 +1593,8 @@
 "conflicts": [
 "Cargo.lock",
 "Cargo.toml",
-"crates/engine/src/cmd.rs",
 "crates/engine/src/cmd/equation.rs",
+"crates/engine/src/cmd/mod.rs",
 "crates/engine/src/lib.rs",
 "crates/engine/src/session.rs"
 ],
@@ -1610,11 +1606,13 @@
 "title": "Paste Options: change the last paste in place (Keep Source, Keep Text Only, Merge, Picture) (#1747)",
 "author": "TheGaBr0",
 "draft": false,
-"head": "4d6b11c3afb97f93923035d4afdb46d6b39a18e4",
+"head": "527fa3a5636f19e8e82e1234ab2fd949de92bccb",
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": []
+"stale": [
+"new commits"
+]
 },
 {
 "n": 2057,
@@ -1626,7 +1624,8 @@
 "conflicts": [
 "crates/engine/src/cmd/table.rs",
 "crates/engine/src/cmd/table_mouse.rs",
-"crates/engine/src/session.rs"
+"crates/engine/src/session.rs",
+"crates/layout/src/tests_pages.rs"
 ],
 "render": true,
 "stale": []
@@ -1782,9 +1781,11 @@
 "title": "PDF export can write fillable form fields, as an export option",
 "author": "Morzilla",
 "draft": false,
-"head": "8fdee22642ccdae93ba8eb744472b3105cd7c984",
+"head": "2f2ae75569f0c92759db62c58d0352817949cec9",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/cmd/file.rs"
+],
 "render": true,
 "stale": [
 "new commits"
@@ -1904,9 +1905,10 @@
 "title": "fix(layout, formats, engine): ensure deterministic chronological ordering of comment replies",
 "author": "divyanshu2074",
 "draft": false,
-"head": "ec491a7f6668aa26cf36d9e82e5d8f4ea1bfd11d",
+"head": "8b8da356f15dc31334d47f9b0878e79704052a2c",
 "mine": false,
 "conflicts": [
+"crates/doc/src/lib.rs",
 "crates/engine/src/cmd/review.rs",
 "crates/formats/src/comments.rs",
 "crates/layout/src/balloons.rs"
@@ -1947,7 +1949,7 @@
 "title": "fix(docx): support preset/system colors, tint/shade modifiers, and default outline width in WordArt",
 "author": "divyanshu2074",
 "draft": false,
-"head": "b1dcf1ac8b933b335390774ef91a28587f773e6f",
+"head": "d5be28d14a1a3dd725af9c0ecd426687785c7807",
 "mine": false,
 "conflicts": [
 "crates/docx/src/read/drawing_color.rs",
@@ -2011,9 +2013,11 @@
 "conflicts": [
 "crates/docx/src/read/props.rs",
 "crates/docx/src/write/props.rs",
+"crates/engine/src/cmd/para.rs",
 "crates/engine/src/cmd/paste.rs",
 "crates/engine/src/cmd/text/delete.rs",
-"crates/layout/src/flow.rs"
+"crates/layout/src/flow.rs",
+"crates/layout/src/pass.rs"
 ],
 "render": true,
 "stale": []
@@ -2128,8 +2132,8 @@
 "conflicts": [
 "Cargo.lock",
 "crates/engine/Cargo.toml",
-"crates/engine/src/cmd.rs",
 "crates/engine/src/cmd/insert.rs",
+"crates/engine/src/cmd/mod.rs",
 "crates/engine/src/cmd/references.rs"
 ],
 "render": false,
@@ -2247,30 +2251,6 @@
 "stale": []
 },
 {
-"n": 2340,
-"title": "fix(doc): format hex number format as uppercase hex and support millions in cardinal text",
-"author": "divyanshu2074",
-"draft": false,
-"head": "d789f82465fe4c28d1d15c87f38254ffb4b5c1d3",
-"mine": false,
-"conflicts": [],
-"render": false,
-"stale": []
-},
-{
-"n": 2341,
-"title": "fix(doc): handle start 0 list counters and preserve literal %0 placeholders",
-"author": "divyanshu2074",
-"draft": false,
-"head": "59e818424ca91b84b56ae7f7c7e551c147a250c5",
-"mine": false,
-"conflicts": [
-"crates/doc/src/numbering.rs"
-],
-"render": false,
-"stale": []
-},
-{
 "n": 2356,
 "title": "Home \u203a Font: a collapsed caret and the Font box at the caret follow Word (#1418)",
 "author": "dkhlapov",
@@ -2304,7 +2284,7 @@
 "title": "fix(docx): support preset colors and tint/shade modifiers in WordArt effects",
 "author": "divyanshu2074",
 "draft": false,
-"head": "30664628e3001c4a07bfaef4bdc78298ba590d7f",
+"head": "1623d811079ad86e7779ff5455b7bd7e0d5419da",
 "mine": false,
 "conflicts": [
 "crates/docx/src/read/drawing_color.rs",
@@ -2349,7 +2329,9 @@
 "draft": false,
 "head": "ff17f7090fd886716b2e35bc6619d4d779cbdf3b",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/cmd/file.rs"
+],
 "render": true,
 "stale": []
 },
@@ -2433,6 +2415,7 @@
 "crates/docx/src/write/story/section.rs",
 "crates/engine/src/cmd/insert/objects.rs",
 "crates/engine/src/cmd/objects/specs.rs",
+"crates/engine/src/cmd/page.rs",
 "crates/layout/src/pass.rs"
 ],
 "render": true,
@@ -2458,7 +2441,9 @@
 "draft": false,
 "head": "e5ed5c29691be5b00267e733a51f7031ff1d0076",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/cmd/mod.rs"
+],
 "render": false,
 "stale": []
 },
@@ -2472,7 +2457,9 @@
 "conflicts": [
 ".gitignore",
 "Cargo.lock",
-"crates/engine/src/cmd/objects.rs"
+"crates/engine/src/cmd/mod.rs",
+"crates/engine/src/cmd/objects.rs",
+"xtask/src/layers.rs"
 ],
 "render": false,
 "stale": []
@@ -2510,9 +2497,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 2455,
@@ -2521,7 +2506,9 @@
 "draft": false,
 "head": "016bed6932cac164d0bd7b4b480d8d910eb0be48",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/cmd/page.rs"
+],
 "render": false,
 "stale": []
 },
@@ -2551,6 +2538,7 @@
 "crates/layout/src/para.rs",
 "crates/layout/src/para/builder.rs",
 "crates/layout/src/para/lines.rs",
+"crates/layout/src/para/model.rs",
 "crates/layout/src/para/paragraph.rs"
 ],
 "render": true,
@@ -2563,7 +2551,9 @@
 "draft": false,
 "head": "dcf186c7fb8b13f41e13ea260810432208e8022c",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/layout/src/table_flow.rs"
+],
 "render": true,
 "stale": []
 },
@@ -2574,7 +2564,10 @@
 "draft": false,
 "head": "06741cf45b550bbac24ca98bf10992bbfb15e730",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/layout/src/table.rs",
+"crates/layout/src/table_flow.rs"
+],
 "render": true,
 "stale": []
 },
@@ -2599,6 +2592,7 @@
 "head": "d1fa3e183c3c1ef0dd6b8a4327a0b9a37d4d864f",
 "mine": false,
 "conflicts": [
+"crates/engine/src/cmd/caret.rs",
 "crates/engine/src/session/run.rs",
 "crates/layout/src/hit.rs",
 "crates/layout/src/lib.rs",
@@ -2628,6 +2622,7 @@
 "head": "48298e364d84dcd719f596e54ab43b6c557b7ac1",
 "mine": false,
 "conflicts": [
+"crates/engine/src/cmd/mod.rs",
 "crates/engine/src/cmd/moves.rs",
 "crates/engine/src/cmd/options.rs",
 "crates/engine/src/cmd/paste.rs",
@@ -2673,7 +2668,9 @@
 "crates/layout/src/boxes.rs",
 "crates/layout/src/flow.rs",
 "crates/layout/src/page.rs",
-"crates/layout/src/pass.rs"
+"crates/layout/src/pass.rs",
+"crates/layout/src/table.rs",
+"crates/layout/src/table_flow.rs"
 ],
 "render": true,
 "stale": []
@@ -2686,6 +2683,7 @@
 "head": "b7422f6b025e1ac06385b9d84d054c5840bc04c5",
 "mine": false,
 "conflicts": [
+"crates/layout/src/table.rs",
 "crates/layout/src/table_flow.rs"
 ],
 "render": true,
@@ -2704,6 +2702,7 @@
 "crates/layout/src/boxes.rs",
 "crates/layout/src/cache.rs",
 "crates/layout/src/ctx.rs",
+"crates/layout/src/floats.rs",
 "crates/layout/src/flow.rs",
 "crates/layout/src/para.rs",
 "crates/layout/src/para/lines.rs",
@@ -2740,6 +2739,7 @@
 "mine": false,
 "conflicts": [
 "Cargo.lock",
+"crates/engine/src/cmd/mod.rs",
 "crates/engine/src/cmd/options.rs",
 "crates/engine/src/cmd/paste.rs"
 ],
@@ -2751,11 +2751,9 @@
 "title": "Layout: a square-wrapped logo in the default header is drawn and pushes the body down",
 "author": "midasmatterhorn",
 "draft": false,
-"head": "255b4a6bc75c524b8453b8eacd776ec48aeea401",
+"head": "c7f1d36d3c8979b5ba05029b6bbd630b9b5fa043",
 "mine": false,
-"conflicts": [
-"crates/layout/src/boxes.rs"
-],
+"conflicts": [],
 "render": true,
 "stale": [
 "new commits"
@@ -2768,7 +2766,9 @@
 "draft": false,
 "head": "0b8fea2f7d552dfbbd0a406d63e45c7f045bf42a",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/layout/src/para/builder.rs"
+],
 "render": true,
 "stale": []
 },
@@ -2794,7 +2794,7 @@
 "render": true,
 "stale": [
 "measured with its own craft-libs pins",
-"main changed fontdb.rs, fontdb/names.rs, fontdb/user.rs"
+"main changed fontdb.rs, fontdb/catalog.rs, fontdb/names.rs \u2026"
 ]
 },
 {
@@ -2838,7 +2838,10 @@
 "mine": false,
 "conflicts": [
 "crates/layout/src/boxes.rs",
-"crates/layout/src/flow.rs"
+"crates/layout/src/floats.rs",
+"crates/layout/src/flow.rs",
+"crates/layout/src/para/grid.rs",
+"crates/layout/src/para/lines.rs"
 ],
 "render": true,
 "stale": []
@@ -2851,7 +2854,9 @@
 "head": "8073a90093103af16c6907d961018bed91c419cd",
 "mine": false,
 "conflicts": [
-"crates/layout/src/boxes.rs"
+"crates/layout/src/boxes.rs",
+"crates/layout/src/floats.rs",
+"crates/layout/src/textbox.rs"
 ],
 "render": true,
 "stale": []
@@ -2903,7 +2908,10 @@
 "draft": false,
 "head": "850a6ee11a27626b88cfba6ed1767984dc1114cf",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/layout/src/page.rs",
+"crates/layout/src/pass.rs"
+],
 "render": true,
 "stale": []
 },
@@ -2940,11 +2948,14 @@
 "crates/docx/src/read.rs",
 "crates/docx/src/read/embed.rs",
 "crates/docx/src/write/parts.rs",
+"crates/engine/src/cmd.rs",
 "crates/engine/src/cmd/file.rs",
 "crates/engine/src/cmd/options.rs",
 "crates/engine/src/lib.rs",
+"crates/engine/src/session/documents.rs",
 "crates/engine/src/session/run.rs",
-"xtask/src/layers.rs"
+"xtask/src/layers.rs",
+"xtask/src/main.rs"
 ],
 "render": true,
 "stale": []
@@ -2958,6 +2969,7 @@
 "mine": false,
 "conflicts": [
 "crates/layout/src/display.rs",
+"crates/layout/src/hit.rs",
 "crates/layout/src/lib.rs",
 "crates/layout/src/table.rs",
 "crates/render/src/lib.rs"
@@ -2974,7 +2986,8 @@
 "mine": false,
 "conflicts": [
 "craft-i18n.rev",
-"crates/mcp/src/server.rs"
+"crates/mcp/src/server.rs",
+"crates/mcp/src/tools.rs"
 ],
 "render": false,
 "stale": []
@@ -3027,7 +3040,8 @@
 "conflicts": [
 "crates/docx/src/read/props.rs",
 "crates/docx/src/read/story/blocks.rs",
-"crates/docx/src/write/props.rs"
+"crates/docx/src/write/props.rs",
+"crates/layout/src/table.rs"
 ],
 "render": true,
 "stale": []
@@ -3040,6 +3054,7 @@
 "head": "8f574dc1f85ba1314eb6ffab3d2b847d918c91b0",
 "mine": false,
 "conflicts": [
+"crates/engine/src/cmd/caret.rs",
 "crates/engine/src/cmd/file.rs",
 "crates/engine/src/io_ext.rs",
 "crates/engine/src/print.rs",
@@ -3114,11 +3129,9 @@
 "title": "Fields: Japanese era and numeral picture items in DATE fields (\u548c\u66a6)",
 "author": "midasdf",
 "draft": false,
-"head": "20eaa7fd95eed372fc519c36d34123f414e71871",
+"head": "c7e90433fb96b35bfe3aff192d991e4ee339e2b4",
 "mine": false,
-"conflicts": [
-"crates/engine/src/cmd/insert/items.rs"
-],
+"conflicts": [],
 "render": false,
 "stale": []
 },
@@ -3129,7 +3142,9 @@
 "draft": false,
 "head": "4cc7f8420a00c6136ee6083a053560ca81d3e00f",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/cmd/objects/specs.rs"
+],
 "render": true,
 "stale": []
 },
@@ -3167,7 +3182,8 @@
 "head": "8542e22acd27ca7305731c4270563dcb5676f7a6",
 "mine": false,
 "conflicts": [
-"crates/engine/src/cmd/text/autoformat.rs"
+"crates/engine/src/cmd/text/autoformat.rs",
+"crates/engine/src/cmd/tools/typing.rs"
 ],
 "render": false,
 "stale": []
@@ -3236,7 +3252,9 @@
 "draft": false,
 "head": "40afc9b79f102c63efdd754b8ba3800368994830",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/layout/src/table.rs"
+],
 "render": true,
 "stale": []
 },
@@ -3308,13 +3326,15 @@
 "conflicts": [
 "crates/engine/src/cmd/objects/arrange.rs",
 "crates/layout/src/boxes.rs",
+"crates/layout/src/cache.rs",
 "crates/layout/src/ctx.rs",
 "crates/layout/src/floats.rs",
 "crates/layout/src/flow.rs",
 "crates/layout/src/lib.rs",
 "crates/layout/src/para/lines.rs",
 "crates/layout/src/para/paragraph.rs",
-"crates/layout/src/pass.rs"
+"crates/layout/src/pass.rs",
+"crates/layout/src/textbox.rs"
 ],
 "render": true,
 "stale": []
@@ -3329,7 +3349,8 @@
 "conflicts": [
 "crates/layout/src/lib.rs",
 "crates/layout/src/page.rs",
-"crates/layout/src/pass.rs"
+"crates/layout/src/pass.rs",
+"crates/layout/src/table_flow.rs"
 ],
 "render": true,
 "stale": []
@@ -3391,7 +3412,8 @@
 "conflicts": [
 "crates/docx/src/read/props.rs",
 "crates/docx/src/read/story/blocks.rs",
-"crates/docx/src/write/props.rs"
+"crates/docx/src/write/props.rs",
+"crates/layout/src/table.rs"
 ],
 "render": true,
 "stale": []
@@ -3410,7 +3432,9 @@
 "crates/layout/src/floats.rs",
 "crates/layout/src/hit.rs",
 "crates/layout/src/notes.rs",
-"crates/pdf/src/exporter.rs"
+"crates/pdf/src/export.rs",
+"crates/pdf/src/exporter.rs",
+"crates/pdf/src/exporter/text.rs"
 ],
 "render": true,
 "stale": []
@@ -3424,6 +3448,7 @@
 "mine": false,
 "conflicts": [
 "apps/wordcraft-cli/src/main.rs",
+"crates/formats/src/lib.rs",
 "crates/formats/src/odt.rs",
 "crates/formats/src/odt/writer.rs",
 "crates/formats/src/odt/writer/tracked.rs"
@@ -3763,20 +3788,6 @@
 "stale": []
 },
 {
-"n": 3089,
-"title": "Saving and exporting: SOURCE_DATE_EPOCH stands in for the clock",
-"author": "Hamza0101",
-"draft": false,
-"head": "a3758cd90cc66a6ab3656e2c9c9b9639b06405c6",
-"mine": false,
-"conflicts": [
-"apps/wordcraft-cli/src/main.rs",
-"crates/engine/src/io_ext.rs"
-],
-"render": true,
-"stale": []
-},
-{
 "n": 3110,
 "title": "feat(layout, proof): Khmer dictionary line breaking and balanced justification (#604)",
 "author": "touchde",
@@ -3813,7 +3824,9 @@
 "head": "a23b373fed601c63c857d8cfa0c74a214254be6e",
 "mine": false,
 "conflicts": [
-"Cargo.toml"
+"Cargo.lock",
+"Cargo.toml",
+"crates/formats/src/lib.rs"
 ],
 "render": true,
 "stale": [
@@ -3869,6 +3882,7 @@
 "mine": false,
 "conflicts": [
 "crates/engine/src/cmd/citations/generated.rs",
+"crates/engine/src/cmd/references/fields.rs",
 "crates/layout/src/headers.rs"
 ],
 "render": true,
@@ -3937,6 +3951,7 @@
 "mine": false,
 "conflicts": [
 "crates/fonts/src/fontdb.rs",
+"crates/fonts/src/lib.rs",
 "crates/fonts/src/tests_sysfonts.rs",
 "crates/fonts/src/word.rs"
 ],
@@ -4025,7 +4040,9 @@
 "draft": false,
 "head": "d0ffbf0970ea7e468c67aa82cb03e298baf5ac3f",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/cmd/citations/generated.rs"
+],
 "render": false,
 "stale": []
 },
@@ -4067,7 +4084,9 @@
 "draft": false,
 "head": "ed898e652ca3b9064b76da4ed550f6227f4fb273",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/render/src/lib.rs"
+],
 "render": true,
 "stale": []
 },
@@ -4095,19 +4114,6 @@
 "Cargo.lock",
 "Cargo.toml",
 "crates/engine/src/session.rs"
-],
-"render": false,
-"stale": []
-},
-{
-"n": 3309,
-"title": "Replace All replaces in every story: headers, footers, footnotes, endnotes and text boxes (#3300)",
-"author": "dhruvLearner8",
-"draft": false,
-"head": "8e90f8f336fcac170257db41729a19da9f09a0e5",
-"mine": false,
-"conflicts": [
-"crates/engine/src/cmd/edit.rs"
 ],
 "render": false,
 "stale": []
@@ -4162,6 +4168,7 @@
 "Cargo.lock",
 "apps/wordcraft-cli/Cargo.toml",
 "apps/wordcraft-cli/src/main.rs",
+"crates/engine/src/file_access.rs",
 "xtask/src/layers.rs"
 ],
 "render": true,
@@ -4259,6 +4266,7 @@
 "head": "ae523f5be11a321a43b486e4a25d57e6936369a6",
 "mine": false,
 "conflicts": [
+"crates/engine/src/cmd/mod.rs",
 "crates/engine/src/cmd/page.rs",
 "crates/engine/src/cmd/tools.rs",
 "crates/engine/src/session.rs"
@@ -4271,7 +4279,7 @@
 "title": "M15: add a configurable default document zoom (#2080)",
 "author": "LQRD",
 "draft": false,
-"head": "3e3c5866f69bcbe16fd9540fec4d1d9961399a79",
+"head": "7c9fe1e187a55739b2fe64329abe58a89365576a",
 "mine": false,
 "conflicts": [],
 "render": false,
@@ -4397,9 +4405,11 @@
 "title": "PDF export can turn blanks drawn with underscores into fillable fields",
 "author": "Morzilla",
 "draft": true,
-"head": "807393327862a4a36988f214b58bc0d893f74b04",
+"head": "aa52014b447a2f3702ec962bf7c96b04bcc62a83",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/cmd/file.rs"
+],
 "render": true,
 "stale": []
 },
@@ -4408,7 +4418,7 @@
 "title": "Layout: hanging punctuation (overflowPunct) and line-start punctuation compression (topLinePunct)",
 "author": "midasdf",
 "draft": false,
-"head": "80ca9c37bf7f997cfb7d1e8410f1fd9a72a299c5",
+"head": "dc1022c353621fb2f9693523dc8e32c497e2d379",
 "mine": false,
 "conflicts": [],
 "render": true,
@@ -4421,7 +4431,7 @@
 "title": "Layout: Japanese paper sizes (\u306f\u304c\u304d\u30fb\u5f80\u5fa9\u306f\u304c\u304d\u30fb\u5c01\u7b52\u30fbB6\u30fb\u56db\u516d\u5224)",
 "author": "midasdf",
 "draft": false,
-"head": "00e36dc934bd3846aaf04a64be5457f70a04ea63",
+"head": "7106f1ec65ef46a4c90524e1582ae2e428bca3cb",
 "mine": false,
 "conflicts": [],
 "render": false,
@@ -4432,7 +4442,7 @@
 "title": "Layout: apply w:eastAsianLayout vert (\u7e26\u4e2d\u6a2a/horizontal-in-vertical) in vertical text",
 "author": "midasdf",
 "draft": false,
-"head": "89b8378a12661c878e51d861afe4a765fc9ed281",
+"head": "0bd9bff977433e9d454b7c2866ccb7841cff42bd",
 "mine": false,
 "conflicts": [],
 "render": true,
@@ -4511,9 +4521,11 @@
 "title": "Layout: apply w:eastAsianLayout combine (\u5272\u6ce8/two lines in one)",
 "author": "midasdf",
 "draft": false,
-"head": "25c6b5580b41514a0630de4efacbd61e1f5955e4",
+"head": "0021194d7cfd66cd03130b4e0b349e4c6f7abd39",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/layout/src/para/builder.rs"
+],
 "render": true,
 "stale": [
 "new commits"
@@ -4527,7 +4539,8 @@
 "head": "5e3f3ada66a39d0436104b8b73db14de07acba0a",
 "mine": false,
 "conflicts": [
-"crates/engine/src/session/history.rs"
+"crates/engine/src/session/history.rs",
+"crates/engine/src/session/run.rs"
 ],
 "render": false,
 "stale": []
@@ -4616,7 +4629,7 @@
 "title": "Table formulas: read Latin American currency signs",
 "author": "alosslessdev",
 "draft": false,
-"head": "803ea84efbc4ca0487139b46c7f2b22af2b3528d",
+"head": "70209c2a304b182f174dbf8ed5ca82692bc00d5d",
 "mine": false,
 "conflicts": [],
 "render": false,
@@ -4629,7 +4642,9 @@
 "draft": false,
 "head": "20a2238ee7917bd634fcb0635ede5f9a248dc57a",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/layout/src/table.rs"
+],
 "render": true,
 "stale": []
 },
@@ -4677,7 +4692,7 @@
 },
 {
 "n": 3604,
-"title": "#3009: a paragraph opening with a page or column break moves once, whatever it keeps",
+"title": "#8605: a paragraph opening with a page or column break moves once, whatever it keeps",
 "author": "dpkruse",
 "draft": false,
 "head": "3745dbf94004831972bec0c1d7422f0919f0e5ce",
@@ -4704,6 +4719,7 @@
 "crates/engine/src/cmd/para.rs",
 "crates/engine/src/cmd/paste.rs",
 "crates/engine/src/session.rs",
+"crates/engine/src/tests_typing.rs",
 "crates/formats/src/rtf.rs",
 "crates/layout/src/display.rs"
 ],
@@ -4796,7 +4812,8 @@
 "conflicts": [
 "crates/doc/src/props.rs",
 "crates/layout/src/lib.rs",
-"crates/layout/src/para.rs"
+"crates/layout/src/para.rs",
+"crates/layout/src/table.rs"
 ],
 "render": true,
 "stale": []
@@ -4814,7 +4831,8 @@
 "crates/docx/src/read/story.rs",
 "crates/docx/src/units.rs",
 "crates/layout/src/lib.rs",
-"crates/layout/src/para.rs"
+"crates/layout/src/para.rs",
+"crates/layout/src/table.rs"
 ],
 "render": true,
 "stale": []
@@ -4835,7 +4853,8 @@
 "crates/engine/src/cmd/objects.rs",
 "crates/layout/src/display.rs",
 "crates/layout/src/lib.rs",
-"crates/layout/src/para.rs"
+"crates/layout/src/para.rs",
+"crates/layout/src/table.rs"
 ],
 "render": true,
 "stale": []
@@ -4866,6 +4885,7 @@
 "conflicts": [
 "apps/wordcraft-cli/src/main.rs",
 "crates/docx/src/read/toc.rs",
+"crates/engine/src/cmd/caret.rs",
 "crates/engine/src/cmd/file.rs",
 "crates/engine/src/io_ext.rs",
 "crates/engine/src/print.rs",
@@ -4887,6 +4907,7 @@
 "head": "b69045d2df562b782d1bb0c032f0f0455c00096b",
 "mine": false,
 "conflicts": [
+"crates/engine/src/tests_typing.rs",
 "crates/layout/src/para.rs",
 "crates/layout/src/tests_ligature.rs"
 ],
@@ -4898,9 +4919,16 @@
 "title": "DOCX: a part that cannot be read is reported when the file opens (#3724)",
 "author": "fluorine",
 "draft": false,
-"head": "eed2bb848aeb019f88cdd16ef71e0ba891506661",
+"head": "6df730a8248f8a6d3745bac30edb2cd297f5126b",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"apps/wordcraft-cli/src/main.rs",
+"crates/engine/src/cmd/file.rs",
+"crates/engine/src/session.rs",
+"crates/engine/src/session/documents.rs",
+"crates/engine/src/session/lifecycle.rs",
+"crates/engine/src/session/snapshot.rs"
+],
 "render": true,
 "stale": [
 "new commits"
@@ -4936,17 +4964,6 @@
 "stale": []
 },
 {
-"n": 3833,
-"title": "Layout: tables at the foot of a page before Word 2013 layout (compatibility mode 12 and 14)",
-"author": "dfgodvan",
-"draft": false,
-"head": "861bed3fdd93652210482b08abe8387e18e3c684",
-"mine": false,
-"conflicts": [],
-"render": true,
-"stale": []
-},
-{
 "n": 3858,
 "title": "References: TOC, index and list page numbers follow the section's number format",
 "author": "marcoarnulfo",
@@ -4966,11 +4983,13 @@
 "title": "PDF open: import PDFs as editable documents (#1532), revived from #1561",
 "author": "pattalkslaw-del",
 "draft": false,
-"head": "8e2ea424df322ed32bb38ec6700d268ce449578d",
+"head": "1a160c57e199ca31766da06b06613dca62bf845b",
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": []
+"stale": [
+"new commits"
+]
 },
 {
 "n": 3884,
@@ -5004,6 +5023,7 @@
 "head": "dd46dc39eaffcf1a26e0cbc5e3f7c8ed269dd969",
 "mine": false,
 "conflicts": [
+"crates/doc/src/numbering.rs",
 "crates/docx/src/read/styles.rs",
 "crates/docx/src/write/styles.rs"
 ],
@@ -5024,19 +5044,6 @@
 "stale": []
 },
 {
-"n": 3935,
-"title": "#3934: keep with next stops at a next-page section break",
-"author": "dpkruse",
-"draft": false,
-"head": "1c1b597803f043b83304c223cf7c5ca9628fcba6",
-"mine": false,
-"conflicts": [
-"crates/layout/src/flow.rs"
-],
-"render": true,
-"stale": []
-},
-{
 "n": 3965,
 "title": "Font dialog: Ligatures choice, on by default",
 "author": "gossotjeanbaptiste",
@@ -5052,11 +5059,13 @@
 "title": "#3591: keep table caret in its column across page breaks",
 "author": "LQRD",
 "draft": false,
-"head": "b9dbd316ddb00e79eba3f6fcb366af4e093c7ea1",
+"head": "bf7fec0f87b64380c67925f35882b967a698f3fe",
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": []
+"stale": [
+"new commits"
+]
 },
 {
 "n": 4045,
@@ -5098,7 +5107,9 @@
 "draft": false,
 "head": "7fce65fcccd74b66f22e9ed11e40b824a36f926b",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/layout/src/notes.rs"
+],
 "render": true,
 "stale": []
 },
@@ -5110,6 +5121,7 @@
 "head": "d85a0522413e8f38384e3c8f1ef95d62cfe1a794",
 "mine": false,
 "conflicts": [
+"crates/engine/src/session/layout.rs",
 "crates/layout/src/flow.rs"
 ],
 "render": true,
@@ -5134,13 +5146,13 @@
 "title": "Paragraph spacing in lines: read w:beforeLines / w:afterLines and lay them out like Word",
 "author": "pakiat",
 "draft": false,
-"head": "8af5cca83f86d93339088b06e5719f156d6c7fc3",
+"head": "7586d3538fbf5efe2209245c4859bcf9f80ab201",
 "mine": false,
-"conflicts": [
-"crates/engine/src/cmd/design.rs"
-],
+"conflicts": [],
 "render": true,
-"stale": []
+"stale": [
+"new commits"
+]
 },
 {
 "n": 4136,
@@ -5172,6 +5184,7 @@
 "head": "aeac8a528f430c1be9950d260d05e428ef786f9a",
 "mine": false,
 "conflicts": [
+"crates/engine/src/cmd/objects.rs",
 "crates/layout/src/hit.rs"
 ],
 "render": true,
@@ -5217,6 +5230,7 @@
 "conflicts": [
 "crates/pdf/src/export.rs",
 "crates/pdf/src/exporter.rs",
+"crates/pdf/src/lib.rs",
 "crates/pdf/src/tags.rs"
 ],
 "render": true,
@@ -5319,6 +5333,9 @@
 "conflicts": [
 "crates/pdf/src/export.rs",
 "crates/pdf/src/exporter.rs",
+"crates/pdf/src/exporter/nav.rs",
+"crates/pdf/src/exporter/text.rs",
+"crates/pdf/src/lib.rs",
 "crates/pdf/src/tags.rs"
 ],
 "render": true,
@@ -5351,7 +5368,7 @@
 "title": "Proofing: hide spelling or grammar errors in this document only",
 "author": "dotCooCoo",
 "draft": false,
-"head": "dddb2a7bd0bb84df83e2ca31b3af9bf4e3e21020",
+"head": "527589e49ddc0104890a9efe28e6193bca61741d",
 "mine": false,
 "conflicts": [],
 "render": true,
@@ -5360,48 +5377,25 @@
 ]
 },
 {
-"n": 4321,
-"title": "Home \u203a Numbering: add the a. b. c. preset; another preset changes a numbered list instead of turning it off (#4281)",
-"author": "dhruvLearner8",
-"draft": false,
-"head": "9cdc60b2c1cc954e25680bc0806af50cc6ebbb5b",
-"mine": false,
-"conflicts": [],
-"render": false,
-"stale": []
-},
-{
-"n": 4322,
-"title": "A list item that changes level takes the new level's indents and drops a direct indent (#4287)",
-"author": "dhruvLearner8",
-"draft": false,
-"head": "2973a2f4f345a11d62a77d777a67b5e964f4bc13",
-"mine": false,
-"conflicts": [],
-"render": false,
-"stale": []
-},
-{
 "n": 4338,
 "title": "fix(fonts): right-to-left fallback no longer depends on what loaded before (#4300)",
 "author": "MyAIPlugins",
 "draft": false,
 "head": "aea0095e602f4448132c6881f66f3ab4c6f568e9",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/fonts/src/fontdb/catalog.rs",
+"crates/fonts/src/fontdb/fallback.rs"
+],
 "render": true,
-"stale": [
-"new commits",
-"measured with its own craft-libs pins",
-"main changed fontdb.rs, fontdb/fallback.rs, fontdb/fallback_data.rs"
-]
+"stale": []
 },
 {
 "n": 4339,
 "title": "feat(fonts,layout,ui): add Hebrew font catalog, serif/sans substitution, and mixed RTL/LTR BiDi support",
 "author": "hrb9",
 "draft": false,
-"head": "5a9c16b93cc1599c44f4f7aadee93db8c2f4c273",
+"head": "92df3c6a2e20b5f931ed4fb2658a3d7442a4d90a",
 "mine": false,
 "conflicts": [],
 "render": true,
@@ -5416,7 +5410,9 @@
 "draft": false,
 "head": "acde9d99e1b6534e11da4ddaeb67dfbfd1810897",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/session/run.rs"
+],
 "render": false,
 "stale": []
 },
@@ -5461,7 +5457,8 @@
 "crates/docx/src/read/props.rs",
 "crates/docx/src/write/props.rs",
 "crates/layout/src/lib.rs",
-"crates/layout/src/para.rs"
+"crates/layout/src/para.rs",
+"crates/layout/src/tests_pages.rs"
 ],
 "render": true,
 "stale": []
@@ -5474,7 +5471,8 @@
 "head": "451a675d5c5f49561615ffbe3f0b894049e7e633",
 "mine": false,
 "conflicts": [
-"apps/wordcraft-cli/src/main.rs"
+"apps/wordcraft-cli/src/main.rs",
+"crates/engine/src/file_access.rs"
 ],
 "render": false,
 "stale": []
@@ -5508,11 +5506,17 @@
 "draft": false,
 "head": "06e6400e92006d082bcf582440fdeb8d09153ab3",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/cmd/file.rs",
+"crates/engine/src/cmd/references/fields.rs",
+"crates/engine/src/session.rs",
+"crates/engine/src/session/documents.rs",
+"crates/engine/src/session/lifecycle.rs",
+"crates/engine/src/session/snapshot.rs",
+"crates/layout/src/fields.rs"
+],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 4432,
@@ -5569,7 +5573,8 @@
 "conflicts": [
 "crates/fonts/src/fontdb.rs",
 "crates/fonts/src/lib.rs",
-"crates/layout/src/para.rs"
+"crates/layout/src/para.rs",
+"crates/render/src/lib.rs"
 ],
 "render": true,
 "stale": []
@@ -5594,7 +5599,9 @@
 "draft": false,
 "head": "9dc3b2aa9468885859b4b01613272fb25c1be081",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/render/src/lib.rs"
+],
 "render": true,
 "stale": [
 "measured with its own craft-libs pins",
@@ -5683,7 +5690,8 @@
 "conflicts": [
 "crates/fonts/src/fontdb.rs",
 "crates/fonts/src/lib.rs",
-"crates/layout/src/para.rs"
+"crates/layout/src/para.rs",
+"crates/render/src/lib.rs"
 ],
 "render": true,
 "stale": []
@@ -5751,11 +5759,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits",
-"measured with its own craft-libs pins",
-"main changed display.rs, display/objects.rs, exporter.rs"
-]
+"stale": []
 },
 {
 "n": 4494,
@@ -5776,7 +5780,8 @@
 "head": "5ccb157d206a87457610d4110543decaf48e57f4",
 "mine": false,
 "conflicts": [
-"crates/fonts/src/lib.rs"
+"crates/fonts/src/lib.rs",
+"crates/layout/src/para/builder.rs"
 ],
 "render": true,
 "stale": []
@@ -5789,7 +5794,8 @@
 "head": "0705b715ae342759ff0fc708d243d7a554b5a430",
 "mine": false,
 "conflicts": [
-"crates/layout/src/flow.rs"
+"crates/layout/src/flow.rs",
+"crates/layout/src/para/builder.rs"
 ],
 "render": true,
 "stale": []
@@ -5826,7 +5832,9 @@
 "draft": false,
 "head": "830367dc7eb7a1b599664b547f447ba976bd5ff9",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/fonts/src/lib.rs"
+],
 "render": true,
 "stale": [
 "measured with its own craft-libs pins",
@@ -5894,9 +5902,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 4571,
@@ -5944,22 +5950,6 @@
 ]
 },
 {
-"n": 4582,
-"title": "deps: harfrust 0.15 (split from the cargo-dependencies group)",
-"author": "Harrison-Booth",
-"draft": false,
-"head": "52773d2f7b5300e19a79db5c48549a98b79cc89a",
-"mine": false,
-"conflicts": [
-"Cargo.lock",
-"crates/fonts/src/fontdb/face.rs",
-"crates/fonts/src/fontdb/names.rs",
-"crates/fonts/src/lib.rs"
-],
-"render": true,
-"stale": []
-},
-{
 "n": 4593,
 "title": "RTF: preserve per-section headers and footers on export",
 "author": "ro-legal-docx",
@@ -6001,17 +5991,6 @@
 "stale": []
 },
 {
-"n": 4614,
-"title": "Layout: a right tab past the right indent takes its text up to the stop, as in Word",
-"author": "dfgodvan",
-"draft": false,
-"head": "af9dca95de1c62a039545d1e6fbe45581099f916",
-"mine": false,
-"conflicts": [],
-"render": true,
-"stale": []
-},
-{
 "n": 4615,
 "title": "DOCX: keep ActiveX controls on save and draw a placeholder box (#3597)",
 "author": "Harrison-Booth",
@@ -6022,21 +6001,6 @@
 "crates/docx/src/read/story/vml.rs",
 "crates/docx/src/write/embed.rs",
 "crates/docx/src/write/story/object.rs"
-],
-"render": true,
-"stale": []
-},
-{
-"n": 4619,
-"title": "Fonts: report a missing Word core font with no metric twin",
-"author": "Harrison-Booth",
-"draft": false,
-"head": "0aaef7a5bddd9e22760f772ba131d5345d5d3d4a",
-"mine": false,
-"conflicts": [
-"Cargo.lock",
-"apps/wordcraft-cli/src/main.rs",
-"crates/fonts/src/word.rs"
 ],
 "render": true,
 "stale": []
@@ -6131,11 +6095,12 @@
 "draft": false,
 "head": "074ecd06d8a8bfd2d5b71812174126f73b393de4",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/doc/src/resolve.rs",
+"crates/fonts/src/fontdb/fallback.rs"
+],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 4642,
@@ -6190,7 +6155,7 @@
 "title": "Tracked Delete Rows / Delete Table mark the rows deleted",
 "author": "Harrison-Booth",
 "draft": false,
-"head": "22ccd3f7359f488fe6b5b264e9984077316ab8b3",
+"head": "24291f6065879623aa7fb73c22d5bf32ca2b4a16",
 "mine": false,
 "conflicts": [
 "crates/docx/src/read/story/blocks.rs",
@@ -6298,7 +6263,8 @@
 "head": "e12485931fa1e1066a9714945120996d26bbe3bc",
 "mine": false,
 "conflicts": [
-"crates/layout/src/para.rs"
+"crates/layout/src/para.rs",
+"crates/layout/src/pass.rs"
 ],
 "render": true,
 "stale": []
@@ -6495,7 +6461,7 @@
 "title": "Lists: inherit numbering and align hanging paragraph indents",
 "author": "ro-legal-docx",
 "draft": false,
-"head": "bcf7e4af7c82f5ceec978f45628ebd21cbc55140",
+"head": "8aa46c19aea05aceb5a5996ba32c96734c390d03",
 "mine": false,
 "conflicts": [],
 "render": false,
@@ -6522,7 +6488,8 @@
 "conflicts": [
 "apps/wordcraft-cli/src/main.rs",
 "crates/engine/src/cmd/tools/actions.rs",
-"crates/engine/src/lib.rs"
+"crates/engine/src/lib.rs",
+"crates/mcp/src/lib.rs"
 ],
 "render": false,
 "stale": []
@@ -6535,6 +6502,8 @@
 "head": "31b3cecc363e734387c2143656d3cf37091e578d",
 "mine": false,
 "conflicts": [
+"crates/doc/src/props.rs",
+"crates/doc/src/props/char_props.rs",
 "crates/docx/src/read/props.rs",
 "crates/docx/src/read/story.rs",
 "crates/docx/src/read/story/fields.rs",
@@ -6616,7 +6585,9 @@
 "draft": false,
 "head": "744d6fcc8eb8f564c91e4495da3cd8324860cbb1",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/doc/src/para.rs"
+],
 "render": false,
 "stale": []
 },
@@ -6679,7 +6650,9 @@
 "draft": false,
 "head": "dda3bc38a719c0cdf1e734aef576c1c42d2a2d3f",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/layout/src/flow.rs"
+],
 "render": true,
 "stale": [
 "measured with its own craft-libs pins",
@@ -6704,7 +6677,9 @@
 "draft": false,
 "head": "e4e858d0aad02a99a0d721a378099e6d82ab353c",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/cmd/insert/links.rs"
+],
 "render": true,
 "stale": []
 },
@@ -6720,6 +6695,7 @@
 "crates/doc/src/resolve.rs",
 "crates/docx/src/write/props.rs",
 "crates/engine/src/cmd/format.rs",
+"crates/engine/src/cmd/para/styles.rs",
 "crates/fonts/src/lib.rs",
 "crates/layout/src/display/objects.rs",
 "crates/layout/src/para/builder.rs"
@@ -6735,7 +6711,8 @@
 "head": "cb19a6897b4dc8c4dddf93a73646b4c981630755",
 "mine": false,
 "conflicts": [
-"assets/spelling/en-extra.txt"
+"assets/spelling/en-extra.txt",
+"crates/engine/src/cmd/tools/typing.rs"
 ],
 "render": false,
 "stale": []
@@ -6765,7 +6742,9 @@
 "draft": false,
 "head": "f770eb1d9855efad4ff7d208beb38e6d57ac8fa6",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/layout/src/table_flow.rs"
+],
 "render": true,
 "stale": []
 },
@@ -6875,7 +6854,9 @@
 "draft": false,
 "head": "6c886d996df3a68b156a362fe400d606063e7341",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/doc/src/para.rs"
+],
 "render": false,
 "stale": []
 },
@@ -6884,11 +6865,11 @@
 "title": "Honor DOCX vertical text alignment and table line grids",
 "author": "cyfung1031",
 "draft": false,
-"head": "ad4ddda2618ad39ad826fd76d969b6f957652044",
+"head": "732c263c876a29f28be69aeb2dfab5df7b8c9532",
 "mine": false,
 "conflicts": [
-"crates/docx/src/model_bridge.rs",
-"crates/layout/src/display/lines.rs"
+"crates/doc/src/resolve.rs",
+"crates/layout/src/floats.rs"
 ],
 "render": true,
 "stale": []
@@ -6898,7 +6879,7 @@
 "title": "Fix multiple line spacing on document grids (fix #4859)",
 "author": "cyfung1031",
 "draft": false,
-"head": "a0fb1dae5c390532d9e30d88322a76883b837cff",
+"head": "0a96471b0fe57abf067fa3e2e7580fdc4c961f4b",
 "mine": false,
 "conflicts": [
 "crates/layout/src/para/lines.rs"
@@ -6959,7 +6940,8 @@
 "head": "f68a548ed73d18c9c9bea043cf083a0da00e0374",
 "mine": false,
 "conflicts": [
-"crates/engine/src/cmd/edit.rs"
+"crates/engine/src/cmd/edit.rs",
+"crates/engine/src/doc_state.rs"
 ],
 "render": false,
 "stale": []
@@ -6969,11 +6951,9 @@
 "title": "SmartArt Text Pane: drag to arrange levels, item colour opacity",
 "author": "fluorine",
 "draft": false,
-"head": "20396ddf48b34d72422819b3c28f2397c7e6ce1b",
+"head": "331958a1dd3c949c222a5acf30941fa1b7563dc1",
 "mine": false,
-"conflicts": [
-"craft-i18n.rev"
-],
+"conflicts": [],
 "render": true,
 "stale": [
 "new commits"
@@ -6987,9 +6967,13 @@
 "head": "bd51630399a9673f6b0137165adc5fb838bf8d83",
 "mine": false,
 "conflicts": [
+"crates/doc/src/edit.rs",
+"crates/engine/src/cmd/insert.rs",
 "crates/engine/src/cmd/insert/header_footer.rs",
 "crates/engine/src/cmd/page.rs",
-"crates/engine/src/cmd/tools/specs.rs"
+"crates/engine/src/cmd/tools/specs.rs",
+"crates/layout/src/page.rs",
+"crates/layout/src/pass.rs"
 ],
 "render": true,
 "stale": []
@@ -7050,7 +7034,7 @@
 "render": true,
 "stale": [
 "measured with its own craft-libs pins",
-"main changed fontdb/face.rs, fontdb/names.rs"
+"main changed fontdb/catalog.rs, fontdb/face.rs, fontdb/names.rs"
 ]
 },
 {
@@ -7129,7 +7113,8 @@
 "crates/layout/src/ctx.rs",
 "crates/layout/src/flow.rs",
 "crates/layout/src/lib.rs",
-"crates/layout/src/pass.rs"
+"crates/layout/src/pass.rs",
+"crates/layout/src/textbox.rs"
 ],
 "render": true,
 "stale": []
@@ -7139,46 +7124,48 @@
 "title": "fonts: SubstituteProvider hook for app-supplied named substitutes",
 "author": "xiaojunyang0805",
 "draft": false,
-"head": "e303cb95d74bc9fd75c0da0d9f6f21067d3ffcba",
+"head": "5cc69f5c30f6a67a4f160811b6d5b4467351febd",
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": []
+"stale": [
+"new commits"
+]
 },
 {
 "n": 5003,
 "title": "layout: character-grid cells for large text, *Chars indents in grid cells",
 "author": "xiaojunyang0805",
 "draft": false,
-"head": "5bb02c46e129e45e41db313afd9a54592c9dafda",
+"head": "475a8cdc959093a7bd6f32b5e326114d7628f35d",
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": []
+"stale": [
+"new commits"
+]
 },
 {
 "n": 5004,
 "title": "layout: kinsoku sets gain curly quotes, per-mille and Celsius",
 "author": "xiaojunyang0805",
 "draft": false,
-"head": "e7c0550e8d671ddfcf36a9ff55d2492eb09dc4a2",
+"head": "fad86a9e4011a5ddb3a48ac43ae6f091d62158c4",
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": []
+"stale": [
+"new commits"
+]
 },
 {
 "n": 5005,
 "title": "doc, docx, layout: w:hint=\"eastAsia\" and named East Asian substitutes",
 "author": "xiaojunyang0805",
 "draft": false,
-"head": "b9081fa8012d57250b20b14fe8c7f90147e35bb1",
+"head": "0d310173c6906a638d365d0ecae5b12ccd057a2c",
 "mine": false,
-"conflicts": [
-"crates/docx/src/read/props.rs",
-"crates/docx/src/write/props.rs",
-"crates/layout/src/para/builder.rs"
-],
+"conflicts": [],
 "render": true,
 "stale": []
 },
@@ -7187,17 +7174,9 @@
 "title": "doc, docx, layout: East Asian punctuation compression (w:characterSpacingControl)",
 "author": "xiaojunyang0805",
 "draft": false,
-"head": "da0ab31dc5b9d729e2aef32346b4762a6d331293",
+"head": "181f929d0ecd7aa95a0db3b66a4c253f2b2251a5",
 "mine": false,
-"conflicts": [
-"crates/doc/src/settings.rs",
-"crates/docx/src/read/meta.rs",
-"crates/docx/src/write/settings.rs",
-"crates/layout/src/para.rs",
-"crates/layout/src/para/grid.rs",
-"crates/layout/src/para/lines.rs",
-"crates/layout/src/para/paragraph.rs"
-],
+"conflicts": [],
 "render": true,
 "stale": []
 },
@@ -7209,6 +7188,7 @@
 "head": "874d1945ddeadb2959219849ca3670b6dafd413c",
 "mine": false,
 "conflicts": [
+"crates/doc/src/props.rs",
 "crates/docx/src/read/props.rs",
 "crates/docx/src/read/styles.rs",
 "crates/docx/src/write/props.rs",
@@ -7308,7 +7288,9 @@
 "draft": false,
 "head": "3951c04cfaee052479762944cb050a341fbd6bfa",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/io/safe_save.rs"
+],
 "render": false,
 "stale": []
 },
@@ -7317,20 +7299,26 @@
 "title": "Fonts: TH SarabunIT\u0e59 no longer stands in for TH SarabunPSK",
 "author": "pakiat",
 "draft": false,
-"head": "d51ef18fec5b9e95344d11832f1126a7cc31787d",
+"head": "383d6fd840416962c500cd5572580d49866c75e4",
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": []
+"stale": [
+"new commits"
+]
 },
 {
 "n": 5061,
 "title": "AutoFormat: a new list item's lead-in takes the formatting of the one before it",
 "author": "dotCooCoo",
 "draft": false,
-"head": "c7e8a5227391c0a4537871b081a19c4c14d73df7",
+"head": "fd694a06b7a66d14c073c4854cb9a04377e31d3d",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/cmd/text/delete.rs",
+"crates/engine/src/session/query.rs",
+"crates/engine/src/session/run.rs"
+],
 "render": false,
 "stale": []
 },
@@ -7384,7 +7372,9 @@
 "draft": false,
 "head": "77d4c084d6d5813e6c74321dd92f7ce36d722c89",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/fonts/src/lib.rs"
+],
 "render": true,
 "stale": []
 },
@@ -7396,6 +7386,7 @@
 "head": "57abff2771a9ff732997fff14c87ca905eac43f8",
 "mine": false,
 "conflicts": [
+"crates/layout/src/floats.rs",
 "crates/layout/src/table_flow.rs"
 ],
 "render": true,
@@ -7412,7 +7403,8 @@
 "crates/docx/src/read/story/vml.rs",
 "crates/layout/src/para/grid.rs",
 "crates/layout/src/para/lines.rs",
-"crates/layout/src/para/paragraph.rs"
+"crates/layout/src/para/paragraph.rs",
+"crates/layout/src/textbox.rs"
 ],
 "render": true,
 "stale": []
@@ -7488,13 +7480,15 @@
 "title": "Layout: keep with next lets the last line's leading run into the bottom margin, as when the line is placed",
 "author": "dfgodvan",
 "draft": false,
-"head": "a2fcaf2348307bf374fceb0531c80cb3ded07316",
+"head": "62055721a06dfeb7f14760b96888e7e02c8ef4b5",
 "mine": false,
 "conflicts": [
 "crates/layout/src/flow.rs"
 ],
 "render": true,
-"stale": []
+"stale": [
+"new commits"
+]
 },
 {
 "n": 5098,
@@ -7525,9 +7519,12 @@
 "title": "AutoFormat: Define styles based on your formatting gives text formatted like a heading its style",
 "author": "dotCooCoo",
 "draft": false,
-"head": "7305829b24579cf7c3853fb17f0a43ea06c1fe34",
+"head": "a2d15ac9acef20a6e3880dd46ad031d263dbef59",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/cmd/review/changes.rs",
+"crates/engine/src/session.rs"
+],
 "render": false,
 "stale": []
 },
@@ -7541,7 +7538,9 @@
 "conflicts": [
 "Cargo.lock",
 "apps/wordcraft-cli/Cargo.toml",
-"crates/pdf/src/lib.rs"
+"apps/wordcraft-cli/src/main.rs",
+"crates/pdf/src/lib.rs",
+"crates/pdf/src/metadata.rs"
 ],
 "render": true,
 "stale": []
@@ -7559,9 +7558,11 @@
 "apps/wordcraft-cli/src/main.rs",
 "crates/engine/Cargo.toml",
 "crates/engine/src/cmd/file.rs",
+"crates/engine/src/io.rs",
 "crates/engine/src/io_ext.rs",
 "crates/pdf/src/export.rs",
-"crates/pdf/src/lib.rs"
+"crates/pdf/src/lib.rs",
+"crates/pdf/src/metadata.rs"
 ],
 "render": true,
 "stale": []
@@ -7595,11 +7596,11 @@
 "draft": false,
 "head": "75068897c704276ce8cdb5ce77f5d1e68dd4f8d8",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/layout/src/para/lines.rs"
+],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 5139,
@@ -7637,7 +7638,9 @@
 "draft": false,
 "head": "97203eb2cf0012efa0bc23a2a62da70498985a00",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/cmd/review.rs"
+],
 "render": false,
 "stale": []
 },
@@ -7774,7 +7777,9 @@
 "draft": false,
 "head": "1a76f8b365cf26af758bc247303305a6835da572",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/layout/src/table.rs"
+],
 "render": true,
 "stale": [
 "new commits"
@@ -7787,11 +7792,11 @@
 "draft": false,
 "head": "01ed24147f27c7d7615c44051cbfda771090a51f",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/layout/src/para/paragraph.rs"
+],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 5181,
@@ -7873,9 +7878,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 5201,
@@ -7884,7 +7887,9 @@
 "draft": false,
 "head": "aa1f2a7e4304342b4eae1fd90093398b9686e642",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/cmd/para.rs"
+],
 "render": false,
 "stale": []
 },
@@ -7917,6 +7922,7 @@
 "crates/docx/src/read/story/runs.rs",
 "crates/docx/src/write/story/object.rs",
 "crates/docx/src/xml.rs",
+"crates/engine/src/io/safe_save.rs",
 "crates/formats/src/model/from_doc.rs",
 "crates/layout/src/display/objects.rs"
 ],
@@ -7948,7 +7954,8 @@
 "crates/docx/src/read/story/vml.rs",
 "crates/docx/src/write/story/drawing.rs",
 "crates/layout/src/boxes.rs",
-"crates/layout/src/floats.rs"
+"crates/layout/src/floats.rs",
+"crates/layout/src/textbox.rs"
 ],
 "render": true,
 "stale": []
@@ -7958,7 +7965,7 @@
 "title": "Track changes: review.changes lists a deletion made inside another author's insertion",
 "author": "Mr-Moonsilver",
 "draft": false,
-"head": "2f3245e49a5ddc5506f16494241dbd49701919eb",
+"head": "57d49402d7c3e27879c097accb497d12de01e660",
 "mine": false,
 "conflicts": [],
 "render": false,
@@ -7969,9 +7976,10 @@
 "title": "Review: Reviewing Pane lists the tracked changes, with Accept and Reject per change",
 "author": "Mr-Moonsilver",
 "draft": false,
-"head": "6f8ed600361aeeb544139d0d79cc2c717866be15",
+"head": "418c709833fdd142a393db0ae347512ca5ca4606",
 "mine": false,
 "conflicts": [
+"crates/engine/src/cmd/review.rs",
 "crates/engine/src/cmd/review/changes.rs"
 ],
 "render": false,
@@ -8068,9 +8076,12 @@
 "title": "DOCX: keep bookmarks placed directly in table rows (cell-range bookmarks)",
 "author": "ro-legal-docx",
 "draft": true,
-"head": "9a7e2a5da62aa2774251471de4c7dd74313186b0",
+"head": "3007a6247bea89112868b3723b7aa6f219ce640a",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"Cargo.lock",
+"Cargo.toml"
+],
 "render": true,
 "stale": [
 "new commits"
@@ -8146,7 +8157,9 @@
 "draft": false,
 "head": "bbaf31c19570c96572172b6bdf2e7135a0c79a0d",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/layout/src/flow.rs"
+],
 "render": true,
 "stale": [
 "measured with its own craft-libs pins",
@@ -8162,9 +8175,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 5307,
@@ -8229,6 +8240,7 @@
 "head": "0df8aa9a283bbd8af966e9887cf427f36e6e9058",
 "mine": false,
 "conflicts": [
+"crates/doc/src/props.rs",
 "crates/docx/src/read/story.rs",
 "crates/docx/src/read/story/runs.rs",
 "crates/docx/src/write/story.rs",
@@ -8242,9 +8254,13 @@
 "title": "DOCX: keep Word 2010 custom number formats \u2014 patent [0001] paragraph numbering",
 "author": "hshamilt",
 "draft": false,
-"head": "d3a1298bed4ae3f0ee7e62871d46fc6c7c339467",
+"head": "544ca722577f325c8750cc1d03a1708a8d845291",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"Cargo.lock",
+"Cargo.toml",
+"crates/layout/src/styleref.rs"
+],
 "render": true,
 "stale": [
 "new commits"
@@ -8257,7 +8273,9 @@
 "draft": false,
 "head": "7086cbcf539c9dbd5bff31cebe4b6f83fd622507",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/cmd/file.rs"
+],
 "render": false,
 "stale": []
 },
@@ -8352,12 +8370,12 @@
 "title": "Khmer: native wrapping, proofing and word counts",
 "author": "sungkhum",
 "draft": false,
-"head": "ff37b159c6aa18fb68e6b118b4a2a9ba05966c01",
+"head": "c273d14b96a3f70ee6f1bd6c5d9e297d027e9826",
 "mine": false,
 "conflicts": [
 "Cargo.lock",
 "Cargo.toml",
-"craft-i18n.rev"
+"crates/engine/src/cmd/caret.rs"
 ],
 "render": true,
 "stale": []
@@ -8447,20 +8465,6 @@
 "stale": []
 },
 {
-"n": 5412,
-"title": "DOCX save: pad equation matrices only within a cell budget",
-"author": "dylanmtaylor",
-"draft": false,
-"head": "74034ec3cbf59e7633b1c179abe5de314a88bba1",
-"mine": false,
-"conflicts": [
-"crates/docx/src/write/math.rs",
-"crates/docx/src/xml.rs"
-],
-"render": true,
-"stale": []
-},
-{
 "n": 5422,
 "title": "Options: Show bookmarks draws grey brackets round bookmarks, as in Word (#3572)",
 "author": "ljkx",
@@ -8468,32 +8472,6 @@
 "head": "79fb3054a5affb28983150b9bb77cf23e3efe683",
 "mine": false,
 "conflicts": [],
-"render": true,
-"stale": []
-},
-{
-"n": 5427,
-"title": "Metafiles: hold a placed pen width to what covers the frame",
-"author": "dylanmtaylor",
-"draft": false,
-"head": "9ed29eb8bff988540058a9ede0c414b04c5faef7",
-"mine": false,
-"conflicts": [
-"crates/metafile/src/place.rs"
-],
-"render": false,
-"stale": []
-},
-{
-"n": 5433,
-"title": "Layout: find comment anchors in one pass over a paragraph's objects",
-"author": "dylanmtaylor",
-"draft": false,
-"head": "2763610d65ed4efc7564ed76ed18611e6abd2829",
-"mine": false,
-"conflicts": [
-"crates/layout/src/balloons.rs"
-],
 "render": true,
 "stale": []
 },
@@ -8518,6 +8496,7 @@
 "head": "4510fc5efb30a434145f33a7711ec6b2f526d658",
 "mine": false,
 "conflicts": [
+"crates/pdf/src/exporter.rs",
 "crates/pdf/src/picture.rs"
 ],
 "render": true,
@@ -8568,13 +8547,13 @@
 "title": "fonts: a document's embedded fonts belong to that document",
 "author": "xiaojunyang0805",
 "draft": false,
-"head": "d37de228e5859f404a96eee4eaa9ef518e732e28",
+"head": "a874fc801674cf3accba65ef52b3e9eeea50d664",
 "mine": false,
-"conflicts": [
-"crates/fonts/src/fontdb/fallback.rs"
-],
+"conflicts": [],
 "render": true,
-"stale": []
+"stale": [
+"new commits"
+]
 },
 {
 "n": 5483,
@@ -8598,6 +8577,8 @@
 "head": "1dfdf41b025edd3eb8c283c687a0dc125c1e59ae",
 "mine": false,
 "conflicts": [
+"crates/engine/src/cmd/file.rs",
+"crates/formats/src/lib.rs",
 "crates/formats/src/mht.rs"
 ],
 "render": false,
@@ -8660,7 +8641,9 @@
 "draft": false,
 "head": "d44c64a842c6240aac4e6cdb6a99cb6674ba896f",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/session/query.rs"
+],
 "render": false,
 "stale": []
 },
@@ -8671,7 +8654,9 @@
 "draft": false,
 "head": "bfdfb5581d7106ebd38804a7b5a704bcbfa741bf",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/session/run.rs"
+],
 "render": false,
 "stale": []
 },
@@ -8687,37 +8672,15 @@
 "stale": []
 },
 {
-"n": 5545,
-"title": "Header Margin anchors: centre in the rendered body, bottom included (#2485 follow-up)",
-"author": "mmazzieri",
-"draft": false,
-"head": "dbc0c30fe18a5e750246ba8aef07373f7ae898bd",
-"mine": false,
-"conflicts": [
-"crates/layout/src/boxes.rs"
-],
-"render": true,
-"stale": []
-},
-{
-"n": 5546,
-"title": "Different first page: no first-page header on a continuous section's second page",
-"author": "mmazzieri",
-"draft": false,
-"head": "989fa17544cf2db2d1b0df64ce97ec7a83c8b083",
-"mine": false,
-"conflicts": [],
-"render": true,
-"stale": []
-},
-{
 "n": 5554,
 "title": "Context menu: Accept Change and Reject Change on a tracked change",
 "author": "jimprince",
 "draft": false,
 "head": "d9f1afcb478afc0aa54a01691623d05145ee9226",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/cmd/review/changes.rs"
+],
 "render": false,
 "stale": []
 },
@@ -8739,7 +8702,11 @@
 "draft": false,
 "head": "4abbac4dc98e65a9c225f214ddc9957410580de8",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"Cargo.lock",
+"crates/layout/src/para/builder.rs",
+"crates/layout/src/para/paragraph.rs"
+],
 "render": true,
 "stale": []
 },
@@ -8785,7 +8752,8 @@
 "crates/docx/src/write/story/drawing.rs",
 "crates/engine/src/cmd/objects/specs.rs",
 "crates/formats/src/model/to_doc.rs",
-"crates/layout/src/display/objects.rs"
+"crates/layout/src/display/objects.rs",
+"crates/pdf/src/exporter.rs"
 ],
 "render": true,
 "stale": []
@@ -8885,7 +8853,11 @@
 "draft": false,
 "head": "a44e9b49ee5e18b6dcbc8722e58aaa8eb90978dd",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/cmd/canvas.rs",
+"crates/engine/src/cmd/column.rs",
+"crates/engine/src/cmd/edit.rs"
+],
 "render": false,
 "stale": []
 },
@@ -8896,7 +8868,10 @@
 "draft": false,
 "head": "c37a08b1b4051c85eccd89e910ac8a1a14451453",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/doc/src/edit.rs",
+"crates/engine/src/cmd/tools/compare.rs"
+],
 "render": false,
 "stale": []
 },
@@ -8909,47 +8884,32 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 5630,
 "title": "Layout: a table in a text frame floats where the frame says",
 "author": "kennyfs",
 "draft": false,
-"head": "e434154317f6ecab77b04b14790e84685ab81320",
+"head": "d84100dcd19437ae4ee09afb2d0f8878465daa36",
 "mine": false,
 "conflicts": [
-"crates/layout/src/boxes.rs"
+"crates/layout/src/table.rs"
 ],
 "render": true,
-"stale": []
-},
-{
-"n": 5631,
-"title": "Word 2003 XML: text flow, fixed table layout, frame anchors and hyphenated values",
-"author": "kennyfs",
-"draft": false,
-"head": "eb08f12360b9b32445256bec15ecfd2ae8d9a98c",
-"mine": false,
-"conflicts": [
-"crates/docx/src/wordml2003.rs",
-"crates/docx/src/wordml2003_write.rs"
-],
-"render": true,
-"stale": []
+"stale": [
+"new commits"
+]
 },
 {
 "n": 5634,
 "title": "Layout: turned cell text never makes a row taller, as in Word",
 "author": "kennyfs",
 "draft": false,
-"head": "c3452d4dae31fa2391c8fcfaada04843665788b0",
+"head": "6b8d60dd69815d480837525524c0e755eff74853",
 "mine": false,
 "conflicts": [
-"crates/layout/src/boxes.rs",
-"crates/layout/src/table.rs"
+"crates/layout/src/boxes.rs"
 ],
 "render": true,
 "stale": [
@@ -8992,7 +8952,9 @@
 "draft": false,
 "head": "61645118bcd33672cfb4af2c3ca2d7b0fee503d4",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/cmd/references/numbers.rs"
+],
 "render": false,
 "stale": []
 },
@@ -9003,7 +8965,9 @@
 "draft": false,
 "head": "adc9633387d3a56f8c94b8fc9decf07fe4f3eba1",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/cmd/insert.rs"
+],
 "render": false,
 "stale": []
 },
@@ -9018,7 +8982,12 @@
 "apps/wordcraft-cli/src/main.rs",
 "crates/docx/src/package.rs",
 "crates/docx/src/read.rs",
-"crates/docx/src/read/chunk.rs"
+"crates/docx/src/read/chunk.rs",
+"crates/engine/src/cmd/file.rs",
+"crates/engine/src/session.rs",
+"crates/engine/src/session/documents.rs",
+"crates/engine/src/session/lifecycle.rs",
+"crates/engine/src/session/snapshot.rs"
 ],
 "render": true,
 "stale": []
@@ -9028,11 +8997,12 @@
 "title": "Add Thai Distributed alignment and capped Thai justification",
 "author": "prasertsakd",
 "draft": false,
-"head": "11cd2987422dd13aae1dee8e475882a7a19296bc",
+"head": "c3e98c397d04f494e007a98c35d5b20ae1825d26",
 "mine": false,
 "conflicts": [
 "Cargo.lock",
-"Cargo.toml"
+"Cargo.toml",
+"crates/layout/src/para/lines.rs"
 ],
 "render": true,
 "stale": []
@@ -9044,7 +9014,10 @@
 "draft": false,
 "head": "be6ec972c2721e5c22932e61ffc574e146031119",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/cmd/file.rs",
+"crates/engine/src/session/run.rs"
+],
 "render": false,
 "stale": []
 },
@@ -9088,24 +9061,15 @@
 "stale": []
 },
 {
-"n": 5749,
-"title": "Automation roots: compare names exactly and refuse COM\u00b9 to LPT\u00b3",
-"author": "adikshan11",
-"draft": false,
-"head": "154982988acc99e6b875e867b8ab572b7b63a6f6",
-"mine": false,
-"conflicts": [],
-"render": false,
-"stale": []
-},
-{
 "n": 5764,
 "title": "Table borders of width 0: layout and Table Style Modify (DOCX/ODT/RTF half in craft-libs#2203)",
 "author": "kevinj24fr",
 "draft": false,
 "head": "d10cbb911db67f5bd8a7788c3ee2c01c76dc671e",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/layout/src/table.rs"
+],
 "render": true,
 "stale": []
 },
@@ -9130,6 +9094,7 @@
 "head": "232a42901fd76e94eb257acd8602655d4b7f377a",
 "mine": false,
 "conflicts": [
+"crates/doc/src/props/char_props.rs",
 "crates/engine/src/cmd/para/styles.rs"
 ],
 "render": false,
@@ -9160,7 +9125,11 @@
 "draft": false,
 "head": "663cc8fda5cd29621ea98575d12b26ffc532ac59",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/cmd/file.rs",
+"crates/engine/src/io.rs",
+"crates/engine/src/session/snapshot.rs"
+],
 "render": false,
 "stale": []
 },
@@ -9243,7 +9212,8 @@
 "mine": false,
 "conflicts": [
 "apps/wordcraft-cli/src/main.rs",
-"crates/engine/src/cmd/file.rs"
+"crates/engine/src/cmd/file.rs",
+"crates/formats/src/lib.rs"
 ],
 "render": false,
 "stale": []
@@ -9253,24 +9223,9 @@
 "title": "#4246: Click and Type places the caret in empty page space",
 "author": "socrabs151",
 "draft": false,
-"head": "31293cedccae00608ff6dc4a359c408c9a9baa01",
+"head": "f99aecc37b61ba705aea6abba50f6bc0624dac50",
 "mine": false,
-"conflicts": [
-"crates/engine/src/cmd/caret.rs"
-],
-"render": true,
-"stale": []
-},
-{
-"n": 5850,
-"title": "layout: wrap field results across multiple lines within margins (#5838)",
-"author": "batistalucasv",
-"draft": false,
-"head": "2c0c4fb50d1e412e7b5785dd1eacf3a3d3fec089",
-"mine": false,
-"conflicts": [
-"crates/engine/src/session/run.rs"
-],
+"conflicts": [],
 "render": true,
 "stale": [
 "new commits"
@@ -9281,20 +9236,7 @@
 "title": "Fix: pair edited paragraphs by text similarity during document comparison (#5861)",
 "author": "batistalucasv",
 "draft": false,
-"head": "957f075c7969e03a07533d8e05d35b5046beebdc",
-"mine": false,
-"conflicts": [
-"crates/engine/src/cmd/tools/compare.rs"
-],
-"render": false,
-"stale": []
-},
-{
-"n": 5869,
-"title": "Fix: edit Start at and resolve active section in Page Number Format (#5855)",
-"author": "batistalucasv",
-"draft": false,
-"head": "f7efda2f82cae0bc85f5eef7ae780e54a9533321",
+"head": "2d99b6b558690c32e697169a91c58e152038dd2e",
 "mine": false,
 "conflicts": [],
 "render": false,
@@ -9305,9 +9247,12 @@
 "title": "Compare: diff style definitions as property-change revisions (#5841)",
 "author": "batistalucasv",
 "draft": false,
-"head": "180ddd69c13b4b037302291900b8722d4a4d62cc",
+"head": "86b3e8e13fb74fdaf08b86aaa7542148fa05f7bf",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/docx/Cargo.toml",
+"crates/engine/src/cmd/review/changes.rs"
+],
 "render": true,
 "stale": [
 "new commits"
@@ -9318,7 +9263,7 @@
 "title": "Fields: LISTNUM numbers paragraphs as in Word on F9 and in output; Ctrl+Alt+L inserts one",
 "author": "tpawley2001",
 "draft": false,
-"head": "3ca66b3911ca89ecf86148dd0dcd48d20d422999",
+"head": "b59e8e839b119122a34631f91d0bbd0245acab4b",
 "mine": false,
 "conflicts": [],
 "render": false,
@@ -9348,19 +9293,6 @@
 ],
 "render": true,
 "stale": []
-},
-{
-"n": 5888,
-"title": "PDF: Thai/Lao text layer keeps original vowels and cluster mappings (#5883)",
-"author": "batistalucasv",
-"draft": false,
-"head": "6b5ebf6eb1e82d12ba244518f43a695a79e191fa",
-"mine": false,
-"conflicts": [],
-"render": true,
-"stale": [
-"new commits"
-]
 },
 {
 "n": 5889,
@@ -9400,23 +9332,10 @@
 "title": "AutoFormat Now (Ctrl+Alt+K) applies smart quotes, dashes and list labels to existing text in one undo step",
 "author": "tpawley2001",
 "draft": false,
-"head": "a7b6973e39061de7c7b4b98a15719253e5c945e9",
+"head": "cf14f71f42ad969687c39cfa7cbbb7228cc14882",
 "mine": false,
 "conflicts": [],
 "render": false,
-"stale": []
-},
-{
-"n": 5901,
-"title": "Word 2003 XML: read the document's settings and font table",
-"author": "kennyfs",
-"draft": false,
-"head": "862320b8fc904b3307aa1f869cc00567fb353af8",
-"mine": false,
-"conflicts": [
-"crates/docx/src/wordml2003.rs"
-],
-"render": true,
 "stale": []
 },
 {
@@ -9424,7 +9343,7 @@
 "title": "Dialogs: add paragraph indentation and alignment to Modify Style (#5833)",
 "author": "batistalucasv",
 "draft": false,
-"head": "42d5c172d02140cec0a520ce46ce213043a38d4d",
+"head": "e0df27dde1d0bbc94d5a3bae4d842b73b0c03830",
 "mine": false,
 "conflicts": [],
 "render": false,
@@ -9435,7 +9354,7 @@
 "title": "Tables: text wrapping options in Table Properties (#5884)",
 "author": "batistalucasv",
 "draft": false,
-"head": "397421c9c401418ed373b636f84d547ee2812b84",
+"head": "555e8a326f117f7259fe5a7de22a7f7dc372103c",
 "mine": false,
 "conflicts": [],
 "render": false,
@@ -9459,7 +9378,10 @@
 "draft": false,
 "head": "5c999807d190118ba3787d907c6dc5996be58dea",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/layout/src/table.rs",
+"crates/layout/src/table_flow.rs"
+],
 "render": true,
 "stale": []
 },
@@ -9484,22 +9406,32 @@
 "title": "docx, engine: preserve and resolve row/cell ins/del and tblPrExChange revisions",
 "author": "neilcawse",
 "draft": false,
-"head": "96bab0a702871a76d3b70e575e6ba40e80e7ee37",
+"head": "53a1b5d056b49192664df93866f823b947f6725b",
 "mine": false,
-"conflicts": [],
-"render": true,
-"stale": []
+"conflicts": [
+"crates/doc/src/edit.rs",
+"crates/doc/src/table.rs",
+"crates/engine/src/cmd/fmt_revisions.rs",
+"crates/engine/src/cmd/review/changes.rs",
+"crates/engine/src/cmd/tools/compare.rs"
+],
+"render": false,
+"stale": [
+"new commits"
+]
 },
 {
 "n": 5951,
 "title": "docx, engine: update range fields and preserve revisions and ffData in field results",
 "author": "neilcawse",
 "draft": false,
-"head": "abea453b101f4e00b2eaf59f2002c417292159ac",
+"head": "57714a3edc73533eeaa793d3a3215c945b9133ac",
 "mine": false,
 "conflicts": [],
-"render": true,
-"stale": []
+"render": false,
+"stale": [
+"new commits"
+]
 },
 {
 "n": 5953,
@@ -9507,17 +9439,6 @@
 "author": "neilcawse",
 "draft": false,
 "head": "9e44ac5ceff1a7e9b9653ce1ad7b2a027f42ceb6",
-"mine": false,
-"conflicts": [],
-"render": true,
-"stale": []
-},
-{
-"n": 5954,
-"title": "fonts: check family cmap coverage before loading fallback fonts and clear caches on rescan",
-"author": "neilcawse",
-"draft": false,
-"head": "509bfce55639d16071521579ad3835969beae158",
 "mine": false,
 "conflicts": [],
 "render": true,
@@ -9606,7 +9527,9 @@
 "draft": false,
 "head": "a7e1f2d136834cbe28da241c2b57ade0ee84ae68",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/fonts/src/fontdb/names.rs"
+],
 "render": true,
 "stale": [
 "measured with its own craft-libs pins",
@@ -9618,7 +9541,7 @@
 "title": "Keyboard: shortcut keys for styles (Customize Keyboard \u203a Styles, Modify Style \u203a Format \u203a Shortcut key) (#3910)",
 "author": "tpawley2001",
 "draft": false,
-"head": "c899b71c7361ddf63c71108df6664bd42c7a4c95",
+"head": "0778c4b3c7f6b2f034f7b5fef20313622114e673",
 "mine": false,
 "conflicts": [],
 "render": false,
@@ -9629,7 +9552,7 @@
 "title": "Draw: Action Pen natural gestures \u2014 circle to select, cross out to delete, join/split, caret insert, new line (#5984)",
 "author": "alosslessdev",
 "draft": false,
-"head": "5b40ad70fcdaa31543d7e949be3ed0d15f60ac48",
+"head": "b07946e2df1dcb5af4efe4e147980cdcad5691b3",
 "mine": false,
 "conflicts": [],
 "render": false,
@@ -9640,15 +9563,15 @@
 "title": "Draw: Format Background fill effects \u2014 solid, gradient, picture/texture and pattern (#3930)",
 "author": "alosslessdev",
 "draft": false,
-"head": "af5794e4f2171a3efc58779de3a9b886e4eaf225",
+"head": "7b64d4ee2ebd0f19d8d094b0c62c91192b88fe50",
 "mine": false,
 "conflicts": [
-"crates/engine/src/cmd/design.rs",
-"crates/engine/src/cmd/insert.rs",
 "crates/pdf/src/exporter.rs"
 ],
 "render": true,
-"stale": []
+"stale": [
+"new commits"
+]
 },
 {
 "n": 5992,
@@ -9791,7 +9714,7 @@
 "title": "Equations: stacked scripts in the linear format nest to the right (#6074)",
 "author": "kiwi5boy",
 "draft": false,
-"head": "c1a58c5620376cecd99532b1fcf29d2219e868a2",
+"head": "2efabe64f299d2963ba841cd7223b8868510937e",
 "mine": false,
 "conflicts": [],
 "render": false,
@@ -9802,24 +9725,11 @@
 "title": "Equations: a script on a script prints back the same in linear text (#6075)",
 "author": "kiwi5boy",
 "draft": false,
-"head": "265899b688397f6a300dd3edf9ec5e3f0cbd0e59",
+"head": "8fd3a6d7abbb837ba609a0dd1b1bc4ff7786fa44",
 "mine": false,
 "conflicts": [],
 "render": false,
 "stale": []
-},
-{
-"n": 6091,
-"title": "Lowered pictures: the comment and the gap note say what layout does now",
-"author": "Morzilla",
-"draft": false,
-"head": "3e5c6ce405c241a06e31c966cde31e91aa3d3bce",
-"mine": false,
-"conflicts": [],
-"render": true,
-"stale": [
-"new commits"
-]
 },
 {
 "n": 6092,
@@ -9830,9 +9740,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 6093,
@@ -9861,9 +9769,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 6103,
@@ -9883,18 +9789,9 @@
 "draft": false,
 "head": "3971a292f3126c3b54e06f6d2a1a7514e400eac4",
 "mine": false,
-"conflicts": [],
-"render": true,
-"stale": []
-},
-{
-"n": 6114,
-"title": "Fix/footnote continued bottom",
-"author": "kevinj24fr",
-"draft": false,
-"head": "8654ed1319804ecd01a8727e354f9683b92a56e6",
-"mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/layout/src/table.rs"
+],
 "render": true,
 "stale": []
 },
@@ -9903,11 +9800,9 @@
 "title": "Compare: diff header and footer content across sections (#5837)",
 "author": "batistalucasv",
 "draft": false,
-"head": "4586a9782036135af4b47f9034992825a481072b",
+"head": "5203fdd1512e8b180dbc0172a6916417b80bdb0c",
 "mine": false,
-"conflicts": [
-"crates/engine/src/cmd/tools/compare.rs"
-],
+"conflicts": [],
 "render": true,
 "stale": [
 "new commits"
@@ -9956,28 +9851,13 @@
 "stale": []
 },
 {
-"n": 6136,
-"title": "Compare: settings merge replaces the whole compatibilityMode element",
-"author": "chamber074",
-"draft": false,
-"head": "b8e3f71fb962de940198b653b8e7fbb5c53d4740",
-"mine": false,
-"conflicts": [
-"crates/docx/src/write/settings_merge.rs"
-],
-"render": true,
-"stale": []
-},
-{
 "n": 6141,
 "title": "tools/compare: diff cells inside surviving matched-row tables (#5921)",
 "author": "batistalucasv",
 "draft": false,
-"head": "e2ed9e8df98bb2c680ccaf5d57185e2db2841035",
+"head": "81f036b19741e3359fc75103e8108c0aea318719",
 "mine": false,
-"conflicts": [
-"crates/engine/src/cmd/tools/compare.rs"
-],
+"conflicts": [],
 "render": false,
 "stale": []
 },
@@ -9986,9 +9866,17 @@
 "title": "Compare: emit w:numberingChange for numbering-only differences (#5836)",
 "author": "batistalucasv",
 "draft": false,
-"head": "f489e93a34eb03876adf6acb297f8a244003309c",
+"head": "04ed0900a4f7b89b3adb732e02c74051ce694917",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/cmd/review.rs",
+"crates/engine/src/cmd/review/changes.rs",
+"crates/engine/src/session.rs",
+"crates/engine/src/session/documents.rs",
+"crates/engine/src/session/lifecycle.rs",
+"crates/engine/src/session/run.rs",
+"crates/engine/src/session/snapshot.rs"
+],
 "render": true,
 "stale": [
 "new commits"
@@ -9999,7 +9887,7 @@
 "title": "\u2601\ufe0f Google Drive: open, save back and export to Drive, off by default with an Accounts setting (#518)",
 "author": "randomtask2000",
 "draft": false,
-"head": "910169be0764f34db97fd1cc165d2c5092fc7710",
+"head": "25c33ffebf5a759656fe2f53c20cb36a10fab5fa",
 "mine": false,
 "conflicts": [
 "Cargo.lock"
@@ -10030,7 +9918,9 @@
 "draft": false,
 "head": "737820435e205dbf66d41ffaf4e39ca25208713c",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/cmd/review.rs"
+],
 "render": false,
 "stale": []
 },
@@ -10088,7 +9978,9 @@
 "draft": false,
 "head": "4e6491788aaf993eca31da82b26ab38cc091e7cc",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"apps/wordcraft-cli/src/main.rs"
+],
 "render": false,
 "stale": []
 },
@@ -10130,7 +10022,7 @@
 "title": "Font dialog: Underline style and Underline color boxes, and Double strikethrough, as in Word",
 "author": "tpawley2001",
 "draft": false,
-"head": "1edfb4da5513b27ae7cc2c09a282e2f0a92f1e43",
+"head": "dd48912b970fb63991a00e62c2bb12e6a63d029f",
 "mine": false,
 "conflicts": [],
 "render": false,
@@ -10163,7 +10055,9 @@
 "crates/formats/src/rtf/export.rs",
 "crates/layout/src/boxes.rs",
 "crates/layout/src/display/page.rs",
-"crates/layout/src/page.rs"
+"crates/layout/src/lib.rs",
+"crates/layout/src/page.rs",
+"crates/layout/src/table.rs"
 ],
 "render": true,
 "stale": []
@@ -10199,7 +10093,7 @@
 "title": "Paragraph defaults: a file without w:pPrDefault gets Word's 8 pt after",
 "author": "pakiat",
 "draft": false,
-"head": "f6663cc076f0fa8e6e17138b8c369f970e334b08",
+"head": "7a7522d7f74b955f18e5673353b600fa1f53b64a",
 "mine": false,
 "conflicts": [],
 "render": true,
@@ -10214,7 +10108,9 @@
 "draft": false,
 "head": "ab5da95b747eb60396c8d83dafa0823c4472c31a",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/cmd/caret.rs"
+],
 "render": false,
 "stale": []
 },
@@ -10247,7 +10143,7 @@
 "title": "#6229: a number is one item in the linear format",
 "author": "kiwi5boy",
 "draft": false,
-"head": "ddfcf427b75c7e42d81f603950e1d55bc65753da",
+"head": "b7d969cd82d594062405b4ba6d8e487b98934d82",
 "mine": false,
 "conflicts": [],
 "render": false,
@@ -10322,6 +10218,7 @@
 "head": "c82e61eaf60116fb769ad9a3b7a15821a4b9353c",
 "mine": false,
 "conflicts": [
+"crates/fonts/src/word.rs",
 "crates/layout/src/para/chars.rs"
 ],
 "render": true,
@@ -10332,11 +10229,9 @@
 "title": "A first start takes the system account's name as the user name (#2209)",
 "author": "johanneswilm",
 "draft": false,
-"head": "fd7025c5c89916c43c3b31bd931d69eb8899ad1d",
+"head": "d85085bb5aa473088f8d0e746990b1b081e27da4",
 "mine": false,
-"conflicts": [
-"Cargo.lock"
-],
+"conflicts": [],
 "render": false,
 "stale": []
 },
@@ -10386,7 +10281,7 @@
 "title": "Decrease Font Size steps one point at a time below 8 pt and by 10 pt above 72 pt, as in Word",
 "author": "tpawley2001",
 "draft": false,
-"head": "cf140230b51ef94835a75de02dc48c1c76d67e3e",
+"head": "295b7007f07b534af025ddf21250a5fc095a7bdb",
 "mine": false,
 "conflicts": [],
 "render": false,
@@ -10439,17 +10334,6 @@
 "stale": []
 },
 {
-"n": 6337,
-"title": "#6331: Updating fields keeps CREATEDATE on the document's creation date",
-"author": "ljkx",
-"draft": false,
-"head": "7777eba6e49bc68d7665116b08a10cb6afba389d",
-"mine": false,
-"conflicts": [],
-"render": false,
-"stale": []
-},
-{
 "n": 6340,
 "title": "fix: inserted table rows inherit source row's paragraph margin settings",
 "author": "Huyvux12",
@@ -10467,22 +10351,13 @@
 "draft": false,
 "head": "b774323cd39347dc24302c4391491aa963f89ec1",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/cmd/references/fields.rs",
+"crates/engine/src/io_ext.rs",
+"crates/layout/src/headers.rs"
+],
 "render": true,
 "stale": []
-},
-{
-"n": 6361,
-"title": "Layout: text goes beside a floating picture in an 18pt gap, as in Word (#6316)",
-"author": "kiwi5boy",
-"draft": false,
-"head": "97daa4b3edab69bfd60b099a293e6210de6715e7",
-"mine": false,
-"conflicts": [],
-"render": true,
-"stale": [
-"new commits"
-]
 },
 {
 "n": 6363,
@@ -10492,6 +10367,7 @@
 "head": "89a4210744bf07feb6806b419a9cb3edd322cfc6",
 "mine": false,
 "conflicts": [
+"Cargo.lock",
 "Cargo.toml"
 ],
 "render": true,
@@ -10507,7 +10383,9 @@
 "draft": false,
 "head": "831b3fc7114c029531b93333671d62ceb3d3d4b6",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/session/run.rs"
+],
 "render": false,
 "stale": []
 },
@@ -10518,7 +10396,9 @@
 "draft": false,
 "head": "fbececfe4305eaad294f127e8ee955283b6f16a6",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/cmd/insert/items.rs"
+],
 "render": false,
 "stale": []
 },
@@ -10530,7 +10410,8 @@
 "head": "1abdee0523e4996bef61e52248cc32b013e87a9e",
 "mine": false,
 "conflicts": [
-"crates/doc/src/edit.rs"
+"crates/doc/src/edit.rs",
+"crates/engine/src/cmd/column.rs"
 ],
 "render": false,
 "stale": []
@@ -10553,10 +10434,10 @@
 "title": "Fix continuous tracked revisions across clock-second boundaries (#6188)",
 "author": "BestYifu",
 "draft": false,
-"head": "257d8e1147483cc3f74c7ce4dfbbc5ad86c88202",
+"head": "72820a2d5f1383116a091fc4a82e0cfb411311f8",
 "mine": false,
 "conflicts": [
-"crates/engine/src/cmd.rs"
+"crates/engine/src/session/query.rs"
 ],
 "render": false,
 "stale": []
@@ -10580,6 +10461,7 @@
 "head": "3d3c885f5a942b34bd7cb67192647cd8c2b3d2d0",
 "mine": false,
 "conflicts": [
+"crates/engine/src/session/layout.rs",
 "crates/layout/src/display.rs"
 ],
 "render": true,
@@ -10592,11 +10474,14 @@
 "draft": false,
 "head": "97f94d113d0c82725eaf3c7ad9d02737ea098c89",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/pdf/src/exporter/text.rs",
+"crates/pdf/src/glyphs.rs"
+],
 "render": true,
 "stale": [
 "measured with its own craft-libs pins",
-"main changed exporter/text.rs"
+"main changed exporter/text.rs, glyphs.rs"
 ]
 },
 {
@@ -10617,7 +10502,9 @@
 "draft": false,
 "head": "281aaf0dff9b662e47a86f9704d8695129b65075",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/cmd/review.rs"
+],
 "render": true,
 "stale": [
 "measured with its own craft-libs pins",
@@ -10629,11 +10516,13 @@
 "title": "Layout: a list number draws its underline, strikethrough, highlight, shading and border, and is never small caps, as in Word",
 "author": "tpawley2001",
 "draft": false,
-"head": "1d05dc78fcacf64aa0c42047ffcc63a3653fd9d4",
+"head": "a8d4b81a4334c0959b019b96983d8a0b6f7501a1",
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": []
+"stale": [
+"new commits"
+]
 },
 {
 "n": 6425,
@@ -10642,19 +10531,11 @@
 "draft": false,
 "head": "4667aaa883ef21e5c9f15a97ed3ff3b43a3870e4",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/layout/src/headers.rs",
+"crates/layout/src/lib.rs"
+],
 "render": true,
-"stale": []
-},
-{
-"n": 6446,
-"title": "File > Export to DOCX, ODT or RTF writes a copy and keeps the document's file (#6131)",
-"author": "jayzed80",
-"draft": false,
-"head": "52d50bd83009290541f0ac2edbb4d324e67e1552",
-"mine": false,
-"conflicts": [],
-"render": false,
 "stale": []
 },
 {
@@ -10678,30 +10559,6 @@
 "stale": []
 },
 {
-"n": 6457,
-"title": "Layout: a list number is never kerned, as in Word",
-"author": "dfgodvan",
-"draft": false,
-"head": "41e2164cd0a9235f8f7a570f0ea4ac225fe6f40b",
-"mine": false,
-"conflicts": [
-"crates/layout/src/para/paragraph.rs"
-],
-"render": true,
-"stale": []
-},
-{
-"n": 6459,
-"title": "Layout: a line may break after any space, before closing punctuation or after an opening bracket, as in Word",
-"author": "dfgodvan",
-"draft": false,
-"head": "41f4118d0e97644655186ce83b9136663cce9ded",
-"mine": false,
-"conflicts": [],
-"render": true,
-"stale": []
-},
-{
 "n": 6470,
 "title": "Compare: a field whose result changed stays a live field (#6268)",
 "author": "jayzed80",
@@ -10719,13 +10576,12 @@
 "title": "Format: Bold shows and turns off bold from a table style (#6430)",
 "author": "crispyaus",
 "draft": false,
-"head": "d3397d64929c8ccb9a998679ff0f29176b452a2e",
+"head": "3343a3ad89245edd5b0893a2268497c3fc8d1207",
 "mine": false,
-"conflicts": [
-"crates/layout/src/lib.rs"
-],
+"conflicts": [],
 "render": true,
 "stale": [
+"new commits",
 "measured with its own craft-libs pins",
 "main changed lib.rs, table.rs"
 ]
@@ -10762,7 +10618,8 @@
 "head": "ff4a9d7892f0b34f4d483e40c883c1ff7c950c9e",
 "mine": false,
 "conflicts": [
-"crates/layout/src/boxes.rs"
+"crates/layout/src/boxes.rs",
+"crates/layout/src/table.rs"
 ],
 "render": true,
 "stale": [
@@ -10832,7 +10689,9 @@
 "draft": false,
 "head": "29047f2a3dd075918d78d368df53908ac5469497",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/cmd/edit.rs"
+],
 "render": false,
 "stale": []
 },
@@ -10854,30 +10713,10 @@
 "draft": false,
 "head": "4cfe9ffd10d6ed6b2553c34d16f08db1631220ea",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/layout/src/para/lines.rs"
+],
 "render": true,
-"stale": []
-},
-{
-"n": 6519,
-"title": "#6516: toggles on a partly formatted selection follow its first character",
-"author": "Higgs32584",
-"draft": false,
-"head": "ce2f7789f4e1416478638745f44b6173a0ea61b7",
-"mine": false,
-"conflicts": [],
-"render": false,
-"stale": []
-},
-{
-"n": 6520,
-"title": "#6517: a typographic apostrophe is part of the word at the caret",
-"author": "Higgs32584",
-"draft": false,
-"head": "1a0b33f6712ebd67edaf118f80eb2a004f4c6c03",
-"mine": false,
-"conflicts": [],
-"render": false,
 "stale": []
 },
 {
@@ -10896,30 +10735,16 @@
 "title": "Layout: paragraph-anchored floating tables go below wrapping drawings",
 "author": "finwarman",
 "draft": false,
-"head": "71f05cc3eb168126320aa5228f5b4aa5d34cf3a2",
-"mine": false,
-"conflicts": [],
-"render": true,
-"stale": [
-"measured with its own craft-libs pins",
-"main changed boxes.rs, table_flow.rs"
-]
-},
-{
-"n": 6525,
-"title": "Layout: autofit tables take complete point-width rows over a stale grid",
-"author": "finwarman",
-"draft": false,
-"head": "d6e76955385db0435af039d3ed41395ddc2d9d47",
+"head": "41bf6d02cc7e6dd8559d34948a548f90effa56ce",
 "mine": false,
 "conflicts": [
-"crates/layout/src/table.rs"
+"crates/layout/src/table_flow.rs"
 ],
 "render": true,
 "stale": [
 "new commits",
 "measured with its own craft-libs pins",
-"main changed table.rs"
+"main changed boxes.rs, table_flow.rs"
 ]
 },
 {
@@ -10927,26 +10752,19 @@
 "title": "Layout: behind-text objects in table cells paint by z-order",
 "author": "finwarman",
 "draft": false,
-"head": "0ec8f9a60add8c1260c39514b51a5ca6ba7529ab",
+"head": "cd30940d9c6693ad9c88d0cbe995a206e0362d7f",
 "mine": false,
 "conflicts": [
 "crates/layout/src/boxes.rs",
 "crates/layout/src/page.rs",
-"crates/layout/src/pass.rs"
+"crates/layout/src/pass.rs",
+"crates/layout/src/table.rs",
+"crates/layout/src/table_flow.rs"
 ],
 "render": true,
-"stale": []
-},
-{
-"n": 6528,
-"title": "Layout: turned text wraps to an at-least row's height",
-"author": "finwarman",
-"draft": false,
-"head": "9e8732bd858dcbc54cdbda0e012539aa2a2a55b7",
-"mine": false,
-"conflicts": [],
-"render": true,
-"stale": []
+"stale": [
+"new commits"
+]
 },
 {
 "n": 6530,
@@ -10956,23 +10774,11 @@
 "head": "366bb3c4cbc766b4bdb0b90da275f8f4a3c79866",
 "mine": false,
 "conflicts": [
+"crates/engine/src/cmd/para.rs",
 "crates/geom/src/lib.rs"
 ],
 "render": false,
 "stale": []
-},
-{
-"n": 6535,
-"title": "Place body text frames at page anchors",
-"author": "TheGalitube",
-"draft": false,
-"head": "17a13fd901eb05790ffa4fb5a1aa1b7be3b98a11",
-"mine": false,
-"conflicts": [],
-"render": true,
-"stale": [
-"new commits"
-]
 },
 {
 "n": 6538,
@@ -10981,7 +10787,9 @@
 "draft": false,
 "head": "ca2ee31923e9d582135f28b3c28dbd3a75c885e1",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/layout/src/para/builder.rs"
+],
 "render": true,
 "stale": []
 },
@@ -11042,7 +10850,11 @@
 "draft": false,
 "head": "01b69ba216655942b7d6df6f6d9908b59f128196",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/fonts/src/fontdb/fallback.rs",
+"crates/fonts/src/word.rs",
+"crates/layout/src/para/builder.rs"
+],
 "render": true,
 "stale": []
 },
@@ -11082,22 +10894,6 @@
 "stale": []
 },
 {
-"n": 6578,
-"title": "PDF export: tag link annotations with a Link element and an OBJR (#6464)",
-"author": "jayzed80",
-"draft": false,
-"head": "b687f1cd6fb2415bc6de3b672f7fe430fd30ecf7",
-"mine": false,
-"conflicts": [
-"crates/pdf/src/exporter.rs"
-],
-"render": true,
-"stale": [
-"measured with its own craft-libs pins",
-"main changed export.rs, exporter.rs, exporter/draw.rs \u2026"
-]
-},
-{
 "n": 6580,
 "title": "Layout: a middle or bottom cell of a split row that goes on is lined up by the text it keeps (#6579)",
 "author": "Menonro",
@@ -11105,20 +10901,6 @@
 "head": "d4b3c6a535aba70315967c7d985f2fc8711a7b5b",
 "mine": false,
 "conflicts": [],
-"render": true,
-"stale": []
-},
-{
-"n": 6581,
-"title": "PDF export: tag tables with Table, TR, TH and TD structure elements (#6463)",
-"author": "jayzed80",
-"draft": false,
-"head": "1789fd7b4dbd2c814d3a1f7e9fd4abf505127a7d",
-"mine": false,
-"conflicts": [
-"crates/pdf/src/exporter.rs",
-"crates/pdf/src/tags.rs"
-],
 "render": true,
 "stale": []
 },
@@ -11142,18 +10924,10 @@
 "draft": false,
 "head": "21501d8b357e3dade63998aefef979eb1b9cffb8",
 "mine": false,
-"conflicts": [],
-"render": true,
-"stale": []
-},
-{
-"n": 6587,
-"title": "Layout: place negative-offset floats from a first line pushed down by a wrapping float (#6567)",
-"author": "jayzed80",
-"draft": false,
-"head": "4e79e6753439a46ea87b4a0d5a8fe5a5e9d56bf3",
-"mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/layout/src/table.rs",
+"crates/layout/src/table_flow.rs"
+],
 "render": true,
 "stale": []
 },
@@ -11164,7 +10938,10 @@
 "draft": false,
 "head": "f1f0102b9c39c085f598cf28070728b78aaa96ed",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/layout/src/table.rs",
+"crates/layout/src/table_flow.rs"
+],
 "render": true,
 "stale": []
 },
@@ -11189,7 +10966,9 @@
 "draft": false,
 "head": "b7e66a37b82c901a0a016e82ed2165bdcd5edd10",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/cmd/review.rs"
+],
 "render": false,
 "stale": []
 },
@@ -11271,11 +11050,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits",
-"measured with its own craft-libs pins",
-"main changed boxes.rs, table.rs"
-]
+"stale": []
 },
 {
 "n": 6620,
@@ -11314,19 +11089,6 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
-},
-{
-"n": 6628,
-"title": "Layout: a left tab past the right indent beside a float moves clear of it (#6577)",
-"author": "jayzed80",
-"draft": false,
-"head": "ec29711caf393d138b2e490461992b2ddf3db939",
-"mine": false,
-"conflicts": [],
-"render": true,
 "stale": []
 },
 {
@@ -11335,19 +11097,6 @@
 "author": "Menonro",
 "draft": false,
 "head": "d71fd10faf729a9db0b62cb10208f45003397473",
-"mine": false,
-"conflicts": [],
-"render": true,
-"stale": [
-"new commits"
-]
-},
-{
-"n": 6634,
-"title": "Layout: no automatic space beside an ideograph its run's installed East Asian font lacks (#6591)",
-"author": "jayzed80",
-"draft": false,
-"head": "f674177095a0437769372710815a2a07664817da",
 "mine": false,
 "conflicts": [],
 "render": true,
@@ -11373,6 +11122,7 @@
 "mine": false,
 "conflicts": [
 "crates/layout/src/boxes.rs",
+"crates/layout/src/table.rs",
 "crates/layout/src/table_flow.rs"
 ],
 "render": true,
@@ -11381,28 +11131,18 @@
 ]
 },
 {
-"n": 6642,
-"title": "Layout: a linesAndChars document grid keeps automatic spacing, as Word has it (#6584)",
-"author": "jayzed80",
-"draft": false,
-"head": "b922877d1f0b078ddf0370db120600b63a031d32",
-"mine": false,
-"conflicts": [],
-"render": true,
-"stale": []
-},
-{
 "n": 6646,
 "title": "Layout: the part of an at-least row left on a page lines its cells up within the row's least height (#6645)",
 "author": "Menonro",
 "draft": false,
 "head": "20477ecbc3bb63b70e3ed737c34c464cd6a0ed96",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/layout/src/table.rs",
+"crates/layout/src/table_flow.rs"
+],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 6649,
@@ -11429,7 +11169,9 @@
 "head": "861aca9f1aadb94b542cc244de7606a8943c67d1",
 "mine": false,
 "conflicts": [
-"crates/layout/src/table.rs"
+"crates/layout/src/boxes.rs",
+"crates/layout/src/table.rs",
+"crates/layout/src/table_flow.rs"
 ],
 "render": true,
 "stale": [
@@ -11441,11 +11183,9 @@
 "title": "Bound the paragraphs one text insertion may make",
 "author": "matstrange",
 "draft": false,
-"head": "303c13d0d40dd409596a324809b2e8dd02185f9e",
+"head": "e560f620a8dedcbb9e01d13468df0b2d51620c63",
 "mine": false,
-"conflicts": [
-"crates/engine/src/cmd/paste.rs"
-],
+"conflicts": [],
 "render": false,
 "stale": []
 },
@@ -11473,9 +11213,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 6665,
@@ -11484,11 +11222,13 @@
 "draft": false,
 "head": "b659b4bf1a3dce9eac8e964394741444c815deef",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/layout/src/boxes.rs",
+"crates/layout/src/ctx.rs",
+"crates/layout/src/para/paragraph.rs"
+],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 6671,
@@ -11520,6 +11260,19 @@
 "author": "adikshan11",
 "draft": false,
 "head": "0dbd1804166aff24d8375279485a5b7659ebbdc9",
+"mine": false,
+"conflicts": [
+"crates/engine/src/file_access.rs"
+],
+"render": false,
+"stale": []
+},
+{
+"n": 6730,
+"title": "Mail merge: spreadsheet recipient lists keep their cell and text budget",
+"author": "dotCooCoo",
+"draft": false,
+"head": "08b226a2254eebcf69ccb45fa3f54c7dfa94aa36",
 "mine": false,
 "conflicts": [],
 "render": false,
@@ -11575,7 +11328,9 @@
 "draft": false,
 "head": "d5df435fa6991cedae3ca8bc88a7b6e13dcc667e",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/cmd/page.rs"
+],
 "render": false,
 "stale": []
 },
@@ -11588,9 +11343,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 6745,
@@ -11599,7 +11352,9 @@
 "draft": false,
 "head": "c623c211660e4a73dca3c89ddda8a4c6d47b1be9",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/cmd/options.rs"
+],
 "render": false,
 "stale": []
 },
@@ -11632,12 +11387,9 @@
 "title": "Mailings: bound sparse recipient expansion without silently dropping records",
 "author": "dylanmtaylor",
 "draft": false,
-"head": "e4cc5134e0d50995c3dd55513ba0097b40879877",
+"head": "3f4e98ba0c540eaf79cb12a656535728c03bf6bc",
 "mine": false,
-"conflicts": [
-"crates/engine/src/cmd/mailings/recipients.rs",
-"crates/engine/src/cmd/tools/actions.rs"
-],
+"conflicts": [],
 "render": false,
 "stale": []
 },
@@ -11651,7 +11403,10 @@
 "conflicts": [
 "Cargo.lock",
 "Cargo.toml",
-"apps/wordcraft-cli/Cargo.toml"
+"apps/wordcraft-cli/Cargo.toml",
+"apps/wordcraft-cli/src/main.rs",
+"crates/engine/src/io.rs",
+"crates/engine/src/prefs.rs"
 ],
 "render": true,
 "stale": []
@@ -11665,7 +11420,8 @@
 "mine": false,
 "conflicts": [
 "crates/engine/src/cmd/insert/header_footer.rs",
-"crates/engine/src/cmd/tools/specs.rs"
+"crates/engine/src/cmd/tools/specs.rs",
+"crates/engine/src/session/layout.rs"
 ],
 "render": false,
 "stale": []
@@ -11677,11 +11433,11 @@
 "draft": false,
 "head": "2600ca0929785093d8c9c94174bd3ca7451a7cb9",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/layout/src/table.rs"
+],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 6796,
@@ -11709,7 +11465,10 @@
 "conflicts": [
 "Cargo.lock",
 "Cargo.toml",
-"apps/wordcraft-cli/Cargo.toml"
+"apps/wordcraft-cli/Cargo.toml",
+"apps/wordcraft-cli/src/main.rs",
+"crates/engine/src/io.rs",
+"crates/engine/src/prefs.rs"
 ],
 "render": true,
 "stale": []
@@ -11724,7 +11483,10 @@
 "conflicts": [
 "Cargo.lock",
 "Cargo.toml",
-"apps/wordcraft-cli/Cargo.toml"
+"apps/wordcraft-cli/Cargo.toml",
+"apps/wordcraft-cli/src/main.rs",
+"crates/engine/src/io.rs",
+"crates/engine/src/prefs.rs"
 ],
 "render": true,
 "stale": []
@@ -11734,7 +11496,7 @@
 "title": "DATE fields: Italian month and weekday names (#6280)",
 "author": "gmrmad1",
 "draft": false,
-"head": "527954ce0b04c15df606ba66688df888018f1bb1",
+"head": "d1b4e82dd80073ae2a0336b1b313612fc90aa87f",
 "mine": false,
 "conflicts": [],
 "render": false,
@@ -11750,7 +11512,10 @@
 "conflicts": [
 "Cargo.lock",
 "Cargo.toml",
-"apps/wordcraft-cli/Cargo.toml"
+"apps/wordcraft-cli/Cargo.toml",
+"apps/wordcraft-cli/src/main.rs",
+"crates/engine/src/io.rs",
+"crates/engine/src/prefs.rs"
 ],
 "render": true,
 "stale": []
@@ -11760,9 +11525,11 @@
 "title": "Persian and Arabic text in a font that is not installed now has the same line height as in Word, so pages break in the same place",
 "author": "vangel76",
 "draft": false,
-"head": "0cc142b243c6327fd4622d7368185d0afec8d360",
+"head": "e88aef5f761e8c6aee15061e1e89e821030ebfc7",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/layout/src/para/builder.rs"
+],
 "render": true,
 "stale": [
 "new commits"
@@ -11776,10 +11543,14 @@
 "head": "413454e9192f41bbaa8992f3dd073d48b6fad91a",
 "mine": false,
 "conflicts": [
+"crates/engine/src/cmd.rs",
 "crates/engine/src/cmd/moves.rs",
 "crates/engine/src/cmd/tools/compare.rs",
 "crates/engine/src/session/layout.rs",
+"crates/layout/src/floats.rs",
+"crates/layout/src/flow.rs",
 "crates/layout/src/lib.rs",
+"crates/layout/src/page.rs",
 "crates/layout/src/pass.rs"
 ],
 "render": true,
@@ -11805,7 +11576,10 @@
 "draft": false,
 "head": "d04f8de18423b00f51d8df5265be945567ccd178",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/cmd/references.rs",
+"crates/engine/src/cmd/references/fields.rs"
+],
 "render": false,
 "stale": []
 },
@@ -11827,7 +11601,7 @@
 "title": "macOS: Save Changes sheet per window, Find and Replace in its own window",
 "author": "mocenigo",
 "draft": false,
-"head": "c362746a285d1d28afafc546b59e39dcfe6026e0",
+"head": "fc63364eb2feff0b89a3686bba862ca540488108",
 "mine": false,
 "conflicts": [
 "Cargo.lock",
@@ -11856,7 +11630,9 @@
 "draft": false,
 "head": "a4ab27431ffaf0e96b4e48c26d2ccb0b6d77f719",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/layout/src/table_flow.rs"
+],
 "render": true,
 "stale": []
 },
@@ -11867,18 +11643,9 @@
 "draft": false,
 "head": "1fa2607f67fd2f224b00cc6ab8c8f8a697b65986",
 "mine": false,
-"conflicts": [],
-"render": false,
-"stale": []
-},
-{
-"n": 6902,
-"title": "Save As: a name typed without an extension is saved with the format's, as Word adds .docx (#5368) (#5378)",
-"author": "benandez",
-"draft": false,
-"head": "b78606c39b1b2044b67c8be3f8e6f947ce6e8f7b",
-"mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/doc/src/para.rs"
+],
 "render": false,
 "stale": []
 },
@@ -11891,20 +11658,6 @@
 "mine": false,
 "conflicts": [
 "crates/layout/src/para/paragraph.rs"
-],
-"render": true,
-"stale": []
-},
-{
-"n": 6908,
-"title": "Tables in a header or footer: borders, handles, selection arrows, pen and eraser work while it is edited (#5558) (#5576)",
-"author": "benandez",
-"draft": false,
-"head": "e2df2d64cd745c1d60166116fad6a2429e1f697c",
-"mine": false,
-"conflicts": [
-"crates/engine/src/cmd/table_mouse.rs",
-"crates/engine/src/cmd/table_resize.rs"
 ],
 "render": true,
 "stale": []
@@ -11928,6 +11681,7 @@
 "head": "bb0714c67a49f115baff51ddf8e6d4c230df190d",
 "mine": false,
 "conflicts": [
+"crates/engine/src/cmd.rs",
 "crates/engine/src/cmd/moves.rs",
 "crates/engine/src/cmd/tools/compare.rs",
 "crates/layout/src/para/paragraph.rs"
@@ -11944,6 +11698,8 @@
 "mine": false,
 "conflicts": [
 ".gitignore",
+"crates/engine/src/cmd/file.rs",
+"crates/engine/src/io.rs",
 "crates/engine/src/io_ext.rs"
 ],
 "render": true,
@@ -11954,7 +11710,7 @@
 "title": "Fix IME composition reflowing the text to its right",
 "author": "kevin2y",
 "draft": false,
-"head": "8660e675075b5cc231e89b18fa56275e1bc48947",
+"head": "a0704b40336357c66d4c37d862b23f22114d5961",
 "mine": false,
 "conflicts": [],
 "render": false,
@@ -11968,6 +11724,7 @@
 "head": "8b4cd6e151e1541a06a7089579c51e1710c2ab17",
 "mine": false,
 "conflicts": [
+"crates/doc/src/edit.rs",
 "crates/engine/src/cmd/tools/compare.rs"
 ],
 "render": false,
@@ -12003,11 +11760,15 @@
 "head": "60c11b50b106ee5d6bc4b371600b03706c678eaa",
 "mine": false,
 "conflicts": [
+"crates/engine/src/cmd.rs",
 "crates/engine/src/cmd/moves.rs",
 "crates/engine/src/cmd/tools/compare.rs",
 "crates/engine/src/session/layout.rs",
 "crates/layout/src/ctx.rs",
+"crates/layout/src/floats.rs",
+"crates/layout/src/flow.rs",
 "crates/layout/src/lib.rs",
+"crates/layout/src/page.rs",
 "crates/layout/src/para.rs",
 "crates/layout/src/para/paragraph.rs",
 "crates/layout/src/pass.rs"
@@ -12038,34 +11799,6 @@
 ],
 "render": true,
 "stale": []
-},
-{
-"n": 6941,
-"title": "Tables: a right-to-left table keeps its cell margins on the sides they name",
-"author": "pakiat",
-"draft": false,
-"head": "dfbeffd34a2110da7330a035fc065241bc3306ab",
-"mine": false,
-"conflicts": [],
-"render": true,
-"stale": [
-"new commits"
-]
-},
-{
-"n": 6943,
-"title": "Tables: a floating table placed by an offset takes its indent before Word 2013, half its border from it",
-"author": "pakiat",
-"draft": false,
-"head": "64960989a107c812f57dc2a899fc2a82dab33363",
-"mine": false,
-"conflicts": [
-"crates/layout/src/table.rs"
-],
-"render": true,
-"stale": [
-"new commits"
-]
 },
 {
 "n": 6957,
@@ -12116,61 +11849,17 @@
 "stale": []
 },
 {
-"n": 6974,
-"title": "Compare clears a foreign del from an inserted paragraph's mark (#6899)",
-"author": "jayzed80",
-"draft": false,
-"head": "c158887d9a9525f939a409ebd2e8d1d0d9e81b00",
-"mine": false,
-"conflicts": [
-"crates/engine/src/cmd/tools/compare.rs"
-],
-"render": false,
-"stale": []
-},
-{
-"n": 6979,
-"title": "DOCX: a frame shape in a note separator opens as a rectangle",
-"author": "dotCooCoo",
-"draft": false,
-"head": "b73210feeb2719ee69b78b06e554af47298738a7",
-"mine": false,
-"conflicts": [],
-"render": true,
-"stale": []
-},
-{
-"n": 6980,
-"title": "#6829: balanced columns keep a continued paragraph's end with the next paragraph (#6829)",
-"author": "jayzed80",
-"draft": false,
-"head": "859e03246f3ba74ec4715f7a968c8bcd8a70dedb",
-"mine": false,
-"conflicts": [
-"crates/layout/src/flow.rs"
-],
-"render": true,
-"stale": []
-},
-{
-"n": 6986,
-"title": "Charts: number formats keep a trailing space that is part of the code",
-"author": "dotCooCoo",
-"draft": false,
-"head": "741d74b3faf7e53ba6df5d564aa99ac6e862b1af",
-"mine": false,
-"conflicts": [],
-"render": false,
-"stale": []
-},
-{
 "n": 6991,
 "title": "Fonts: draw Segoe UI in Selawik, with Segoe UI's line height",
 "author": "jorgenbruntveit",
 "draft": false,
 "head": "af88345e4d0ade77e035c3973f9da14b1cf4279e",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/layout/src/para.rs",
+"crates/layout/src/para/builder.rs",
+"crates/layout/src/substituted.rs"
+],
 "render": true,
 "stale": []
 },
@@ -12181,7 +11870,10 @@
 "draft": true,
 "head": "683d2352cf32d3d7bf6fbd79094ff0a82067af4b",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"Cargo.lock",
+"crates/layout/src/para/builder.rs"
+],
 "render": true,
 "stale": []
 },
@@ -12235,14 +11927,17 @@
 "title": "IME: the composition takes the formatting typing takes, and the text's East Asian font",
 "author": "arcanii",
 "draft": false,
-"head": "2157dcd850cf1a1b0ddea04e67405a8e91cf6112",
+"head": "a93fe31cac883a8ad967cbfcaf755077de13b58d",
 "mine": false,
 "conflicts": [
+"crates/layout/src/hit.rs",
 "crates/layout/src/para.rs",
 "crates/layout/src/para/paragraph.rs"
 ],
 "render": true,
-"stale": []
+"stale": [
+"new commits"
+]
 },
 {
 "n": 7050,
@@ -12275,11 +11970,11 @@
 "draft": false,
 "head": "da283a5fd3f10a5db77ffa643141648ca8d29cad",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/layout/src/para/builder.rs"
+],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 7061,
@@ -12293,37 +11988,15 @@
 "stale": []
 },
 {
-"n": 7067,
-"title": "Layout: Small Caps spaces at the small-caps size, rounded to the half point, and Small Caps lines at the full height (#7062, #7063)",
-"author": "mmazzieri",
-"draft": false,
-"head": "ee3ec16a52a5b964bca38c017a099a7fa5323269",
-"mine": false,
-"conflicts": [],
-"render": true,
-"stale": []
-},
-{
-"n": 7068,
-"title": "Fonts: a missing font that isn't roman is drawn in Calibri, and one named after a core font in that font, as in Word (#7064)",
-"author": "mmazzieri",
-"draft": false,
-"head": "caf58cd52a2c601f8026b7f667ccb1d4a2655dbd",
-"mine": false,
-"conflicts": [
-"crates/layout/src/para.rs"
-],
-"render": true,
-"stale": []
-},
-{
 "n": 7077,
 "title": "PDF: keep left-to-right complex-script clusters in logical order",
 "author": "SoloSaftis",
 "draft": false,
 "head": "9dc84b8f2aad7e72ae53d1203460ae7c793c5c82",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/pdf/src/exporter/text.rs"
+],
 "render": true,
 "stale": []
 },
@@ -12332,7 +12005,7 @@
 "title": "macOS: the Paragraph dialog opens as a utility panel in a window of its own",
 "author": "mocenigo",
 "draft": false,
-"head": "a978200773b48208658663c4d0511b6a71b82834",
+"head": "cf5b2b8acda214334df3379810195ce24e2b14ae",
 "mine": false,
 "conflicts": [
 "Cargo.lock",
@@ -12342,17 +12015,6 @@
 "stale": [
 "new commits"
 ]
-},
-{
-"n": 7089,
-"title": "Page text on screen: sharp baselines, system text settings, subpixel (LCD) edges",
-"author": "nikolazius",
-"draft": false,
-"head": "a8354f8e00dfe211bb66f637f7f1932f7e3870b6",
-"mine": false,
-"conflicts": [],
-"render": true,
-"stale": []
 },
 {
 "n": 7103,
@@ -12377,34 +12039,6 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
-},
-{
-"n": 7108,
-"title": "Layout: a negative (exact) top or bottom margin lets the header or footer overlap the body, as in Word",
-"author": "mmazzieri",
-"draft": false,
-"head": "5d43bb5414dc395357ea1fb082633e8797429bee",
-"mine": false,
-"conflicts": [],
-"render": true,
-"stale": []
-},
-{
-"n": 7110,
-"title": "Layout: a page's last line of only pictures at multiple spacing stays while the pictures fit, as in Word",
-"author": "mmazzieri",
-"draft": false,
-"head": "aaecdd631328097867942d9178d413d77eefac70",
-"mine": false,
-"conflicts": [
-"crates/layout/src/flow.rs",
-"crates/layout/src/para/lines.rs",
-"crates/layout/src/para/model.rs"
-],
-"render": true,
 "stale": []
 },
 {
@@ -12414,19 +12048,11 @@
 "draft": true,
 "head": "affc0ba6b5161fd7d8ca6f6662cc5c826086499a",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"Cargo.lock",
+"crates/layout/src/para/builder.rs"
+],
 "render": true,
-"stale": []
-},
-{
-"n": 7177,
-"title": "Merge Formatting keeps only the emphasis the source shows",
-"author": "pakiat",
-"draft": false,
-"head": "ff271a34e89b3174fdf03f3dc5bc724d6a887f63",
-"mine": false,
-"conflicts": [],
-"render": false,
 "stale": []
 },
 {
@@ -12434,7 +12060,7 @@
 "title": "Layout: a split row keeps its turned text where it starts, as in Word",
 "author": "kennyfs",
 "draft": false,
-"head": "1eac8a0f2f077a4a7e3739015fccfba8b3f00d21",
+"head": "dfae12ece873be787734bf1d0ee5f0a3c779c9df",
 "mine": false,
 "conflicts": [
 "crates/layout/src/boxes.rs",
@@ -12468,33 +12094,11 @@
 "stale": []
 },
 {
-"n": 7262,
-"title": "German date fields use German month and weekday names",
-"author": "midasmatterhorn",
-"draft": false,
-"head": "81a367be13b89e9300d48cd80f2e9d88d5252da3",
-"mine": false,
-"conflicts": [],
-"render": false,
-"stale": []
-},
-{
-"n": 7276,
-"title": "A Top-and-Bottom object in a paragraph's space before pushes it down",
-"author": "midasmatterhorn",
-"draft": false,
-"head": "4722d7d2fe5cbe3e38b357c11d5d056916a851da",
-"mine": false,
-"conflicts": [],
-"render": true,
-"stale": []
-},
-{
 "n": 7369,
 "title": "macOS: Borders and Shading, Page Setup and Footnote and Endnote as utility panels",
 "author": "mocenigo",
 "draft": false,
-"head": "08734fbf0244aff38904523a885eab24ef1284db",
+"head": "5d168a9130e481210242bcf8ba52ac6894c56ef6",
 "mine": false,
 "conflicts": [
 "Cargo.lock",
@@ -12508,12 +12112,14 @@
 "title": "IME: reserve layout space for body compositions so following text reflows (#1888)",
 "author": "yxy222k",
 "draft": false,
-"head": "aabeb1275db5a4afdb73ce40402bd62b8a45fa03",
+"head": "06f4fbe98f2be3c15e3508543d11b44cc89a00fc",
 "mine": false,
 "conflicts": [
+"crates/engine/src/session/layout.rs",
 "crates/layout/src/cache.rs",
 "crates/layout/src/ctx.rs",
 "crates/layout/src/para.rs",
+"crates/layout/src/para/grid.rs",
 "crates/layout/src/para/paragraph.rs"
 ],
 "render": true,
@@ -12555,24 +12161,15 @@
 "stale": []
 },
 {
-"n": 7608,
-"title": "fix(keys): ignore paired browser paste after Mod+Shift+V and test equation (#7317)",
-"author": "batistalucasv",
-"draft": false,
-"head": "92a03e82664666ef4128868282a7cadbf837beb5",
-"mine": false,
-"conflicts": [],
-"render": false,
-"stale": []
-},
-{
 "n": 7636,
 "title": "Read Mode: Layout \u203a Pages shows the printed pages (#7634)",
 "author": "ashokram-si",
 "draft": false,
-"head": "b43a9f40ef7107daf8728cfbf51e7686a0cfbdda",
+"head": "ef1d1cdb21d3c3a22e1d36a03768ecd76a262e5d",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/session/layout.rs"
+],
 "render": false,
 "stale": []
 },
@@ -12583,7 +12180,10 @@
 "draft": false,
 "head": "88d0c4a35e07895b82804fd9b829f0e13b4825ff",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"Cargo.lock",
+"crates/layout/src/para/builder.rs"
+],
 "render": true,
 "stale": []
 },
@@ -12594,7 +12194,9 @@
 "draft": false,
 "head": "3a620d73824e086a89644d4f9e33d104cd3f8311",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/session/layout.rs"
+],
 "render": false,
 "stale": []
 },
@@ -12606,8 +12208,11 @@
 "head": "070b3a694d27ed1cb6cb247fbf98b5be97eab2b6",
 "mine": false,
 "conflicts": [
+"crates/engine/src/session/layout.rs",
 "crates/layout/src/boxes.rs",
-"crates/layout/src/flow.rs"
+"crates/layout/src/cache.rs",
+"crates/layout/src/flow.rs",
+"crates/layout/src/pass.rs"
 ],
 "render": true,
 "stale": []
@@ -12619,7 +12224,9 @@
 "draft": false,
 "head": "0b0a611ae50fdc59daa0e0dcc110e59421533f5e",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/cmd/insert/items.rs"
+],
 "render": false,
 "stale": []
 },
@@ -12628,7 +12235,7 @@
 "title": "macOS: More Colors\u2026 shows the system Colors panel",
 "author": "mocenigo",
 "draft": false,
-"head": "42b09f1bdec7aebf9a5705c9d1eb848e13be6b7e",
+"head": "9fae33c9d220fde19613b78f4ba971201ce8516f",
 "mine": false,
 "conflicts": [
 "Cargo.lock",
@@ -12638,46 +12245,15 @@
 "stale": []
 },
 {
-"n": 7660,
-"title": "Keep hyperlinks on page references when exporting to PDF",
-"author": "ViktorBystrov72",
-"draft": false,
-"head": "2ee73a0d33638a4f4dbe715f2ec379aaaaa02e27",
-"mine": false,
-"conflicts": [],
-"render": true,
-"stale": []
-},
-{
-"n": 7662,
-"title": "Keep a lowercase i after reversing AutoCorrect",
-"author": "ViktorBystrov72",
-"draft": false,
-"head": "8a58d674b7378b77404075c310f8c928b80397b8",
-"mine": false,
-"conflicts": [],
-"render": false,
-"stale": []
-},
-{
 "n": 7713,
 "title": "Lists: draw Hebrew numerals (hebrew1) and Devanagari digits (hindiNumbers) (#7507)",
 "author": "yonatan-langer83",
 "draft": false,
 "head": "82fa7896f1a1724c88203b94effd694cea8201eb",
 "mine": false,
-"conflicts": [],
-"render": false,
-"stale": []
-},
-{
-"n": 7725,
-"title": "Show the next caption number in the Caption dialog",
-"author": "ViktorBystrov72",
-"draft": false,
-"head": "ef81c547af35c9b00bd0b5b9399e0b6edaad336a",
-"mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/doc/src/section.rs"
+],
 "render": false,
 "stale": []
 },
@@ -12712,7 +12288,9 @@
 "draft": true,
 "head": "653877055f3daacae039732e181f439f8ab47990",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/layout/src/pass.rs"
+],
 "render": true,
 "stale": []
 },
@@ -12750,7 +12328,9 @@
 "draft": false,
 "head": "1bfaf440bafbeb5049c297c8b19560967c802f9e",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/cmd/objects/specs.rs"
+],
 "render": false,
 "stale": []
 },
@@ -12783,7 +12363,9 @@
 "draft": false,
 "head": "e6bf5b35f1539eb8c25caa842ae699d7d32f61d7",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/cmd/insert/items.rs"
+],
 "render": false,
 "stale": []
 },
@@ -12792,9 +12374,13 @@
 "title": "fix(layout,fonts,engine): skip oversized table headers, clamp modern wrapping floats, clip fixed-table images, and align Verdana/Roboto metrics",
 "author": "neilcawse",
 "draft": false,
-"head": "af2f7f4944236a6f47176a60ebea1690eeb77ffe",
+"head": "762029bc0d86b24963fb2dc3b95dba3057a35de0",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/cmd/objects/group.rs",
+"crates/fonts/src/word.rs",
+"crates/layout/src/floats.rs"
+],
 "render": true,
 "stale": []
 },
@@ -12803,7 +12389,7 @@
 "title": "fix(geom,layout): banded CMYK/Lab decode, unified header/footer bounds, symbol fallbacks",
 "author": "neilcawse",
 "draft": false,
-"head": "38a6450e5448bf29ef339709204839dc4da21d2f",
+"head": "f4c8f2f99e07feabead00e12149f72686c0d5226",
 "mine": false,
 "conflicts": [],
 "render": true,
@@ -12815,28 +12401,6 @@
 "author": "ljkx",
 "draft": false,
 "head": "d08f7f9ff62144e32466d78954a24fb61141bac9",
-"mine": false,
-"conflicts": [],
-"render": true,
-"stale": []
-},
-{
-"n": 7875,
-"title": "Fonts: a check box's ticked and unticked symbols come from one face when its font isn't installed (#7863)",
-"author": "codeiou",
-"draft": false,
-"head": "8027b35f8da9cee5e474faa7fdd1fe911e10a98b",
-"mine": false,
-"conflicts": [],
-"render": true,
-"stale": []
-},
-{
-"n": 7877,
-"title": "Fonts: a combining mark its letter's font lacks is drawn with the letter in a face that has both (#7865)",
-"author": "codeiou",
-"draft": false,
-"head": "6ebd483b14a53b9c5cd7a8986962683fcb9016ee",
 "mine": false,
 "conflicts": [],
 "render": true,
@@ -12856,66 +12420,11 @@
 "stale": []
 },
 {
-"n": 7880,
-"title": "Content controls: a chosen entry or date takes the control's formatting",
-"author": "codeiou",
-"draft": false,
-"head": "60785247931c7d7dd057014ea2ecbdf9c2dad1f2",
-"mine": false,
-"conflicts": [],
-"render": false,
-"stale": []
-},
-{
 "n": 7884,
 "title": "fix(clipboard): preserve table structure when copying tables alone",
 "author": "shlok2721-web",
 "draft": false,
 "head": "ec74ffbfdbb417420945e191db1e62f7996fdca9",
-"mine": false,
-"conflicts": [],
-"render": false,
-"stale": []
-},
-{
-"n": 7909,
-"title": "perf(render,layout): reuse render spares, shed oversized buffers, and cap LayoutCache (#7899)",
-"author": "batistalucasv",
-"draft": false,
-"head": "d14e14afe02140558145842d17c47d3bd3a2f4f6",
-"mine": false,
-"conflicts": [],
-"render": true,
-"stale": []
-},
-{
-"n": 7910,
-"title": "perf(fonts,render): bound FontDb glyph caches and prune/LRU media and color-glyph caches (#7900)",
-"author": "batistalucasv",
-"draft": false,
-"head": "6d735f4945d850f32cb3d3b964e5d8b90e0c9d22",
-"mine": false,
-"conflicts": [],
-"render": true,
-"stale": []
-},
-{
-"n": 7911,
-"title": "perf(layout,ui-egui): memoize env_hash, drop debug page keys, and reuse Arc<Document> in WordPages (#7901)",
-"author": "batistalucasv",
-"draft": false,
-"head": "f0fd46046acc6156eddcd3b82c5faee2489c7352",
-"mine": false,
-"conflicts": [],
-"render": true,
-"stale": []
-},
-{
-"n": 7914,
-"title": "perf(engine,apps): set Linux glibc MALLOC_TRIM_THRESHOLD_ on startup (#7904)",
-"author": "batistalucasv",
-"draft": false,
-"head": "b22d0c430df194fd32b449e26332a23661b8c7f9",
 "mine": false,
 "conflicts": [],
 "render": false,
@@ -12940,7 +12449,10 @@
 "head": "912b4251b5f3e643aa9ac8f4a9acaca958b1eaae",
 "mine": false,
 "conflicts": [
-"Cargo.lock"
+"Cargo.lock",
+"crates/doc/src/para/inline_object.rs",
+"crates/doc/src/props/char_props.rs",
+"crates/engine/src/cmd/column.rs"
 ],
 "render": true,
 "stale": []
@@ -12953,7 +12465,10 @@
 "head": "1c43ac539e16f4eeae85238de64ddb5f53f77a66",
 "mine": false,
 "conflicts": [
-"Cargo.lock"
+"Cargo.lock",
+"crates/doc/src/para/inline_object.rs",
+"crates/doc/src/props/char_props.rs",
+"crates/engine/src/cmd/column.rs"
 ],
 "render": true,
 "stale": []
@@ -12966,7 +12481,10 @@
 "head": "785c56a31d5485d2adc277c822d38911effe66b9",
 "mine": false,
 "conflicts": [
-"Cargo.lock"
+"Cargo.lock",
+"crates/doc/src/para/inline_object.rs",
+"crates/doc/src/props/char_props.rs",
+"crates/engine/src/cmd/column.rs"
 ],
 "render": true,
 "stale": []
@@ -12980,27 +12498,11 @@
 "mine": false,
 "conflicts": [
 "Cargo.lock",
+"crates/doc/src/para/inline_object.rs",
+"crates/doc/src/props/char_props.rs",
+"crates/engine/src/cmd/column.rs",
 "crates/layout/src/flow.rs",
 "crates/layout/src/para/lines.rs"
-],
-"render": true,
-"stale": []
-},
-{
-"n": 7925,
-"title": "Preview editable Mathcad worksheet imports and live calculations",
-"author": "alanrathbun",
-"draft": true,
-"head": "dc131b5325aaeeb7295020c6b906d1b6fa330a35",
-"mine": false,
-"conflicts": [
-"Cargo.toml",
-"crates/engine/src/cmd/edit.rs",
-"crates/engine/src/io_ext.rs",
-"crates/engine/src/session.rs",
-"crates/engine/src/session/documents.rs",
-"crates/engine/src/session/lifecycle.rs",
-"crates/engine/src/session/snapshot.rs"
 ],
 "render": true,
 "stale": []
@@ -13010,9 +12512,11 @@
 "title": "Fix automatic text and border contrast against dark page, cell, paragraph, and box backgrounds",
 "author": "neilcawse",
 "draft": false,
-"head": "7058a7ce90bb4254a50a08967fecc3755b06a643",
+"head": "06e302266a5ce3de87ca95a84028747e20fb4fea",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/layout/src/lib.rs"
+],
 "render": true,
 "stale": []
 },
@@ -13032,9 +12536,11 @@
 "title": "#7847: Redo history list beside Redo, and edit.redoTo",
 "author": "RickiNano",
 "draft": false,
-"head": "de94fa25a9d54b73b64f402c602e6df0f3274ef9",
+"head": "5b497a60c49257abeb7e708112a544bd632bc66e",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/cmd/edit.rs"
+],
 "render": false,
 "stale": []
 },
@@ -13043,7 +12549,7 @@
 "title": "#3447: Ctrl+Shift+2 types the Persian half-space (ZWNJ)",
 "author": "RickiNano",
 "draft": false,
-"head": "25da6816a0fd23d356b6597f081b3431ceafb162",
+"head": "ac4e6da21ae28c827a7caea61562a4ad8ae9c04f",
 "mine": false,
 "conflicts": [],
 "render": false,
@@ -13056,7 +12562,9 @@
 "draft": false,
 "head": "f647139d0aec9ca324dad9fe9d11a51e702f92ce",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/render/src/lib.rs"
+],
 "render": true,
 "stale": []
 },
@@ -13067,32 +12575,12 @@
 "draft": false,
 "head": "0c6284e6d743d9de37c837e38ac8e2d65c1883f6",
 "mine": false,
-"conflicts": [],
-"render": true,
-"stale": []
-},
-{
-"n": 7998,
-"title": "#7997: the Bullets and Symbol menus draw \u25cb \u25aa \u25c6 \u2713 \u2605 \u2665 again without the optional font pack",
-"author": "codeiou",
-"draft": false,
-"head": "8286638f79c8012701d63c104fcbbdf3f1d4fd88",
-"mine": false,
-"conflicts": [],
-"render": true,
-"stale": []
-},
-{
-"n": 8003,
-"title": "fix(engine): resolve and reopen a comment's whole thread, replies included",
-"author": "codeiou",
-"draft": false,
-"head": "554159685bca9088f003afae3036c8a38fa25a9a",
-"mine": false,
 "conflicts": [
-"crates/engine/src/cmd/review.rs"
+"crates/fonts/src/fontdb/face.rs",
+"crates/fonts/src/fontdb/names.rs",
+"crates/fonts/src/lib.rs"
 ],
-"render": false,
+"render": true,
 "stale": []
 },
 {
@@ -13103,6 +12591,7 @@
 "head": "ed8ecf56ea1cd88ff4707c3f02e0895aff5e0eca",
 "mine": false,
 "conflicts": [
+"crates/doc/src/edit.rs",
 "crates/engine/src/cmd/para/styles.rs"
 ],
 "render": false,
@@ -13113,11 +12602,9 @@
 "title": "Compare: resolve pre-existing tracked deletions before diffing (#5920)",
 "author": "reubgr",
 "draft": false,
-"head": "2a7084f6cab049004de1d99741da2ab3893f757c",
+"head": "152295590e2c491575eba1f6e3cd18f6001a525e",
 "mine": false,
-"conflicts": [
-"crates/engine/src/cmd/tools/compare.rs"
-],
+"conflicts": [],
 "render": false,
 "stale": []
 },
@@ -13151,6 +12638,8 @@
 "head": "cebc5d33fea767fe84675302eb86f51573314af1",
 "mine": false,
 "conflicts": [
+"crates/formats/src/html.rs",
+"crates/formats/src/markdown.rs",
 "crates/formats/src/odt.rs"
 ],
 "render": true,
@@ -13174,7 +12663,11 @@
 "draft": false,
 "head": "3101cd81638ff0d592a5336b03d17927b6cb34a3",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"apps/wordcraft-cli/src/main.rs",
+"crates/engine/src/cmd/file.rs",
+"crates/pdf/src/export.rs"
+],
 "render": true,
 "stale": []
 },
@@ -13183,11 +12676,9 @@
 "title": "Compare: a deleted section no longer leaves its headers and footers behind (#6276)",
 "author": "reubgr",
 "draft": false,
-"head": "a1875b2278e0058753ae2562c74dfe9137d55d80",
+"head": "b9584277f6eabb937524eb8363fa115b4e06e51c",
 "mine": false,
-"conflicts": [
-"crates/engine/src/cmd/tools/compare.rs"
-],
+"conflicts": [],
 "render": false,
 "stale": []
 },
@@ -13220,7 +12711,9 @@
 "draft": false,
 "head": "314b9891a4acab1083c617caf14a76bc055d8450",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/cmd/text/enter_tab.rs"
+],
 "render": false,
 "stale": []
 },
@@ -13232,6 +12725,7 @@
 "head": "d3931516172c3851f4a0949636149c0e9de62efc",
 "mine": false,
 "conflicts": [
+"crates/doc/src/edit.rs",
 "crates/engine/src/cmd/tools/compare.rs"
 ],
 "render": true,
@@ -13242,18 +12736,7 @@
 "title": "Compare: content in an SDT wrapped inside a text run is no longer lost (#6291)",
 "author": "reubgr",
 "draft": false,
-"head": "49656964f9c6515e24252b387980b2a020731a7a",
-"mine": false,
-"conflicts": [],
-"render": true,
-"stale": []
-},
-{
-"n": 8121,
-"title": "fix(layout): keep indented tables readable in Read Mode (#8063)",
-"author": "OPUZZLES",
-"draft": false,
-"head": "14111658d1f50df179e38c143daeba3aedfb8a3a",
+"head": "5726b9a6d74bb98db8cc122547f533d96ebdd672",
 "mine": false,
 "conflicts": [],
 "render": true,
@@ -13264,10 +12747,9 @@
 "title": "docs: quick-start prerequisites + clean fresh-clone cargo manifest warnings",
 "author": "LeonardSchwier",
 "draft": false,
-"head": "e2d055a84eb833411003ddad93ed33b19b45cabe",
+"head": "c60cf4ab89a91775ab5e56f6f925c42e98597f2e",
 "mine": false,
 "conflicts": [
-"Cargo.lock",
 "Cargo.toml"
 ],
 "render": true,
@@ -13296,39 +12778,14 @@
 "stale": []
 },
 {
-"n": 8127,
-"title": "Dependencies: craft-libs 9949e08d",
-"author": "dylanmtaylor",
-"draft": false,
-"head": "5d509d1b720fdb8043f3fda2073e83ef1e3d204c",
-"mine": false,
-"conflicts": [
-"Cargo.lock",
-"Cargo.toml"
-],
-"render": true,
-"stale": []
-},
-{
 "n": 8137,
 "title": "Compare: strip revision records inside inline-object annotation properties (#8049)",
 "author": "reubgr",
 "draft": false,
-"head": "538f4fca76277ffc0829a3917c3ad86ec34a3410",
+"head": "f46cd2868e7cf45f8212c5872e4ce769bd7ad0c6",
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": []
-},
-{
-"n": 8149,
-"title": "perf(engine): drop stale-revision DocLayout from Session::layout cache",
-"author": "batistalucasv",
-"draft": false,
-"head": "0252e7a68f849a44aff7a8e264178dc94e659759",
-"mine": false,
-"conflicts": [],
-"render": false,
 "stale": []
 },
 {
@@ -13339,7 +12796,8 @@
 "head": "cc509a0dbe2576bcd64a90973f9eaf172efeb913",
 "mine": false,
 "conflicts": [
-"crates/engine/src/cmd.rs"
+"crates/engine/src/cmd.rs",
+"crates/engine/src/cmd/review/changes.rs"
 ],
 "render": false,
 "stale": []
@@ -13349,7 +12807,7 @@
 "title": "Layout: before Word 2013 layout, a Can't Split row taller than a page is kept whole, as in Word",
 "author": "tpawley2001",
 "draft": false,
-"head": "9b9a954bc47eb627897dface901c9c839098a8e9",
+"head": "6dceea835dcc54553714b16b31128ad45ff20b74",
 "mine": false,
 "conflicts": [],
 "render": true,
@@ -13373,7 +12831,7 @@
 "title": "Editing: Enter at the start of a table that opens the document adds a paragraph above it (#8143)",
 "author": "tpawley2001",
 "draft": false,
-"head": "8336d2de75af987cd96557a3e2f8ae8df043ce1f",
+"head": "3f8531ba9d8029bb8ceaacd8c98a75f1fc2ea133",
 "mine": false,
 "conflicts": [],
 "render": false,
@@ -13386,7 +12844,9 @@
 "draft": false,
 "head": "2b85cc5a336a5c02aff9e296972103f291ce2806",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/fonts/src/word.rs"
+],
 "render": true,
 "stale": []
 },
@@ -13410,21 +12870,10 @@
 "draft": false,
 "head": "2ee583b794b155c5a26be01a3fcf6d9c9406b32b",
 "mine": false,
-"conflicts": [],
-"render": false,
-"stale": []
-},
-{
-"n": 8193,
-"title": "perf(release): backport large-document memory & cache optimizations (#7909\u2013#7914) onto v0.19.1",
-"author": "batistalucasv",
-"draft": false,
-"head": "08f2b2850ab8764816df7dc534a0717c5b938de8",
-"mine": false,
 "conflicts": [
-"crates/engine/src/cmd/format.rs"
+"crates/doc/src/props.rs"
 ],
-"render": true,
+"render": false,
 "stale": []
 },
 {
@@ -13432,11 +12881,9 @@
 "title": "Compare: reconcile a relocated section break behind a structural gate (part of #8146)",
 "author": "reubgr",
 "draft": false,
-"head": "c57748aad6ebe6764298558ea62902d62e76f4e9",
+"head": "32124e9c46ae4b0052c13f14edb81ce5ab19361a",
 "mine": false,
-"conflicts": [
-"crates/engine/src/cmd/tools/compare.rs"
-],
+"conflicts": [],
 "render": false,
 "stale": []
 },
@@ -13445,7 +12892,7 @@
 "title": "Fonts: keep forked legacy families such as TH SarabunIT\u0e59 separate from stale typographic names",
 "author": "skszone01",
 "draft": false,
-"head": "2b7dddf31d3d128feff62f187783e3e175cd4e75",
+"head": "9194c47c187461e1cb16e71397b44890d5db0d92",
 "mine": false,
 "conflicts": [],
 "render": true,
@@ -13458,7 +12905,9 @@
 "draft": false,
 "head": "4f7f20ec85a8ecd201677ec3909a53fb3a9f0264",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/cmd/para/styles.rs"
+],
 "render": false,
 "stale": []
 },
@@ -13469,7 +12918,9 @@
 "draft": false,
 "head": "7a65c62c12aae57a1a92f3b7cf15c394f373f406",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/layout/src/para/builder.rs"
+],
 "render": true,
 "stale": []
 },
@@ -13480,18 +12931,9 @@
 "draft": false,
 "head": "f8c9c09221f9fdeb975d2d774b780c2966f1a422",
 "mine": false,
-"conflicts": [],
-"render": false,
-"stale": []
-},
-{
-"n": 8260,
-"title": "caret: Page Up/Down reach the story's ends on the first and last page (#8200)",
-"author": "batistalucasv",
-"draft": false,
-"head": "e874c671472c63a3b0dce9fa20f31e440590ec18",
-"mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/cmd/format.rs"
+],
 "render": false,
 "stale": []
 },
@@ -13500,55 +12942,9 @@
 "title": "feat: Add local ai similar to Zed's agent (wordcraft)",
 "author": "CommanderTurtle",
 "draft": false,
-"head": "4ccdde11a7e028aa3ed5697f72fd1b27641e4689",
+"head": "670760043afa0238150b215098d55d573a067324",
 "mine": false,
 "conflicts": [],
-"render": true,
-"stale": []
-},
-{
-"n": 8271,
-"title": "References: Insert Index gives an index from a Word file its new settings (#8034)",
-"author": "RickiNano",
-"draft": false,
-"head": "79b3b88edd44004219963c47b52afb049acde587",
-"mine": false,
-"conflicts": [],
-"render": false,
-"stale": []
-},
-{
-"n": 8282,
-"title": "fix(review): make resolve-and-advance actions bindable",
-"author": "yoriswind",
-"draft": false,
-"head": "50c7b1963f9632234fcae652b08da2973460a154",
-"mine": false,
-"conflicts": [],
-"render": false,
-"stale": []
-},
-{
-"n": 8283,
-"title": "fix(pdf): keep heading numbers in bookmarks (#8276)",
-"author": "yoriswind",
-"draft": false,
-"head": "6db58aa0c02a894918311c35d702b637931030a6",
-"mine": false,
-"conflicts": [],
-"render": true,
-"stale": []
-},
-{
-"n": 8284,
-"title": "fix(engine): skip hidden tracked deletions with the caret (#8268)",
-"author": "yoriswind",
-"draft": false,
-"head": "a937df1bb77c07e25aabdfbd6ee8b6fcb532c14c",
-"mine": false,
-"conflicts": [
-"crates/engine/src/cmd/caret.rs"
-],
 "render": true,
 "stale": []
 },
@@ -13557,7 +12953,7 @@
 "title": "Metafiles: draw Symbol-encoded WMF text with covering fonts",
 "author": "Terra854",
 "draft": false,
-"head": "dfe8f6ea990193bb2439f0c4f40b45d75de9e69b",
+"head": "c7d1db8818bba6874c117832f7d02fea66932cfc",
 "mine": false,
 "conflicts": [],
 "render": true,
@@ -13568,52 +12964,896 @@
 "title": "Office add-ins: strict manifests, per-action permissions, pane trust, sync timeout (stacked on #2586)",
 "author": "alosslessdev",
 "draft": false,
-"head": "c7bffc3ef313eb694bb5e8e66f78db6ed1758830",
+"head": "64fd3bc6b445273b649a1225082303fbe35714eb",
+"mine": false,
+"conflicts": [],
+"render": true,
+"stale": []
+},
+{
+"n": 8354,
+"title": "Layout: keep with next counts the kept paragraph's footnotes",
+"author": "philipburleigh",
+"draft": false,
+"head": "7e1445703bf1c1e187a772aa5b26ef8dbcd0bdab",
+"mine": false,
+"conflicts": [],
+"render": true,
+"stale": []
+},
+{
+"n": 8356,
+"title": "Layout: an empty field is no line break opportunity",
+"author": "philipburleigh",
+"draft": false,
+"head": "f2ffe191aa749cabd1d7d9d97533e1fa4b19a263",
+"mine": false,
+"conflicts": [],
+"render": true,
+"stale": []
+},
+{
+"n": 8358,
+"title": "fix(engine): find a TOC \\t style named by its localized name",
+"author": "philipburleigh",
+"draft": false,
+"head": "a16bbcca6b041f8e33f4510ccc0414882b6c6066",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 8360,
+"title": "fix(engine): keep the text after an imported TOC's end on Update Table",
+"author": "philipburleigh",
+"draft": false,
+"head": "535551e8b44c7c550a4cc70fe06bc90a40c3b078",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 8377,
+"title": "#8376: Replace All walks the document once, not once per match",
+"author": "matstrange",
+"draft": false,
+"head": "c7ef092170b5920a07c21c9c7f91d2c3018f0dfa",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 8460,
+"title": "Scale WordCraft print jobs to the selected queue paper",
+"author": "FredApps",
+"draft": true,
+"head": "072830807a395493739ce59afb76647a528deadd",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 8462,
+"title": "Port WordCraft-Nav section navigation, style tools and macro utilities (rebased onto 3035dda6)",
+"author": "plsxmc",
+"draft": false,
+"head": "7fca496215787714cae51a3bedcc1da6b04c4558",
 "mine": false,
 "conflicts": [
-"Cargo.lock",
-"apps/wordcraft-cli/src/main.rs",
-"crates/docx/src/lib.rs",
-"crates/docx/src/read.rs",
-"crates/docx/src/read/embed.rs",
-"crates/docx/src/write/parts.rs",
-"crates/engine/src/cmd/file.rs",
-"crates/engine/src/cmd/options.rs",
-"crates/engine/src/lib.rs",
-"crates/engine/src/session/run.rs",
-"xtask/src/layers.rs"
+"crates/doc/src/edit.rs"
+],
+"render": false,
+"stale": []
+},
+{
+"n": 8489,
+"title": "Date pictures: accept the A/P day-period token (#8384)",
+"author": "mahesh-desu",
+"draft": false,
+"head": "09db7dd94df366becf9202393f570b7a3f3b0934",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 8490,
+"title": "Remap drawing ids when inserting a building block (#8168)",
+"author": "mahesh-desu",
+"draft": false,
+"head": "b8501baaf31e1f57335fdd3f3c3a53b3d78f15e8",
+"mine": false,
+"conflicts": [
+"crates/doc/src/edit.rs"
+],
+"render": false,
+"stale": []
+},
+{
+"n": 8491,
+"title": "Keep the TOC caret out of a neighbouring generated list (#8301)",
+"author": "mahesh-desu",
+"draft": false,
+"head": "600cdcfbb821b734f7446895e3626de0a177a947",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 8492,
+"title": "Refuse unknown fields in automation command params (#8350)",
+"author": "mahesh-desu",
+"draft": false,
+"head": "937186444de024fd011096ae396b3a9209932d12",
+"mine": false,
+"conflicts": [
+"crates/engine/src/cmd/para/styles.rs"
+],
+"render": false,
+"stale": []
+},
+{
+"n": 8603,
+"title": "Layout: the space before only keys the paragraph cache when it can move the paragraph",
+"author": "matstrange",
+"draft": false,
+"head": "5eab7d0756934d8a8d1e528baa99a50341102a86",
+"mine": false,
+"conflicts": [],
+"render": true,
+"stale": []
+},
+{
+"n": 8606,
+"title": "Protect the working document from export copies",
+"author": "jaredforrest",
+"draft": false,
+"head": "59c6ca0fb0421f3f94ce46a1001eaa6f915a0e01",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 8607,
+"title": "Confirm format loss and guard the selected Linux Save As destination",
+"author": "jaredforrest",
+"draft": true,
+"head": "b6e63574d0701f7cf92bf2048d4d4980b119c926",
+"mine": false,
+"conflicts": [
+"crates/engine/src/cmd/file.rs"
+],
+"render": false,
+"stale": []
+},
+{
+"n": 8611,
+"title": "Fonts: the web build draws the rare math symbols and lists fonts again (#8597, #8836)",
+"author": "matstrange",
+"draft": false,
+"head": "ea7aa6b61c7c95828e21421247f5fc92e1e8aa19",
+"mine": false,
+"conflicts": [],
+"render": true,
+"stale": []
+},
+{
+"n": 8627,
+"title": "Layout: adjust only crossing vertical-merge cells at page breaks (#8526)",
+"author": "batistalucasv",
+"draft": false,
+"head": "cacfc9eda0ed7bb797f4edda00c2301c97065611",
+"mine": false,
+"conflicts": [
+"crates/layout/src/table.rs"
 ],
 "render": true,
 "stale": []
 },
 {
-"n": 8300,
-"title": "PDF export: links to bookmarks in notes and text boxes stay clickable (#7287, #7286)",
-"author": "M1sterMo",
+"n": 8651,
+"title": "fix(docx): an ODT opened and saved keeps the markup it was read with",
+"author": "pepikir",
 "draft": false,
-"head": "b8a8d9a00b1c453938443acaa65b285ccd1e450a",
+"head": "acc49198109f04efc7041fa01a96ccec036fefd9",
 "mine": false,
 "conflicts": [],
 "render": true,
 "stale": []
 },
 {
-"n": 8331,
-"title": "Keep merged-cell text within the first page body",
-"author": "TheGalitube",
+"n": 8653,
+"title": "fix(engine): the caret does not stop in a cell a merged cell covers",
+"author": "pepikir",
 "draft": false,
-"head": "d05c629fc0be3e2e8db478564eafd114605782bb",
+"head": "4fb5a9c39d4b9617b6de0f1335d50d93d984d19f",
 "mine": false,
 "conflicts": [],
 "render": true,
 "stale": []
 },
 {
-"n": 8333,
-"title": "#8332: a failed command between a tracked cut and its paste leaves the move",
+"n": 8655,
+"title": "fix(doc): text typed into a cell a merged cell covers goes to the merged cell",
+"author": "pepikir",
+"draft": false,
+"head": "6bea02cf28923b6d0f33aa59f74a8437da6073b4",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 8660,
+"title": "Layout: a paragraph kept with a floating table ignores its space after",
+"author": "nmnhut0208",
+"draft": false,
+"head": "6bacfb24f9f0c268ffa5200daa9e74985341c2ea",
+"mine": false,
+"conflicts": [
+"crates/layout/src/flow.rs",
+"crates/layout/src/table_flow.rs"
+],
+"render": true,
+"stale": []
+},
+{
+"n": 8679,
+"title": "Eliminate UI-thread startup and new-document stall from synchronous font scanning (#7688)",
+"author": "batistalucasv",
+"draft": false,
+"head": "23c7a8feead07238c2c77d954a2d22f88df64bc4",
+"mine": false,
+"conflicts": [],
+"render": true,
+"stale": []
+},
+{
+"n": 8686,
+"title": "Layout tests: isolate times_twin_fallback in a private FontDb (#8549)",
+"author": "batistalucasv",
+"draft": false,
+"head": "be2e9accf84ac577065a8b693ad56b574de1104f",
+"mine": false,
+"conflicts": [
+"crates/fonts/src/word.rs"
+],
+"render": true,
+"stale": []
+},
+{
+"n": 8737,
+"title": "HTML import: `<mark>` becomes a highlight, not run shading (#8694)",
+"author": "matstrange",
+"draft": true,
+"head": "ee51a7e7d678988e928f192f2b0388bcee190fac",
+"mine": false,
+"conflicts": [
+"Cargo.lock",
+"Cargo.toml"
+],
+"render": true,
+"stale": []
+},
+{
+"n": 8740,
+"title": "Repin craft-libs to 62787345 (a text box keeps its preset geometry)",
+"author": "Daniil-Sokolskiy",
+"draft": true,
+"head": "e491f92509f943785f99d143c1602354071ac285",
+"mine": false,
+"conflicts": [
+"Cargo.lock",
+"Cargo.toml"
+],
+"render": true,
+"stale": []
+},
+{
+"n": 8759,
+"title": "Multi-window follow-up: CodeRabbit findings from #8624",
+"author": "benandez",
+"draft": true,
+"head": "bfcfdc898700ed6910b815b9f0014dfec05c4317",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 8773,
+"title": "Layout: apply Times twin line height only for twin faces and Times-covered characters (#8568)",
+"author": "batistalucasv",
+"draft": false,
+"head": "aad7d5df843ec571dcb9b455200a875a8b69e836",
+"mine": false,
+"conflicts": [
+"crates/layout/src/para/builder.rs"
+],
+"render": true,
+"stale": []
+},
+{
+"n": 8820,
+"title": "Layout: Skip unused East Asian theme lookups in shaping",
+"author": "yoriswind",
+"draft": false,
+"head": "68ebc6856a913fb854a98c8e7246555546a3d512",
+"mine": false,
+"conflicts": [
+"crates/layout/src/para/builder.rs"
+],
+"render": true,
+"stale": []
+},
+{
+"n": 8822,
+"title": "Table keys: Alt+Home/End and Alt+PageUp/PageDown go to the row's and column's end cells",
+"author": "atulteotia-turacoz",
+"draft": false,
+"head": "673d0f9f1ed140f9cba76c8b360b8e7362626d06",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 8827,
+"title": "Mailings \u203a Greeting Line asks how to greet each recipient",
+"author": "atulteotia-turacoz",
+"draft": false,
+"head": "f291ef87f3385e9d403b8e1598d67e233cb1e449",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 8828,
+"title": "Mailings \u203a Address Block asks whether to include the country",
+"author": "atulteotia-turacoz",
+"draft": false,
+"head": "c71a842f05f87e0c1bf66f2b51635f3ab3d77e97",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 8843,
+"title": "Desktop picker for Text from File, with caret capture and the Insert ribbon entry (#4721, #4843)",
+"author": "chir-source",
+"draft": false,
+"head": "abdc9ef77bb2f73f0310a3306869978fd3c6629e",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 8854,
+"title": "#7155: Copy as Markdown puts the selection's Markdown source on the clipboard",
+"author": "RickiNano",
+"draft": false,
+"head": "ce478d612729d71c143bd81412f14966d6c4bf49",
+"mine": false,
+"conflicts": [
+"crates/engine/src/cmd/column.rs",
+"crates/engine/src/cmd/edit.rs"
+],
+"render": false,
+"stale": []
+},
+{
+"n": 8896,
+"title": "Mail merge: match spaces and underscores in recipient headers",
+"author": "peterstev",
+"draft": false,
+"head": "793fdfa703e80f80c6ddb8c384856385eac59e8d",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 8919,
+"title": "Ctrl+K on a column selection links the block's pieces (#8602)",
+"author": "alanrathbun",
+"draft": false,
+"head": "07c65e05b5533b64e1c75fc31fead2009fc2dd5c",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 8963,
+"title": "Layout: text effects that change nothing draw as ordinary text (#7080)",
+"author": "tpawley2001",
+"draft": false,
+"head": "f5cc089d9de91dccbeddca312b6dff05164289c5",
+"mine": false,
+"conflicts": [],
+"render": true,
+"stale": []
+},
+{
+"n": 8987,
+"title": "Photo pages redraw without decoding photos again",
+"author": "vangel76",
+"draft": false,
+"head": "71bbb0b272706bfb4a02ffcc3c99f8172dd2b44c",
+"mine": false,
+"conflicts": [],
+"render": true,
+"stale": []
+},
+{
+"n": 8997,
+"title": "Pages with detailed WMF/EMF drawings redraw about 1.7x as fast",
+"author": "vangel76",
+"draft": false,
+"head": "89ba1218fcdbb69dd83baa1740a5b219674f9d15",
+"mine": false,
+"conflicts": [],
+"render": true,
+"stale": []
+},
+{
+"n": 9001,
+"title": "Lists: indent bulleted list items on Tab from any caret offset",
+"author": "batistalucasv",
+"draft": false,
+"head": "158c97a0ea88962960eb236598fa4854bd665633",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 9033,
+"title": "Use craft_html::srcset_urls for clipboard srcset parsing (#8908)",
+"author": "batistalucasv",
+"draft": true,
+"head": "8e441ac9988033955c8c65caaea46dfa22220a8d",
+"mine": false,
+"conflicts": [
+"Cargo.lock",
+"Cargo.toml"
+],
+"render": true,
+"stale": []
+},
+{
+"n": 9042,
+"title": "layout: read East Asian theme script from Settings (#8903)",
+"author": "batistalucasv",
+"draft": true,
+"head": "d9274329eefea1e9d888d18ccd9c8444c67fd51f",
+"mine": false,
+"conflicts": [],
+"render": true,
+"stale": []
+},
+{
+"n": 9121,
+"title": "#8980: Japanese input in vertical text composes down the line at the text size",
+"author": "benandez",
+"draft": true,
+"head": "f086af023ffcaeaf93d20a5f304b034da7bdf037",
+"mine": false,
+"conflicts": [],
+"render": true,
+"stale": []
+},
+{
+"n": 9175,
+"title": "refactor(ui-egui): use craft_testkit::skip::skip for CRAFT_FONTS_REQUIRED (#9164)",
+"author": "batistalucasv",
+"draft": false,
+"head": "d811ef5480b56ca7cc72176b6c5e5d5d791c165d",
+"mine": false,
+"conflicts": [
+"Cargo.toml"
+],
+"render": true,
+"stale": []
+},
+{
+"n": 9239,
+"title": "Show how to set heading pagination from the CLI",
+"author": "yoriswind",
+"draft": false,
+"head": "2df837da215657b536691b474567949e290af2a3",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 9252,
+"title": "Document object lookup work counters",
+"author": "yoriswind",
+"draft": false,
+"head": "910173b2ef08bf4b9d6f2053dfaa748d2017d670",
+"mine": false,
+"conflicts": [],
+"render": true,
+"stale": []
+},
+{
+"n": 9275,
+"title": "#9231: Picture Format \u203a Border takes a colour and offers No Outline",
 "author": "matstrange",
 "draft": false,
-"head": "a1fa8b1a13985b12db65b6a8cc9ecc69b2f00ad8",
+"head": "4e22c53a0a5add7595dcb2cfbc8296677946d742",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 9281,
+"title": "Promote / Demote of a list item drops its direct indent (#8905)",
+"author": "alanrathbun",
+"draft": false,
+"head": "97f938a6c57836f681100911cef324d3a80fb559",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 9310,
+"title": "ci(windows): run engine file_access tests and fail in CI if case-sensitive setup fails (#9303)",
+"author": "batistalucasv",
+"draft": false,
+"head": "49a50a93aa8462be8df61319161c5a0af1e1b44d",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 9326,
+"title": "#9231: Picture Format > Border offers Word's weights and dashes",
+"author": "matstrange",
+"draft": false,
+"head": "f5b11827182cb93c3d51f37e44e0e8ae58827baa",
+"mine": false,
+"conflicts": [
+"crates/engine/src/cmd/objects/picture.rs"
+],
+"render": false,
+"stale": []
+},
+{
+"n": 9532,
+"title": "Strict report: distinguish corrupt picture parts from unsupported formats (#9471)",
+"author": "batistalucasv",
+"draft": false,
+"head": "4eca2a2c7ccab0b6cfcea908f1542d1ab4144dfd",
+"mine": false,
+"conflicts": [],
+"render": true,
+"stale": []
+},
+{
+"n": 9541,
+"title": "Layout: keep nested tables upright in turned cells (#9257)",
+"author": "alanrathbun",
+"draft": false,
+"head": "313139e72c9b57711e859161064b5f74320dc4d2",
+"mine": false,
+"conflicts": [],
+"render": true,
+"stale": []
+},
+{
+"n": 9550,
+"title": "Keep body text above bottom-aligned footer tables",
+"author": "alanrathbun",
+"draft": false,
+"head": "ad8960b300a1216f68f6dea0a21356cb9b854ebc",
+"mine": false,
+"conflicts": [],
+"render": true,
+"stale": []
+},
+{
+"n": 9555,
+"title": "Ruler indent markers follow a list paragraph's bullet and text (#8135)",
+"author": "alanrathbun",
+"draft": false,
+"head": "de78a51e922636abfe68b57713fb7fbefa3454ed",
+"mine": false,
+"conflicts": [],
+"render": true,
+"stale": []
+},
+{
+"n": 9556,
+"title": "PDF: keep hyperlinks on note references",
+"author": "alanrathbun",
+"draft": false,
+"head": "2f10e2d869c4a6fbb753ce777ac9b89003a5c90f",
+"mine": false,
+"conflicts": [],
+"render": true,
+"stale": []
+},
+{
+"n": 9566,
+"title": "`--update-fields` stores PAGE and NUMPAGES results, in headers and footers too (#7939)",
+"author": "alanrathbun",
+"draft": false,
+"head": "d407421e0a8809ff4c50131c0d903ac9123bd7dd",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 9567,
+"title": "styles.modify: derive TextFill strict key lists from TextFill (#9461)",
+"author": "batistalucasv",
+"draft": false,
+"head": "28e7a8b0e5557d084f39b8e5526decb9625a6fb0",
+"mine": false,
+"conflicts": [
+"crates/engine/src/cmd/para/styles.rs"
+],
+"render": false,
+"stale": []
+},
+{
+"n": 9604,
+"title": "Home \u203a Shading in a table cell shades the cell (#7873)",
+"author": "alanrathbun",
+"draft": false,
+"head": "88536b88a3adce2bb202e10de7e327a57eb96fa3",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 9711,
+"title": "Keep cleared Reading Highlight matches off the page",
+"author": "alanrathbun",
+"draft": false,
+"head": "b02be7541d7484165f9e153ab6815c58ef02651b",
+"mine": false,
+"conflicts": [
+"crates/engine/src/cmd/edit.rs",
+"crates/engine/src/doc_state.rs"
+],
+"render": false,
+"stale": []
+},
+{
+"n": 9728,
+"title": "test(engine): create swapped out/Doc.txt and hardlink Other.txt in resolve_entry race test",
+"author": "batistalucasv",
+"draft": false,
+"head": "57d2bc6f92840a1675c6cf7ebcd816c0114cb1bd",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 9837,
+"title": "PDF: a footnote or endnote reference mark links to its note",
+"author": "pakiat",
+"draft": false,
+"head": "fee6c635f2fa1df558029e9ecdb130e776c80001",
+"mine": false,
+"conflicts": [],
+"render": true,
+"stale": []
+},
+{
+"n": 9856,
+"title": "fix(engine): log failed Markdown head reads and HTML paste imports",
+"author": "Silvertree2010",
+"draft": false,
+"head": "c50438ce4ab55754d798c334259002e0e43db331",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 9863,
+"title": "AutoSave: build ChangedOnDisk only where write_checked is (#9857)",
+"author": "RickiNano",
+"draft": false,
+"head": "d3813c2bbb92ff692c8373cf7792eb3777038f70",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 9877,
+"title": "Stored page numbers come from the printed pages in every view (#9871)",
+"author": "alanrathbun",
+"draft": false,
+"head": "dc4e181300024ed34fa162e41f327dea351bf4d4",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 9888,
+"title": "Print selected pages in reverse order (#8192)",
+"author": "StrajnarFilip",
+"draft": false,
+"head": "0e519f46282542317469f2b162644fee127a86ac",
+"mine": false,
+"conflicts": [],
+"render": true,
+"stale": []
+},
+{
+"n": 9889,
+"title": "Pasting tables keeps tracked cell-merge authors (#9867)",
+"author": "StrajnarFilip",
+"draft": false,
+"head": "3b62a87492c6e105b1c14d7553e4e774edc11c17",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 9890,
+"title": "macOS: attach Save As to the active document window",
+"author": "peterstev",
+"draft": false,
+"head": "c2e5cfc708cb2c6a642cea12a607e1ba829a8c59",
+"mine": false,
+"conflicts": [
+"Cargo.toml"
+],
+"render": true,
+"stale": []
+},
+{
+"n": 9901,
+"title": "Tables: paste cells with inline pictures into the destination grid",
+"author": "peterstev",
+"draft": false,
+"head": "2937aacf7cf280d1a8885f8ffcb75c6eca6b698d",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 9914,
+"title": "A table of figures keeps its page numbers when Update Field runs beside a table of contents (#9911)",
+"author": "alanrathbun",
+"draft": false,
+"head": "5c0e24e6cb54c58b6c716e3997172b9128384d02",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 9935,
+"title": "Contents and caption commands add the styles they use when the document lacks them (#9927)",
+"author": "alanrathbun",
+"draft": false,
+"head": "61bde5dac8053a702de1cf3a5b274d4cfd5211b6",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 9936,
+"title": "document.inspect gives each object its offset (#9928)",
+"author": "alanrathbun",
+"draft": false,
+"head": "9512e4887cb0ccae718f02d6b897f388afcce506",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 9938,
+"title": "Find Next after an edit keeps the Navigation pane's highlights and Results list (#9929)",
+"author": "alanrathbun",
+"draft": false,
+"head": "a3a0b946b1b739cd9e7bbb4bc1ef2ca0f372ffe6",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 9946,
+"title": "Keep pages stacked after choosing Vertical page movement",
+"author": "dodgydave67",
+"draft": false,
+"head": "2975e7a181abf4859f8639b60af8cdfb8f56c1df",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 9952,
+"title": "Vertical paragraphs start at the edge set by their text direction",
+"author": "alanrathbun",
+"draft": false,
+"head": "58b4bd166a6d0427ef84abf150bab6985da7e183",
+"mine": false,
+"conflicts": [],
+"render": true,
+"stale": []
+},
+{
+"n": 9958,
+"title": "#9702: Compact font notices on text clusters",
+"author": "yoriswind",
+"draft": false,
+"head": "287a709c9c8a018fcd19cb4b8b76d185b72dd4f1",
+"mine": false,
+"conflicts": [],
+"render": true,
+"stale": []
+},
+{
+"n": 9959,
+"title": "review: share discussion_root helper between engine and UI",
+"author": "batistalucasv",
+"draft": false,
+"head": "44d70adef204d938be7b20287d1f355cb10c964d",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 9981,
+"title": "Share the drawn object size lookup",
+"author": "yoriswind",
+"draft": false,
+"head": "f9671dc57a02d899c5bc8a33ce43726c1fc6cd1d",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 9982,
+"title": "Keep graphic combining marks with their bases",
+"author": "yoriswind",
+"draft": false,
+"head": "6fb4d009ac1436c30f3f8c53141398f090a35d62",
+"mine": false,
+"conflicts": [],
+"render": true,
+"stale": []
+},
+{
+"n": 9983,
+"title": "Keep only visible source emphasis in Merge Formatting",
+"author": "yoriswind",
+"draft": false,
+"head": "808a8f9032954c1596ee3831d5c06bc77e0f995c",
 "mine": false,
 "conflicts": [],
 "render": false,

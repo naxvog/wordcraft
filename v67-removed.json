@@ -883,5 +883,435 @@
 "n": 7836,
 "title": "#7818: Review \u203a Delete: Delete All Comments in Document and Delete All Resolved Comments",
 "state": "MERGED"
+},
+{
+"n": 1259,
+"title": "security: use explicit u64 literal for 2 GB file size limit",
+"state": "MERGED"
+},
+{
+"n": 1432,
+"title": "Agents: approve MCP access to an already open document",
+"state": "CLOSED"
+},
+{
+"n": 2340,
+"title": "fix(doc): format hex number format as uppercase hex and support millions in cardinal text",
+"state": "MERGED"
+},
+{
+"n": 2341,
+"title": "fix(doc): handle start 0 list counters and preserve literal %0 placeholders",
+"state": "MERGED"
+},
+{
+"n": 3089,
+"title": "Saving and exporting: SOURCE_DATE_EPOCH stands in for the clock",
+"state": "MERGED"
+},
+{
+"n": 3309,
+"title": "Replace All replaces in every story: headers, footers, footnotes, endnotes and text boxes (#3300)",
+"state": "MERGED"
+},
+{
+"n": 3833,
+"title": "Layout: tables at the foot of a page before Word 2013 layout (compatibility mode 12 and 14)",
+"state": "MERGED"
+},
+{
+"n": 3935,
+"title": "#3934: keep with next stops at a next-page section break",
+"state": "CLOSED"
+},
+{
+"n": 4321,
+"title": "Home \u203a Numbering: add the a. b. c. preset; another preset changes a numbered list instead of turning it off (#4281)",
+"state": "MERGED"
+},
+{
+"n": 4322,
+"title": "A list item that changes level takes the new level's indents and drops a direct indent (#4287)",
+"state": "MERGED"
+},
+{
+"n": 4582,
+"title": "deps: harfrust 0.15 (split from the cargo-dependencies group)",
+"state": "MERGED"
+},
+{
+"n": 4614,
+"title": "Layout: a right tab past the right indent takes its text up to the stop, as in Word",
+"state": "MERGED"
+},
+{
+"n": 4619,
+"title": "Fonts: report a missing Word core font with no metric twin",
+"state": "MERGED"
+},
+{
+"n": 5412,
+"title": "DOCX save: pad equation matrices only within a cell budget",
+"state": "CLOSED"
+},
+{
+"n": 5427,
+"title": "Metafiles: hold a placed pen width to what covers the frame",
+"state": "CLOSED"
+},
+{
+"n": 5433,
+"title": "Layout: find comment anchors in one pass over a paragraph's objects",
+"state": "CLOSED"
+},
+{
+"n": 5545,
+"title": "Header Margin anchors: centre in the rendered body, bottom included (#2485 follow-up)",
+"state": "MERGED"
+},
+{
+"n": 5546,
+"title": "Different first page: no first-page header on a continuous section's second page",
+"state": "MERGED"
+},
+{
+"n": 5631,
+"title": "Word 2003 XML: text flow, fixed table layout, frame anchors and hyphenated values",
+"state": "CLOSED"
+},
+{
+"n": 5749,
+"title": "Automation roots: compare names exactly and refuse COM\u00b9 to LPT\u00b3",
+"state": "MERGED"
+},
+{
+"n": 5850,
+"title": "layout: wrap field results across multiple lines within margins (#5838)",
+"state": "CLOSED"
+},
+{
+"n": 5869,
+"title": "Fix: edit Start at and resolve active section in Page Number Format (#5855)",
+"state": "MERGED"
+},
+{
+"n": 5888,
+"title": "PDF: Thai/Lao text layer keeps original vowels and cluster mappings (#5883)",
+"state": "MERGED"
+},
+{
+"n": 5901,
+"title": "Word 2003 XML: read the document's settings and font table",
+"state": "CLOSED"
+},
+{
+"n": 5954,
+"title": "fonts: check family cmap coverage before loading fallback fonts and clear caches on rescan",
+"state": "MERGED"
+},
+{
+"n": 6091,
+"title": "Lowered pictures: the comment and the gap note say what layout does now",
+"state": "MERGED"
+},
+{
+"n": 6114,
+"title": "Fix/footnote continued bottom",
+"state": "MERGED"
+},
+{
+"n": 6136,
+"title": "Compare: settings merge replaces the whole compatibilityMode element",
+"state": "CLOSED"
+},
+{
+"n": 6337,
+"title": "#6331: Updating fields keeps CREATEDATE on the document's creation date",
+"state": "MERGED"
+},
+{
+"n": 6361,
+"title": "Layout: text goes beside a floating picture in an 18pt gap, as in Word (#6316)",
+"state": "MERGED"
+},
+{
+"n": 6446,
+"title": "File > Export to DOCX, ODT or RTF writes a copy and keeps the document's file (#6131)",
+"state": "MERGED"
+},
+{
+"n": 6457,
+"title": "Layout: a list number is never kerned, as in Word",
+"state": "MERGED"
+},
+{
+"n": 6459,
+"title": "Layout: a line may break after any space, before closing punctuation or after an opening bracket, as in Word",
+"state": "MERGED"
+},
+{
+"n": 6519,
+"title": "#6516: toggles on a partly formatted selection follow its first character",
+"state": "MERGED"
+},
+{
+"n": 6520,
+"title": "#6517: a typographic apostrophe is part of the word at the caret",
+"state": "MERGED"
+},
+{
+"n": 6525,
+"title": "Layout: autofit tables take complete point-width rows over a stale grid",
+"state": "MERGED"
+},
+{
+"n": 6528,
+"title": "Layout: turned text wraps to an at-least row's height",
+"state": "MERGED"
+},
+{
+"n": 6535,
+"title": "Place body text frames at page anchors",
+"state": "MERGED"
+},
+{
+"n": 6578,
+"title": "PDF export: tag link annotations with a Link element and an OBJR (#6464)",
+"state": "MERGED"
+},
+{
+"n": 6581,
+"title": "PDF export: tag tables with Table, TR, TH and TD structure elements (#6463)",
+"state": "MERGED"
+},
+{
+"n": 6587,
+"title": "Layout: place negative-offset floats from a first line pushed down by a wrapping float (#6567)",
+"state": "MERGED"
+},
+{
+"n": 6628,
+"title": "Layout: a left tab past the right indent beside a float moves clear of it (#6577)",
+"state": "MERGED"
+},
+{
+"n": 6634,
+"title": "Layout: no automatic space beside an ideograph its run's installed East Asian font lacks (#6591)",
+"state": "MERGED"
+},
+{
+"n": 6642,
+"title": "Layout: a linesAndChars document grid keeps automatic spacing, as Word has it (#6584)",
+"state": "MERGED"
+},
+{
+"n": 6902,
+"title": "Save As: a name typed without an extension is saved with the format's, as Word adds .docx (#5368) (#5378)",
+"state": "CLOSED"
+},
+{
+"n": 6908,
+"title": "Tables in a header or footer: borders, handles, selection arrows, pen and eraser work while it is edited (#5558) (#5576)",
+"state": "CLOSED"
+},
+{
+"n": 6941,
+"title": "Tables: a right-to-left table keeps its cell margins on the sides they name",
+"state": "MERGED"
+},
+{
+"n": 6943,
+"title": "Tables: a floating table placed by an offset takes its indent before Word 2013, half its border from it",
+"state": "MERGED"
+},
+{
+"n": 6974,
+"title": "Compare clears a foreign del from an inserted paragraph's mark (#6899)",
+"state": "MERGED"
+},
+{
+"n": 6979,
+"title": "DOCX: a frame shape in a note separator opens as a rectangle",
+"state": "MERGED"
+},
+{
+"n": 6980,
+"title": "#6829: balanced columns keep a continued paragraph's end with the next paragraph (#6829)",
+"state": "MERGED"
+},
+{
+"n": 6986,
+"title": "Charts: number formats keep a trailing space that is part of the code",
+"state": "MERGED"
+},
+{
+"n": 7067,
+"title": "Layout: Small Caps spaces at the small-caps size, rounded to the half point, and Small Caps lines at the full height (#7062, #7063)",
+"state": "MERGED"
+},
+{
+"n": 7068,
+"title": "Fonts: a missing font that isn't roman is drawn in Calibri, and one named after a core font in that font, as in Word (#7064)",
+"state": "MERGED"
+},
+{
+"n": 7089,
+"title": "Page text on screen: sharp baselines, system text settings, subpixel (LCD) edges",
+"state": "CLOSED"
+},
+{
+"n": 7108,
+"title": "Layout: a negative (exact) top or bottom margin lets the header or footer overlap the body, as in Word",
+"state": "MERGED"
+},
+{
+"n": 7110,
+"title": "Layout: a page's last line of only pictures at multiple spacing stays while the pictures fit, as in Word",
+"state": "MERGED"
+},
+{
+"n": 7177,
+"title": "Merge Formatting keeps only the emphasis the source shows",
+"state": "MERGED"
+},
+{
+"n": 7262,
+"title": "German date fields use German month and weekday names",
+"state": "MERGED"
+},
+{
+"n": 7276,
+"title": "A Top-and-Bottom object in a paragraph's space before pushes it down",
+"state": "MERGED"
+},
+{
+"n": 7608,
+"title": "fix(keys): ignore paired browser paste after Mod+Shift+V and test equation (#7317)",
+"state": "MERGED"
+},
+{
+"n": 7660,
+"title": "Keep hyperlinks on page references when exporting to PDF",
+"state": "MERGED"
+},
+{
+"n": 7662,
+"title": "Keep a lowercase i after reversing AutoCorrect",
+"state": "MERGED"
+},
+{
+"n": 7725,
+"title": "Show the next caption number in the Caption dialog",
+"state": "MERGED"
+},
+{
+"n": 7875,
+"title": "Fonts: a check box's ticked and unticked symbols come from one face when its font isn't installed (#7863)",
+"state": "MERGED"
+},
+{
+"n": 7877,
+"title": "Fonts: a combining mark its letter's font lacks is drawn with the letter in a face that has both (#7865)",
+"state": "MERGED"
+},
+{
+"n": 7880,
+"title": "Content controls: a chosen entry or date takes the control's formatting",
+"state": "MERGED"
+},
+{
+"n": 7909,
+"title": "perf(render,layout): reuse render spares, shed oversized buffers, and cap LayoutCache (#7899)",
+"state": "MERGED"
+},
+{
+"n": 7910,
+"title": "perf(fonts,render): bound FontDb glyph caches and prune/LRU media and color-glyph caches (#7900)",
+"state": "MERGED"
+},
+{
+"n": 7911,
+"title": "perf(layout,ui-egui): memoize env_hash, drop debug page keys, and reuse Arc<Document> in WordPages (#7901)",
+"state": "MERGED"
+},
+{
+"n": 7914,
+"title": "perf(engine,apps): set Linux glibc MALLOC_TRIM_THRESHOLD_ on startup (#7904)",
+"state": "MERGED"
+},
+{
+"n": 7925,
+"title": "Preview editable Mathcad worksheet imports and live calculations",
+"state": "CLOSED"
+},
+{
+"n": 7998,
+"title": "#7997: the Bullets and Symbol menus draw \u25cb \u25aa \u25c6 \u2713 \u2605 \u2665 again without the optional font pack",
+"state": "MERGED"
+},
+{
+"n": 8003,
+"title": "fix(engine): resolve and reopen a comment's whole thread, replies included",
+"state": "MERGED"
+},
+{
+"n": 8121,
+"title": "fix(layout): keep indented tables readable in Read Mode (#8063)",
+"state": "MERGED"
+},
+{
+"n": 8127,
+"title": "Dependencies: craft-libs 9949e08d",
+"state": "CLOSED"
+},
+{
+"n": 8149,
+"title": "perf(engine): drop stale-revision DocLayout from Session::layout cache",
+"state": "MERGED"
+},
+{
+"n": 8193,
+"title": "perf(release): backport large-document memory & cache optimizations (#7909\u2013#7914) onto v0.19.1",
+"state": "CLOSED"
+},
+{
+"n": 8260,
+"title": "caret: Page Up/Down reach the story's ends on the first and last page (#8200)",
+"state": "MERGED"
+},
+{
+"n": 8271,
+"title": "References: Insert Index gives an index from a Word file its new settings (#8034)",
+"state": "MERGED"
+},
+{
+"n": 8282,
+"title": "fix(review): make resolve-and-advance actions bindable",
+"state": "MERGED"
+},
+{
+"n": 8283,
+"title": "fix(pdf): keep heading numbers in bookmarks (#8276)",
+"state": "MERGED"
+},
+{
+"n": 8284,
+"title": "fix(engine): skip hidden tracked deletions with the caret (#8268)",
+"state": "MERGED"
+},
+{
+"n": 8300,
+"title": "PDF export: links to bookmarks in notes and text boxes stay clickable (#7287, #7286)",
+"state": "CLOSED"
+},
+{
+"n": 8331,
+"title": "Keep merged-cell text within the first page body",
+"state": "MERGED"
+},
+{
+"n": 8333,
+"title": "#8332: a failed command between a tracked cut and its paste leaves the move",
+"state": "MERGED"
 }
 ]

@@ -1,13 +1,13 @@
 This issue tracks how close WordCraft's DOCX → PDF output is to Word's, measured with the
 [docxide-pdf](https://github.com/sverrejb/docxide-pdf) test suite, and what each open PR that touches layout,
-rendering, fonts, DOCX reading or PDF export does to that score. It's regenerated as benches finish; last updated 2026-12-12 10:13 UTC.
+rendering, fonts, DOCX reading or PDF export does to that score. It's regenerated as benches finish; last updated 2026-12-12 11:42 UTC.
 
 ## Summary for reviewers
 
-`main` 3248ef926 scores **75.22** SSIM against Word's PDFs; docxide-pdf, in the same setup, scores 88.84
-(13.6 points ahead). That's with every craft-libs crate at craft-libs `main` cb4cc19f2, as for every PR below;
-with the craft-libs versions `main` pins it scores 75.22, so +0.00 waits in craft-libs
-for a PR that updates the pins. Merging the 8 PRs under *Merge next* and *Not ready yet*, in this order, gives **76.49 (+1.27)**,
+`main` 286aa1442 scores **75.53** SSIM against Word's PDFs; docxide-pdf, in the same setup, scores 88.84
+(13.3 points ahead). That's with every craft-libs crate at craft-libs `main` 96d4e7598, as for every PR below;
+with the craft-libs versions `main` pins it scores 75.53, so +0.00 waits in craft-libs
+for a PR that updates the pins. Merging the 10 PRs under *Merge next* and *Not ready yet*, in this order, gives **76.21 (+0.68)**,
 measured on one branch with all of them merged (see *Combined branch*).
 
 ### Merge next
@@ -19,18 +19,14 @@ next round.
 
 | PR | Author | What it changes | SSIM Δ | Fixtures | Worst fixture | CI | Review | Size | Head, measured on `main` |
 |---|---|---|---|---|---|---|---|---|---|
-| #5458 | naxvog | Layout: a cell's end mark below its floating table adds no line, as in Word | **+0.270** | 8↑ 2↓ | nested-adjacent-negative-large-offset -10.5 | ✅ | – | +161 −7 | `b6b192db1` on `8669e71d5`, 5 d ago ⚠ stale: new commits |
+| #5458 | naxvog | Layout: a cell's end mark below its floating table adds no line, as in Word | **+0.270** | 8↑ 2↓ | nested-adjacent-negative-large-offset -10.5 | ✅ | – | +161 −7 | `fb25368a7` on `96d4e7598`, today |
 | #6632 | Menonro | Fonts: a line in Caladea takes Cambria's ascent and descent (#6631) | **+0.128** | 28↑ 8↓ | slovak_pedagogical_practice_agreement -40.0 | ✅ | – | +29 −5 | `d71fd10fa` on `58cc5b81e`, 10 d ago |
-| #1172 | naxvog | Layout: at-least and exact spaced picture lines, page-bottom leading under borders and in keep with next, paragraph border groups take between borders and end at page breaks | **+0.101** | 7↑ 1↓ | text_align_center_mixed -0.8 | ✅ | – | +1767 −179 | `764530e39` on `8669e71d5`, 5 d ago |
+| #5095 | dfgodvan | Layout: keep with next lets the last line's leading run into the bottom margin, as when the line is placed | **+0.069** | 3↑ 0↓ | – | ✅ | – | +670 −68 | `a2fcaf234` on `a46af76c7`, 16 d ago ⚠ stale: new commits |
 | #6957 | D13GOOOO | Tables: a picture in front of the text counts in a cell's vertical alignment (#6939) | **+0.038** | 2↑ 0↓ | – | ✅ | – | +61 −6 | `010120fc3` on `c6c2a816e`, 20 d ago |
-| #6566 | Menonro | Layout: text in a shape keeps clear of half its outline's width (#6564) | **+0.035** | 22↑ 5↓ | text-box-table-autofit-wide -4.0 | ✅ | – | +409 −25 | `d034736ce` on `a46af76c7`, 15 d ago |
+| #6566 | Menonro | Layout: text in a shape keeps clear of half its outline's width (#6564) | **+0.035** | 22↑ 5↓ | text-box-table-autofit-wide -4.0 | ✅ | – | +409 −25 | `d034736ce` on `a46af76c7`, 16 d ago |
 | #2834 | finwarman | Keep empty row continuations with their labels | **+0.012** | 1↑ 0↓ | – | ✅ | – | +506 −5 | `c14375951` on `9a6d89420`, 26 d ago |
 | #2674 | finwarman | Reserve font math leading in equation line metrics | **+0.005** | 1↑ 1↓ | pendulum_mechanics_oscillation_lab -1.8 | ✅ | – | +229 −9 | `8812f4d7d` on `9a6d89420`, 26 d ago |
 | #7442 | Conanloki | Layout: a drop cap from a Word .docx is the right size (#6875) | **+0.001** | 1↑ 0↓ | – | ✅ | – | +36 −3 | `b31146a25` on `58cc5b81e`, 10 d ago |
-| #5095 † | dfgodvan | Layout: keep with next lets the last line's leading run into the bottom margin, as when the line is placed | **+0.069** | 3↑ 0↓ | – | ✅ | – | +670 −68 | `a2fcaf234` on `a46af76c7`, 15 d ago ⚠ stale: new commits |
-| #3604 † | dpkruse | #8605: a paragraph opening with a page or column break moves once, whatever it keeps | **+0.006** | 1↑ 0↓ | – | ✅ | – | +271 −34 | `2ed7b6233` on `d6b5b16bb`, 24 d ago ⚠ stale: new commits |
-
-† Not in the combined branch yet (rebased or benched since it was built), so not in its total either.
 
 ### Not ready yet
 
@@ -39,16 +35,15 @@ nothing about whether the code is right; fix those first.
 
 | PR | Author | What it changes | SSIM Δ | Fixtures | Worst fixture | CI | Review | Size | Head, measured on `main` |
 |---|---|---|---|---|---|---|---|---|---|
-| #5808 † | kevinj24fr | Layout: an exactly spaced line puts its baseline 0.8 of its height down | **+0.138** | 8↑ 2↓ | continued-gap-cell-after0-before4 -6.9 | ✅ | changes requested | +101 −9 | `b7d12aa2e` on `a46af76c7`, 15 d ago ⚠ stale: new commits |
-| #6808 † | vangel76 | Persian and Arabic text in a font that is not installed now has the same line height as in Word, so pages break in the same place | **+0.010** | 1↑ 0↓ | – | ✅ | changes requested | +390 −7 | `0cc142b24` on `58cc5b81e`, 10 d ago ⚠ stale: new commits |
-
-† Not in the combined branch yet (rebased or benched since it was built), so not in its total either.
+| #5808 | kevinj24fr | Layout: an exactly spaced line puts its baseline 0.8 of its height down | **+0.138** | 8↑ 2↓ | continued-gap-cell-after0-before4 -6.9 | ✅ | changes requested | +101 −9 | `b7d12aa2e` on `a46af76c7`, 16 d ago ⚠ stale: new commits |
+| #6808 | vangel76 | Persian and Arabic text in a font that is not installed now has the same line height as in Word, so pages break in the same place | **+0.010** | 1↑ 0↓ | – | ✅ | changes requested | +390 −7 | `0cc142b24` on `58cc5b81e`, 10 d ago ⚠ stale: new commits |
 
 ### Needs a look
 
 PRs above that also make a fixture worse by more than 5 SSIM points, and interactions between PRs:
 
 - **#5458** (naxvog): nested-adjacent-negative-large-offset -10.5, nested-adjacent-negative-positive -7.8
+- **#5808** (kevinj24fr): continued-gap-cell-after0-before4 -6.9, text_align_center_mixed -0.8
 - **#6632** (Menonro): slovak_pedagogical_practice_agreement -40.0, oahu_burial_council_minutes -1.8, eco_int_agriculture_registration -1.0, case39 -0.9 (+4 more)
 - **Interaction found:** #3821 and #2792 together dropped the six `nested-floats-spaced-text-*` fixtures from 92.5 to 31.2 SSIM on suite v66; neither changes them alone. Since #6603 the DOCX reader is `craft-docx` in craft-libs. #3821's reader change landed there as storytold/craft-libs#1278 (`1f96d6b6`), so #3821 has in effect landed first: it is now a craft-libs `rev` update plus its test and docs. #2792 has to move to `craft-docx` too. Its reader puts a `w:tblCellMar` that sets only some sides into `partial_cell_margins` and leaves `cell_margins` empty, which storytold/craft-libs#1278 reads as "no margins" and sets all four sides to 0. In `craft-docx`, #2792 should read `partial_cell_margins` and fill only the sides a partial `w:tblCellMar` leaves out, instead of keeping 0 for every side. Until then #2792 stays out of *Merge next*.
 - **Interaction found:** #2523 and #5455 together drop `continuous-context-frame1-same0-ctx1` from 98.5 to 51.3 SSIM on suite v66; neither changes it alone (a probe round merged only these two). There the continuous section break sits on an empty framed paragraph of another style. #5455 makes a section's closing mark the paragraph above for the next paragraph's contextual spacing, in `place_para` after the mark is laid out; #2523 places framed paragraphs in `place_framed_para`, which returns at the top of `place_para`, before that. So the paragraph after the break is compared with the one before the mark, matches its style and drops its 12 pt space before, which Word keeps. Whichever lands second should leave a section's empty closing mark to the normal path, or set `pb.prev` for it in the framed path as #5455 does.
@@ -60,42 +55,42 @@ These raised the score when they were benched, but now conflict with `main` in c
 
 | PR | Author | What it changes | SSIM Δ | Fixtures | Worst fixture | CI | Review | Size | Head, measured on `main` |
 |---|---|---|---|---|---|---|---|---|---|
-| #2523 | D13GOOOO | Text frames in the body go where their frame puts them (#2406) | **+0.807** | 29↑ 12↓ | frame-balanced-columns -41.3 | ✅ | changes requested | +770 −41 | `0edeb3c58` on `d6b5b16bb`, 24 d ago |
-| #6497 | Menonro | Layout: an empty paragraph after a nested table ends its cell without a line (#6496) | **+0.553** | 34↑ 4↓ | case51 -50.4 | ✅ | – | +92 −5 | `b73b9ab4a` on `a46af76c7`, 15 d ago |
+| #2523 | D13GOOOO | Text frames in the body go where their frame puts them (#2406) | **+0.807** | 29↑ 12↓ | frame-balanced-columns -41.3 | ✅ | changes requested | +770 −41 | `0edeb3c58` on `d6b5b16bb`, 25 d ago |
+| #6497 | Menonro | Layout: an empty paragraph after a nested table ends its cell without a line (#6496) | **+0.553** | 34↑ 4↓ | case51 -50.4 | ✅ | – | +92 −5 | `b73b9ab4a` on `a46af76c7`, 16 d ago |
 | #1172 | naxvog | Layout: at-least and exact spaced picture lines, page-bottom leading under borders and in keep with next, paragraph border groups take between borders and end at page breaks | **+0.101** | 7↑ 1↓ | text_align_center_mixed -0.8 | ✅ | – | +1767 −179 | `764530e39` on `8669e71d5`, 5 d ago |
 | #5455 | naxvog | Layout: contextual spacing reaches across a continuous section break, as in Word | **+0.086** | 3↑ 0↓ | – | ✅ | – | +423 −11 | `6fac39b32` on `8669e71d5`, 5 d ago |
-| #6571 | Menonro | Layout: a non-breaking hyphen the font lacks is drawn as Word draws it, on a line no taller (#6570) | **+0.060** | 9↑ 0↓ | – | ✅ | – | +159 −12 | `01b69ba21` on `a46af76c7`, 15 d ago |
-| #6606 | Menonro | Layout: a table sized by its columns takes them from its cells and is narrowed to the room it has (#6604) | **+0.054** | 11↑ 5↓ | case51 -51.4 | ✅ | – | +732 −62 | `44dc59fc3` on `a46af76c7`, 15 d ago |
+| #6571 | Menonro | Layout: a non-breaking hyphen the font lacks is drawn as Word draws it, on a line no taller (#6570) | **+0.060** | 9↑ 0↓ | – | ✅ | – | +159 −12 | `01b69ba21` on `a46af76c7`, 16 d ago |
+| #6606 | Menonro | Layout: a table sized by its columns takes them from its cells and is narrowed to the room it has (#6604) | **+0.054** | 11↑ 5↓ | case51 -51.4 | ✅ | – | +732 −62 | `44dc59fc3` on `a46af76c7`, 16 d ago |
 | #6652 | pakiat | Tables: a cell's text stays clear of a side border wider than twice its margin | **+0.039** | 16↑ 4↓ | shape-outline-dash-cells -3.9 | ❌ | – | +416 −44 | `18462f684` on `c6c2a816e`, 20 d ago ⚠ stale: new commits |
-| #6542 | Menonro | Layout: the room borders take in a table row: double and triple borders, shared edges, every cell of the row (#6540) | **+0.032** | 4↑ 2↓ | turkish_chemistry_course_plan -2.3 | ✅ | – | +230 −26 | `af94b1313` on `a46af76c7`, 15 d ago |
+| #6542 | Menonro | Layout: the room borders take in a table row: double and triple borders, shared edges, every cell of the row (#6540) | **+0.032** | 4↑ 2↓ | turkish_chemistry_course_plan -2.3 | ✅ | – | +230 −26 | `af94b1313` on `a46af76c7`, 16 d ago |
 | #4065 | jpc7k1 | Layout: a long note referenced on a paragraph's last lines continues below them, as in Word (#3820) | **+0.027** | 1↑ 0↓ | – | ✅ | – | +123 −16 | `7fce65fcc` on `9a6d89420`, 26 d ago |
 | #6659 | Menonro | Layout: how far the word ending a justified line may overrun it goes with the line's spaces (#6655) | **+0.025** | 3↑ 2↓ | squeeze-keep-slack -4.8 | ✅ | – | +87 −19 | `0c00a6ff1` on `5ac7c9664`, 26 d ago ⚠ stale: new commits |
-| #6586 | Menonro | Layout: every part of an at-least row split across pages is at least that tall (#6585) | **+0.020** | 2↑ 0↓ | – | ✅ | – | +142 −33 | `21501d8b3` on `a46af76c7`, 15 d ago |
+| #6586 | Menonro | Layout: every part of an at-least row split across pages is at least that tall (#6585) | **+0.020** | 2↑ 0↓ | – | ✅ | – | +142 −33 | `21501d8b3` on `a46af76c7`, 16 d ago |
 | #6646 | Menonro | Layout: the part of an at-least row left on a page lines its cells up within the row's least height (#6645) | **+0.020** | 2↑ 0↓ | – | ✅ | – | +524 −45 | `20477ecbc` on `58cc5b81e`, 10 d ago |
 | #5170 | ro-legal-docx | Layout: ignore trailing spacing after footnote separators | **+0.019** | 1↑ 0↓ | – | ✅ | – | +338 −9 | `140af517c` on `129230011`, 23 d ago ⚠ stale: new commits |
 | #2463 | Nghiathan13 | Layout: a paragraph-anchored floating table that doesn't fit runs on across pages (#2359) | **+0.017** | 1↑ 2↓ | pendulum_mechanics_oscillation_lab -25.4 | ✅ | changes requested | +239 −23 | `dcf186c7f` on `129230011`, 23 d ago |
 | #2493 | finwarman | Close split table fragments at fitted content | **+0.015** | 5↑ 0↓ | – | ✅ | – | +740 −34 | `a4f4b668b` on `9a6d89420`, 26 d ago ⚠ stale: new commits |
 | #2465 | finwarman | Retain minimum heights on split-row continuations | **+0.010** | 2↑ 0↓ | – | ✅ | changes requested | +179 −14 | `06741cf45` on `9a6d89420`, 26 d ago |
-| #4840 | ro-legal-docx | Layout: continue oversized cantSplit rows across pages | **+0.010** | 2↑ 0↓ | – | ✅ | – | +533 −13 | `f770eb1d9` on `a46af76c7`, 15 d ago |
+| #4840 | ro-legal-docx | Layout: continue oversized cantSplit rows across pages | **+0.010** | 2↑ 0↓ | – | ✅ | – | +533 −13 | `f770eb1d9` on `a46af76c7`, 16 d ago |
 | #6640 | Menonro | Layout: where a page ends inside a table row, the closing border has its room, and a nested row that can't split goes on whole (#6638) | **+0.009** | 2↑ 0↓ | – | ✅ | – | +993 −80 | `604efc82e` on `5ac7c9664`, 26 d ago ⚠ stale: new commits |
 | #6538 | Menonro | Fonts: a space character the font lacks comes from its installed metric twin (#6513) | **+0.005** | 2↑ 0↓ | – | ✅ | – | +200 −7 | `ca2ee3192` on `c48449913`, 20 d ago |
-| #2508 | Nghiathan13 | Layout: field results mixing scripts draw each glyph in its own face (#2491) | **+0.004** | 2↑ 1↓ | field-result-formatting -0.9 | ✅ | – | +188 −14 | `0b8fea2f7` on `d6b5b16bb`, 24 d ago |
+| #2508 | Nghiathan13 | Layout: field results mixing scripts draw each glyph in its own face (#2491) | **+0.004** | 2↑ 1↓ | field-result-formatting -0.9 | ✅ | – | +188 −14 | `0b8fea2f7` on `d6b5b16bb`, 25 d ago |
 | #4638 | arcanii | Fonts: Japanese text falls back to a Japanese font, not a Chinese one | **+0.003** | 1↑ 0↓ | – | ✅ | changes requested | +410 −26 | `074ecd06d` on `58cc5b81e`, 10 d ago |
-| #6509 | Menonro | Layout: a word stays on its line only if it is no more than a thousandth of a point too wide (#6508) | **+0.002** | 2↑ 1↓ | case61 -0.8 | ✅ | – | +60 −4 | `4cfe9ffd1` on `a46af76c7`, 15 d ago |
+| #6509 | Menonro | Layout: a word stays on its line only if it is no more than a thousandth of a point too wide (#6508) | **+0.002** | 2↑ 1↓ | case61 -0.8 | ✅ | – | +60 −4 | `4cfe9ffd1` on `a46af76c7`, 16 d ago |
 | #6620 | Menonro | Layout: the text after a centre tab stays within its line (#6619) | **+0.002** | 3↑ 1↓ | carbon_farming_initiative_rule -1.3 | ✅ | – | +384 −36 | `4b79e28d8` on `c6c2a816e`, 20 d ago |
 | #2645 | OPUZZLES | #2532: keep imported picture soft edges | **+0.002** | 1↑ 0↓ | – | ✅ | changes requested | +324 −40 | `4cc7f8420` on `58cc5b81e`, 10 d ago |
-| #3588 | dpkruse | #3585: automatic text is white on dark cell and paragraph shading | **+0.001** | 1↑ 0↓ | – | ✅ | – | +798 −50 | `739f2962d` on `d6b5b16bb`, 24 d ago ⚠ stale: new commits |
+| #3588 | dpkruse | #3585: automatic text is white on dark cell and paragraph shading | **+0.001** | 1↑ 0↓ | – | ✅ | – | +798 −50 | `739f2962d` on `d6b5b16bb`, 25 d ago ⚠ stale: new commits |
 | #2488 | Nghiathan13 | Layout: In Front of Text objects draw over the whole page's text (#1993) | **+0.001** | 2↑ 0↓ | – | ✅ | changes requested | +619 −53 | `d69845dfd` on `129230011`, 23 d ago |
 | #6526 | finwarman | Layout: behind-text objects in table cells paint by z-order | **+0.001** | 1↑ 0↓ | – | ✅ | changes requested | +187 −42 | `0ec8f9a60` on `5ac7c9664`, 26 d ago ⚠ stale: new commits |
 | #7060 | mmazzieri | Layout: a private-use character its font lacks draws that font's missing glyph (#7058, #7059) | **+0.001** | 1↑ 0↓ | – | ✅ | – | +113 −11 | `da283a5fd` on `58cc5b81e`, 10 d ago |
 | #5630 | kennyfs | Layout: a table in a text frame floats where the frame says | **+0.001** | 1↑ 0↓ | – | ✅ | – | +362 −24 | `e43415431` on `5ac7c9664`, 26 d ago ⚠ stale: new commits |
-| #5166 | ro-legal-docx | Layout: keep headings with following inline tables | **+0.001** | 1↑ 0↓ | – | ✅ | – | +325 −3 | `349e546a1` on `a46af76c7`, 15 d ago |
+| #5166 | ro-legal-docx | Layout: keep headings with following inline tables | **+0.001** | 1↑ 0↓ | – | ✅ | – | +325 −3 | `349e546a1` on `a46af76c7`, 16 d ago |
 | #2533 | finwarman | Fit floating text box frames to their content | **+0.001** | 1↑ 0↓ | – | ✅ | changes requested | +1742 −34 | `8073a9009` on `9a6d89420`, 26 d ago |
 | #6622 | Menonro | Layout: the spaces before a justified line's first character don't shrink and give no room for it (#6621) | **+0.001** | 1↑ 0↓ | – | ✅ | – | +76 −15 | `fc0439eda` on `5ac7c9664`, 26 d ago |
 | #3462 | midasdf | Layout: hanging punctuation (overflowPunct) and line-start punctuation compression (topLinePunct) | **+0.001** | 0↑ 0↓ | – | ✅ | changes requested | +473 −28 | `dc1022c35` on `8669e71d5`, 5 d ago |
 
-**Coverage:** 220 PRs benched (75 change the score), 91 of them stale; 15 queued for the
-next round; 589 conflict with `main`.
+**Coverage:** 220 PRs benched (75 change the score), 89 of them stale; 77 queued for the
+next round; 588 conflict with `main`.
 
 <details><summary><b>How it's measured</b></summary>
 
@@ -130,9 +125,9 @@ next round; 589 conflict with `main`.
   not installed, so WordCraft draws those documents in metric-compatible substitutes (Carlito, Caladea, …) while
   Word's references use the originals. docxide-pdf runs in the same container without its private font set.
 
-| `main` 3248ef926 | SSIM | Jaccard | Pages matching | Line match |
+| `main` 286aa1442 | SSIM | Jaccard | Pages matching | Line match |
 |---|---|---|---|---|
-| WordCraft | 75.22 | 57.28 | 1189/1220 | 93.7 |
+| WordCraft | 75.53 | 57.41 | 1188/1220 | 93.7 |
 | docxide-pdf (for reference) | 88.84 | 79.41 | 1203/1220 | 95.2 |
 
 </details>
@@ -144,78 +139,78 @@ same fixtures (see *Combined branch*).
 
 | PR | Author | What it changes | SSIM Δ | Jaccard Δ | Pages Δ | Fixtures changed | Biggest gains | Regressions | Head, measured on `main` |
 |---|---|---|---|---|---|---|---|---|---|
-| #2523 | D13GOOOO | Text frames in the body go where their frame puts them (#2406) | +0.807 | +0.810 | +1 | 43 (29↑ 12↓) | frame-float-clearance-f1-y1000-h700 +83.8, frame-float-clearance-f0-y400-h400 +80.5, frame-float-clearance-f1-y400-h700 +77.9 (+26 more) | frame-balanced-columns -41.3, frame-moved-space-before -29.8, case128 -26.0 (+9 more) | `0edeb3c58` on `d6b5b16bb`, 24 d ago |
-| #6497 | Menonro | Layout: an empty paragraph after a nested table ends its cell without a line (#6496) | +0.553 | +0.587 | -1 | 40 (34↑ 4↓) | case118 +36.9, nested_table_nested_inline +36.5, case120 +36.5 (+31 more) | case51 -50.4, connector-paragraph-anchor-240 -13.7, full-width-float-empty-anchor -10.3 (+1 more) | `b73b9ab4a` on `a46af76c7`, 15 d ago |
-| #5458 | naxvog | Layout: a cell's end mark below its floating table adds no line, as in Word | +0.270 | +0.183 | +0 | 10 (8↑ 2↓) | negative-x-nested-x-142-y1-w4820-n4 +52.7, negative-x-nested-x142-y-33-w4820-n0 +48.2, nested-final-mark-w5100-y1-h400-n1 +47.8 (+5 more) | nested-adjacent-negative-large-offset -10.5, nested-adjacent-negative-positive -7.8 | `b6b192db1` on `8669e71d5`, 5 d ago ⚠ stale: new commits |
-| #5808 | kevinj24fr | Layout: an exactly spaced line puts its baseline 0.8 of its height down | +0.138 | +0.332 | +0 | 36 (8↑ 2↓) | nested-table-keep-next +53.8, heading-keep-next-exact +52.1, keep-next-inline-image +44.5 (+5 more) | continued-gap-cell-after0-before4 -6.9, text_align_center_mixed -0.8 | `b7d12aa2e` on `a46af76c7`, 15 d ago ⚠ stale: new commits |
+| #2523 | D13GOOOO | Text frames in the body go where their frame puts them (#2406) | +0.807 | +0.810 | +1 | 43 (29↑ 12↓) | frame-float-clearance-f1-y1000-h700 +83.8, frame-float-clearance-f0-y400-h400 +80.5, frame-float-clearance-f1-y400-h700 +77.9 (+26 more) | frame-balanced-columns -41.3, frame-moved-space-before -29.8, case128 -26.0 (+9 more) | `0edeb3c58` on `d6b5b16bb`, 25 d ago |
+| #6497 | Menonro | Layout: an empty paragraph after a nested table ends its cell without a line (#6496) | +0.553 | +0.587 | -1 | 40 (34↑ 4↓) | case118 +36.9, nested_table_nested_inline +36.5, case120 +36.5 (+31 more) | case51 -50.4, connector-paragraph-anchor-240 -13.7, full-width-float-empty-anchor -10.3 (+1 more) | `b73b9ab4a` on `a46af76c7`, 16 d ago |
+| #5458 | naxvog | Layout: a cell's end mark below its floating table adds no line, as in Word | +0.270 | +0.183 | +0 | 10 (8↑ 2↓) | negative-x-nested-x-142-y1-w4820-n4 +52.7, negative-x-nested-x142-y-33-w4820-n0 +48.2, nested-final-mark-w5100-y1-h400-n1 +47.8 (+5 more) | nested-adjacent-negative-large-offset -10.5, nested-adjacent-negative-positive -7.8 | `fb25368a7` on `96d4e7598`, today |
+| #5808 | kevinj24fr | Layout: an exactly spaced line puts its baseline 0.8 of its height down | +0.138 | +0.332 | +0 | 36 (8↑ 2↓) | nested-table-keep-next +53.8, heading-keep-next-exact +52.1, keep-next-inline-image +44.5 (+5 more) | continued-gap-cell-after0-before4 -6.9, text_align_center_mixed -0.8 | `b7d12aa2e` on `a46af76c7`, 16 d ago ⚠ stale: new commits |
 | #6632 | Menonro | Fonts: a line in Caladea takes Cambria's ascent and descent (#6631) | +0.128 | +0.357 | +0 | 60 (28↑ 8↓) | welsh_palliative_care_abstract_form +61.2, case20 +20.2, handels_messiah_biblical_analysis +14.6 (+25 more) | slovak_pedagogical_practice_agreement -40.0, oahu_burial_council_minutes -1.8, eco_int_agriculture_registration -1.0 (+5 more) | `d71fd10fa` on `58cc5b81e`, 10 d ago |
 | #1172 | naxvog | Layout: at-least and exact spaced picture lines, page-bottom leading under borders and in keep with next, paragraph border groups take between borders and end at page breaks | +0.101 | +0.092 | +0 | 8 (7↑ 1↓) | case49 +43.4, case4 +39.6, border-group-between-rule-fill +30.3 (+4 more) | text_align_center_mixed -0.8 | `764530e39` on `8669e71d5`, 5 d ago |
 | #5455 | naxvog | Layout: contextual spacing reaches across a continuous section break, as in Word | +0.086 | +0.100 | +0 | 3 (3↑ 0↓) | continuous-context-frame1-same1-ctx1 +48.3, continuous-context-frame0-same1-ctx1 +28.5, continuous-context-after-same1-ctx1 +28.5 | – | `6fac39b32` on `8669e71d5`, 5 d ago |
-| #5095 | dfgodvan | Layout: keep with next lets the last line's leading run into the bottom margin, as when the line is placed | +0.069 | +0.057 | +0 | 3 (3↑ 0↓) | case49 +43.4, case4 +39.6, uk_commercial_lease_template +1.6 | – | `a2fcaf234` on `a46af76c7`, 15 d ago ⚠ stale: new commits |
-| #6571 | Menonro | Layout: a non-breaking hyphen the font lacks is drawn as Word draws it, on a line no taller (#6570) | +0.060 | +0.101 | +1 | 10 (9↑ 0↓) | western_australia_owner_drivers_act +21.0, carbon_farming_initiative_rule +15.4, bush_fires_act_comparison +9.7 (+6 more) | – | `01b69ba21` on `a46af76c7`, 15 d ago |
-| #6606 | Menonro | Layout: a table sized by its columns takes them from its cells and is narrowed to the room it has (#6604) | +0.054 | +0.041 | -1 | 19 (11↑ 5↓) | case100 +32.4, case101 +23.7, text-box-table-autofit-wide +22.7 (+8 more) | case51 -51.4, nested-autofit-padding-d2-p108-w4200 -11.1, victorian_universal_design_policy -2.7 (+2 more) | `44dc59fc3` on `a46af76c7`, 15 d ago |
+| #5095 | dfgodvan | Layout: keep with next lets the last line's leading run into the bottom margin, as when the line is placed | +0.069 | +0.057 | +0 | 3 (3↑ 0↓) | case49 +43.4, case4 +39.6, uk_commercial_lease_template +1.6 | – | `a2fcaf234` on `a46af76c7`, 16 d ago ⚠ stale: new commits |
+| #6571 | Menonro | Layout: a non-breaking hyphen the font lacks is drawn as Word draws it, on a line no taller (#6570) | +0.060 | +0.101 | +1 | 10 (9↑ 0↓) | western_australia_owner_drivers_act +21.0, carbon_farming_initiative_rule +15.4, bush_fires_act_comparison +9.7 (+6 more) | – | `01b69ba21` on `a46af76c7`, 16 d ago |
+| #6606 | Menonro | Layout: a table sized by its columns takes them from its cells and is narrowed to the room it has (#6604) | +0.054 | +0.041 | -1 | 19 (11↑ 5↓) | case100 +32.4, case101 +23.7, text-box-table-autofit-wide +22.7 (+8 more) | case51 -51.4, nested-autofit-padding-d2-p108-w4200 -11.1, victorian_universal_design_policy -2.7 (+2 more) | `44dc59fc3` on `a46af76c7`, 16 d ago |
 | #6652 | pakiat | Tables: a cell's text stays clear of a side border wider than twice its margin | +0.039 | +0.037 | +0 | 32 (16↑ 4↓) | case195 +6.4, case199 +6.2, case194 +6.2 (+13 more) | shape-outline-dash-cells -3.9, nested-percent-2500-2400 -1.9, nested-percent-2500-4800 -1.9 (+1 more) | `18462f684` on `c6c2a816e`, 20 d ago ⚠ stale: new commits |
 | #6957 | D13GOOOO | Tables: a picture in front of the text counts in a cell's vertical alignment (#6939) | +0.038 | +0.116 | +0 | 3 (2↑ 0↓) | case201 +23.6, case202 +23.0 | – | `010120fc3` on `c6c2a816e`, 20 d ago |
 | #5457 | naxvog | Layout: a hidden end-of-cell mark after a closing line break takes no room | +0.038 | +0.048 | +0 | 5 (4↑ 1↓) | nested-first-row-prefix300-cant0 +22.0, nested-first-row-prefix330-cant0 +14.2, nested-first-row-prefix330-cant1 +5.9 (+1 more) | maine_criminal_history_record -2.0 | `e13160cfd` on `58cc5b81e`, 10 d ago |
-| #6566 | Menonro | Layout: text in a shape keeps clear of half its outline's width (#6564) | +0.035 | +0.031 | +0 | 37 (22↑ 5↓) | textbox-outline-inset +9.4, shape-outline-dash +8.3, textbox-outline-inset-style +5.8 (+19 more) | text-box-table-autofit-wide -4.0, vml-textbox-fill-color -3.4, vml-textbox-fill-default -3.4 (+2 more) | `d034736ce` on `a46af76c7`, 15 d ago |
-| #6542 | Menonro | Layout: the room borders take in a table row: double and triple borders, shared edges, every cell of the row (#6540) | +0.032 | +0.109 | +0 | 12 (4↑ 2↓) | japanese_hr_consultation_application +15.1, table-cell-shading-edges +14.8, master_thesis_learning_agreement +10.0 (+1 more) | turkish_chemistry_course_plan -2.3, turkish_ancient_religions_plan -1.3 | `af94b1313` on `a46af76c7`, 15 d ago |
+| #6566 | Menonro | Layout: text in a shape keeps clear of half its outline's width (#6564) | +0.035 | +0.031 | +0 | 37 (22↑ 5↓) | textbox-outline-inset +9.4, shape-outline-dash +8.3, textbox-outline-inset-style +5.8 (+19 more) | text-box-table-autofit-wide -4.0, vml-textbox-fill-color -3.4, vml-textbox-fill-default -3.4 (+2 more) | `d034736ce` on `a46af76c7`, 16 d ago |
+| #6542 | Menonro | Layout: the room borders take in a table row: double and triple borders, shared edges, every cell of the row (#6540) | +0.032 | +0.109 | +0 | 12 (4↑ 2↓) | japanese_hr_consultation_application +15.1, table-cell-shading-edges +14.8, master_thesis_learning_agreement +10.0 (+1 more) | turkish_chemistry_course_plan -2.3, turkish_ancient_religions_plan -1.3 | `af94b1313` on `a46af76c7`, 16 d ago |
 | #4065 | jpc7k1 | Layout: a long note referenced on a paragraph's last lines continues below them, as in Word (#3820) | +0.027 | +0.023 | +0 | 2 (1↑ 0↓) | zimbabwe_gold_mining_judgment +32.4 | – | `7fce65fcc` on `9a6d89420`, 26 d ago |
 | #6659 | Menonro | Layout: how far the word ending a justified line may overrun it goes with the line's spaces (#6655) | +0.025 | +0.029 | +0 | 8 (3↑ 2↓) | squeeze-lead-space +26.4, squeeze-threshold-after-hyphen +8.7, squeeze-threshold-after-space +3.9 | squeeze-keep-slack -4.8, ul-trail-space-runs -3.7 | `0c00a6ff1` on `5ac7c9664`, 26 d ago ⚠ stale: new commits |
-| #6586 | Menonro | Layout: every part of an at-least row split across pages is at least that tall (#6585) | +0.020 | +0.020 | +0 | 2 (2↑ 0↓) | table-row-split-lines +13.5, master_thesis_learning_agreement +10.4 | – | `21501d8b3` on `a46af76c7`, 15 d ago |
+| #6586 | Menonro | Layout: every part of an at-least row split across pages is at least that tall (#6585) | +0.020 | +0.020 | +0 | 2 (2↑ 0↓) | table-row-split-lines +13.5, master_thesis_learning_agreement +10.4 | – | `21501d8b3` on `a46af76c7`, 16 d ago |
 | #6646 | Menonro | Layout: the part of an at-least row left on a page lines its cells up within the row's least height (#6645) | +0.020 | +0.020 | +0 | 2 (2↑ 0↓) | table-row-split-lines +13.5, master_thesis_learning_agreement +10.4 | – | `20477ecbc` on `58cc5b81e`, 10 d ago |
 | #5170 | ro-legal-docx | Layout: ignore trailing spacing after footnote separators | +0.019 | +0.002 | +0 | 1 (1↑ 0↓) | frame-clip-page-break +22.9 | – | `140af517c` on `129230011`, 23 d ago ⚠ stale: new commits |
 | #2463 | Nghiathan13 | Layout: a paragraph-anchored floating table that doesn't fit runs on across pages (#2359) | +0.017 | +0.023 | +1 | 4 (1↑ 2↓) | croatian_grant_guidelines +48.0 | pendulum_mechanics_oscillation_lab -25.4, line-anchor-overrides -1.5 | `dcf186c7f` on `129230011`, 23 d ago |
 | #2493 | finwarman | Close split table fragments at fitted content | +0.015 | +0.012 | +0 | 15 (5↑ 0↓) | master_thesis_learning_agreement +10.7, table-row-split-lines +2.6, cote_dazur_phd_grants_call +1.4 (+2 more) | – | `a4f4b668b` on `9a6d89420`, 26 d ago ⚠ stale: new commits |
 | #2834 | finwarman | Keep empty row continuations with their labels | +0.012 | +0.000 | +0 | 1 (1↑ 0↓) | japanese_hr_consultation_application +14.8 | – | `c14375951` on `9a6d89420`, 26 d ago |
 | #2465 | finwarman | Retain minimum heights on split-row continuations | +0.010 | +0.009 | +0 | 2 (2↑ 0↓) | master_thesis_learning_agreement +10.4, table-row-split-lines +1.9 | – | `06741cf45` on `9a6d89420`, 26 d ago |
-| #4840 | ro-legal-docx | Layout: continue oversized cantSplit rows across pages | +0.010 | +0.010 | +0 | 2 (2↑ 0↓) | section-first-page-table-moves +6.1, section-first-page-floating-table +6.1 | – | `f770eb1d9` on `a46af76c7`, 15 d ago |
+| #4840 | ro-legal-docx | Layout: continue oversized cantSplit rows across pages | +0.010 | +0.010 | +0 | 2 (2↑ 0↓) | section-first-page-table-moves +6.1, section-first-page-floating-table +6.1 | – | `f770eb1d9` on `a46af76c7`, 16 d ago |
 | #6808 | vangel76 | Persian and Arabic text in a font that is not installed now has the same line height as in Word, so pages break in the same place | +0.010 | +0.005 | +1 | 1 (1↑ 0↓) | arabic_rice_benefits_article +12.3 | – | `0cc142b24` on `58cc5b81e`, 10 d ago ⚠ stale: new commits |
 | #6640 | Menonro | Layout: where a page ends inside a table row, the closing border has its room, and a nested row that can't split goes on whole (#6638) | +0.009 | +0.008 | +0 | 3 (2↑ 0↓) | nabl_lab_preassessment_guidelines +10.1, slovak_eu_directive_compliance_table +0.8 | – | `604efc82e` on `5ac7c9664`, 26 d ago ⚠ stale: new commits |
-| #3604 | dpkruse | #8605: a paragraph opening with a page or column break moves once, whatever it keeps | +0.006 | +0.006 | +1 | 1 (1↑ 0↓) | carbon_farming_initiative_rule +7.6 | – | `2ed7b6233` on `d6b5b16bb`, 24 d ago ⚠ stale: new commits |
+| #3604 | dpkruse | #8605: a paragraph opening with a page or column break moves once, whatever it keeps | +0.006 | +0.006 | +1 | 1 (1↑ 0↓) | carbon_farming_initiative_rule +7.6 | – | `2ed7b6233` on `d6b5b16bb`, 25 d ago ⚠ stale: new commits |
 | #2674 | finwarman | Reserve font math leading in equation line metrics | +0.005 | -0.001 | +0 | 2 (1↑ 1↓) | case221 +8.0 | pendulum_mechanics_oscillation_lab -1.8 | `8812f4d7d` on `9a6d89420`, 26 d ago |
 | #6538 | Menonro | Fonts: a space character the font lacks comes from its installed metric twin (#6513) | +0.005 | +0.004 | +0 | 3 (2↑ 0↓) | victorian_universal_design_policy +3.4, scottish_fundraising_awards_campaign +1.8 | – | `ca2ee3192` on `c48449913`, 20 d ago |
-| #2508 | Nghiathan13 | Layout: field results mixing scripts draw each glyph in its own face (#2491) | +0.004 | +0.003 | +0 | 5 (2↑ 1↓) | clean_energy_regulator_act +2.4, carbon_farming_initiative_rule +2.3 | field-result-formatting -0.9 | `0b8fea2f7` on `d6b5b16bb`, 24 d ago |
+| #2508 | Nghiathan13 | Layout: field results mixing scripts draw each glyph in its own face (#2491) | +0.004 | +0.003 | +0 | 5 (2↑ 1↓) | clean_energy_regulator_act +2.4, carbon_farming_initiative_rule +2.3 | field-result-formatting -0.9 | `0b8fea2f7` on `d6b5b16bb`, 25 d ago |
 | #4638 | arcanii | Fonts: Japanese text falls back to a Japanese font, not a Chinese one | +0.003 | +0.003 | +0 | 6 (1↑ 0↓) | taiwanese_education_fraud_ruling +4.0 | – | `074ecd06d` on `58cc5b81e`, 10 d ago |
-| #6509 | Menonro | Layout: a word stays on its line only if it is no more than a thousandth of a point too wide (#6508) | +0.002 | +0.003 | +0 | 4 (2↑ 1↓) | squeeze-threshold-after-space +2.0, lithuanian_public_information_law +1.1 | case61 -0.8 | `4cfe9ffd1` on `a46af76c7`, 15 d ago |
+| #6509 | Menonro | Layout: a word stays on its line only if it is no more than a thousandth of a point too wide (#6508) | +0.002 | +0.003 | +0 | 4 (2↑ 1↓) | squeeze-threshold-after-space +2.0, lithuanian_public_information_law +1.1 | case61 -0.8 | `4cfe9ffd1` on `a46af76c7`, 16 d ago |
 | #6620 | Menonro | Layout: the text after a centre tab stays within its line (#6619) | +0.002 | +0.002 | +0 | 4 (3↑ 1↓) | clean_energy_regulator_act +1.3, western_australia_owner_drivers_act +1.2, wa_child_services_regulations +0.9 | carbon_farming_initiative_rule -1.3 | `4b79e28d8` on `c6c2a816e`, 20 d ago |
 | #2645 | OPUZZLES | #2532: keep imported picture soft edges | +0.002 | +0.003 | +0 | 1 (1↑ 0↓) | case57 +1.9 | – | `4cc7f8420` on `58cc5b81e`, 10 d ago |
-| #3588 | dpkruse | #3585: automatic text is white on dark cell and paragraph shading | +0.001 | +0.000 | +0 | 2 (1↑ 0↓) | radiographer_interventional_job_desc +1.8 | – | `739f2962d` on `d6b5b16bb`, 24 d ago ⚠ stale: new commits |
+| #3588 | dpkruse | #3585: automatic text is white on dark cell and paragraph shading | +0.001 | +0.000 | +0 | 2 (1↑ 0↓) | radiographer_interventional_job_desc +1.8 | – | `739f2962d` on `d6b5b16bb`, 25 d ago ⚠ stale: new commits |
 | #2488 | Nghiathan13 | Layout: In Front of Text objects draw over the whole page's text (#1993) | +0.001 | +0.002 | +0 | 5 (2↑ 0↓) | through-picture-columns +0.7, text-box-story-pictures +0.6 | – | `d69845dfd` on `129230011`, 23 d ago |
 | #6526 | finwarman | Layout: behind-text objects in table cells paint by z-order | +0.001 | +0.002 | +0 | 1 (1↑ 0↓) | behind-text-layer +1.5 | – | `0ec8f9a60` on `5ac7c9664`, 26 d ago ⚠ stale: new commits |
 | #7060 | mmazzieri | Layout: a private-use character its font lacks draws that font's missing glyph (#7058, #7059) | +0.001 | +0.000 | +0 | 1 (1↑ 0↓) | wa_child_services_regulations +1.2 | – | `da283a5fd` on `58cc5b81e`, 10 d ago |
 | #5630 | kennyfs | Layout: a table in a text frame floats where the frame says | +0.001 | +0.001 | +0 | 1 (1↑ 0↓) | massachusetts_community_sanitation +1.1 | – | `e43415431` on `5ac7c9664`, 26 d ago ⚠ stale: new commits |
-| #5166 | ro-legal-docx | Layout: keep headings with following inline tables | +0.001 | +0.000 | +0 | 1 (1↑ 0↓) | wa_child_services_regulations +1.0 | – | `349e546a1` on `a46af76c7`, 15 d ago |
+| #5166 | ro-legal-docx | Layout: keep headings with following inline tables | +0.001 | +0.000 | +0 | 1 (1↑ 0↓) | wa_child_services_regulations +1.0 | – | `349e546a1` on `a46af76c7`, 16 d ago |
 | #7442 | Conanloki | Layout: a drop cap from a Word .docx is the right size (#6875) | +0.001 | +0.000 | +0 | 1 (1↑ 0↓) | torture_test +0.9 | – | `b31146a25` on `58cc5b81e`, 10 d ago |
 | #2533 | finwarman | Fit floating text box frames to their content | +0.001 | +0.002 | +0 | 1 (1↑ 0↓) | tab-only-line-own-font +0.8 | – | `8073a9009` on `9a6d89420`, 26 d ago |
 | #6622 | Menonro | Layout: the spaces before a justified line's first character don't shrink and give no room for it (#6621) | +0.001 | +0.000 | +0 | 1 (1↑ 0↓) | czech_council_resolutions_2023 +0.7 | – | `fc0439eda` on `5ac7c9664`, 26 d ago |
 | #3462 | midasdf | Layout: hanging punctuation (overflowPunct) and line-start punctuation compression (topLinePunct) | +0.001 | +0.001 | +0 | 2 (0↑ 0↓) | – | – | `dc1022c35` on `8669e71d5`, 5 d ago |
-| #6506 | Menonro | Layout: a cell spanning columns that fits their preferred widths leaves them alone (#6504) | +0.000 | +0.001 | +0 | 2 (1↑ 0↓) | strategi_pengembangan_information_center_resort +0.7 | – | `eaa6e3f8b` on `a46af76c7`, 15 d ago |
-| #6575 | Menonro | Layout: percentage cell widths are whole twentieths of the table's own width, whatever the grid says (#6574) | +0.000 | +0.000 | +0 | 1 (0↑ 0↓) | – | – | `3266c0a7e` on `a46af76c7`, 15 d ago |
-| #6501 | Menonro | Layout: text in a shape is set in the shape's text rectangle (#6500) | +0.000 | +0.000 | +0 | 1 (0↑ 0↓) | – | – | `afc8ce32e` on `a46af76c7`, 15 d ago |
-| #4507 | vu2jpr | Tables: row heights and a heading-styled section mark match Word | +0.000 | +0.022 | +0 | 7 (1↑ 2↓) | polish_ministry_accessibility_report +2.2 | turkish_chemistry_course_plan -1.0, turkish_ancient_religions_plan -0.9 | `0705b715a` on `a46af76c7`, 15 d ago |
+| #6506 | Menonro | Layout: a cell spanning columns that fits their preferred widths leaves them alone (#6504) | +0.000 | +0.001 | +0 | 2 (1↑ 0↓) | strategi_pengembangan_information_center_resort +0.7 | – | `eaa6e3f8b` on `a46af76c7`, 16 d ago |
+| #6575 | Menonro | Layout: percentage cell widths are whole twentieths of the table's own width, whatever the grid says (#6574) | +0.000 | +0.000 | +0 | 1 (0↑ 0↓) | – | – | `3266c0a7e` on `a46af76c7`, 16 d ago |
+| #6501 | Menonro | Layout: text in a shape is set in the shape's text rectangle (#6500) | +0.000 | +0.000 | +0 | 1 (0↑ 0↓) | – | – | `afc8ce32e` on `a46af76c7`, 16 d ago |
+| #4507 | vu2jpr | Tables: row heights and a heading-styled section mark match Word | +0.000 | +0.022 | +0 | 7 (1↑ 2↓) | polish_ministry_accessibility_report +2.2 | turkish_chemistry_course_plan -1.0, turkish_ancient_religions_plan -0.9 | `0705b715a` on `a46af76c7`, 16 d ago |
 | #5076 | VladimirCeric | #5068: shape text in its run's language, so fonts draw their forms for it (locl) | +0.000 | -0.000 | +0 | 2 (0↑ 0↓) | – | – | `77d4c084d` on `58cc5b81e`, 10 d ago |
-| #6594 | Menonro | Layout: a table row at the top of a page opens with the border of a first row (#6592) | +0.000 | +0.000 | +0 | 1 (0↑ 0↓) | – | – | `f1f0102b9` on `a46af76c7`, 15 d ago |
+| #6594 | Menonro | Layout: a table row at the top of a page opens with the border of a first row (#6592) | +0.000 | +0.000 | +0 | 1 (0↑ 0↓) | – | – | `f1f0102b9` on `a46af76c7`, 16 d ago |
 | #4867 | cyfung1031 | Fix multiple line spacing on document grids (fix #4859) | +0.000 | +0.001 | +0 | 1 (0↑ 0↓) | – | – | `1f6fabcd7` on `9a6d89420`, 26 d ago ⚠ stale: new commits |
 | #6625 | Menonro | Layout: the space after a text box's last paragraph is part of the box's text (#6624) | +0.000 | +0.000 | +0 | 2 (1↑ 0↓) | case34 +0.5 | – | `637ec141e` on `58cc5b81e`, 10 d ago |
 | #2662 | finwarman | Respect the font minimum height for display operators | -0.000 | -0.001 | +0 | 1 (0↑ 0↓) | – | – | `d4b9c5865` on `9a6d89420`, 26 d ago |
-| #5789 | kevinj24fr | Layout: a line of only pictures takes its paragraph mark's height (#3984 follow-up) | -0.000 | +0.044 | +0 | 1 (0↑ 0↓) | – | – | `92c89c3c8` on `a46af76c7`, 15 d ago ⚠ stale: new commits |
+| #5789 | kevinj24fr | Layout: a line of only pictures takes its paragraph mark's height (#3984 follow-up) | -0.000 | +0.044 | +0 | 1 (0↑ 0↓) | – | – | `92c89c3c8` on `a46af76c7`, 16 d ago ⚠ stale: new commits |
 | #5634 | kennyfs | Layout: turned cell text never makes a row taller, as in Word | -0.000 | +0.001 | +0 | 1 (0↑ 0↓) | – | – | `a224da94d` on `5ac7c9664`, 26 d ago ⚠ stale: new commits |
 | #5003 | xiaojunyang0805 | layout: character-grid cells for large text, \*Chars indents in grid cells | -0.000 | -0.000 | +0 | 1 (0↑ 0↓) | – | – | `475a8cdc9` on `8669e71d5`, 5 d ago |
 | #5005 | xiaojunyang0805 | doc, docx, layout: w:hint="eastAsia" and named East Asian substitutes | -0.000 | -0.000 | +0 | 1 (0↑ 0↓) | – | – | `0d310173c` on `8669e71d5`, 5 d ago |
 | #5935 | frandavid100 | layout: reserve table footnotes before fitting row fragments | -0.000 | -0.000 | +0 | 1 (0↑ 0↓) | – | – | `5c999807d` on `c48449913`, 20 d ago |
 | #5102 | VoiceLessQ | Text boxes keep a line while its text ends inside the box (#5059) | -0.001 | -0.001 | +0 | 3 (0↑ 1↓) | – | text-box-table-linked -0.9 | `6bdc7fb38` on `d6b5b16bb`, 24 d ago |
 | #6258 | appyx123 | Fonts: resolve Yu Mincho and Yu Gothic aliases and macOS AssetData (#6237) | -0.001 | -0.000 | +0 | 1 (0↑ 1↓) | – | japanese_medical_consultation_form -1.3 | `c82e61eaf` on `5ac7c9664`, 26 d ago |
-| #1486 | dfgodvan | Tables: a page break inside a vertical merge takes the merged cell's text along (#1485) | -0.001 | -0.002 | +0 | 1 (0↑ 1↓) | – | go_math_grade4_guide -1.6 | `1755e1890` on `a46af76c7`, 15 d ago ⚠ stale: new commits |
+| #1486 | dfgodvan | Tables: a page break inside a vertical merge takes the merged cell's text along (#1485) | -0.001 | -0.002 | +0 | 1 (0↑ 1↓) | – | go_math_grade4_guide -1.6 | `1755e1890` on `a46af76c7`, 16 d ago ⚠ stale: new commits |
 | #2502 | midasmatterhorn | Layout: a square-wrapped logo in the default header is drawn and pushes the body down | -0.001 | -0.003 | +0 | 3 (1↑ 2↓) | czech_municipal_grant_form +10.7 | swiss_materials_extraction_zone_guidance -10.2, bosch_software_ai_announcement -2.3 | `c7f1d36d3` on `8669e71d5`, 5 d ago ⚠ stale: new commits |
-| #5181 | pakiat | Tables: a percentage-width table from Word 2013 takes its share after its outer borders | -0.002 | +0.000 | +0 | 7 (3↑ 2↓) | traditional_skills_job_form +3.0, czech_wastewater_discharge_permit +1.1, polish_ministry_accessibility_report +0.6 | italian_project_proposal -6.8, japanese_land_development_sign_form -1.2 | `d87f0696c` on `a46af76c7`, 15 d ago ⚠ stale: new commits |
-| #6002 | pakiat | Tables: right-to-left start edges, mode 14 end edges and style parts' inner lines as Word | -0.002 | +0.000 | +0 | 7 (3↑ 2↓) | traditional_skills_job_form +3.0, czech_wastewater_discharge_permit +1.1, polish_ministry_accessibility_report +0.6 | italian_project_proposal -6.8, japanese_land_development_sign_form -1.2 | `1574e8673` on `a46af76c7`, 15 d ago ⚠ stale: new commits |
+| #5181 | pakiat | Tables: a percentage-width table from Word 2013 takes its share after its outer borders | -0.002 | +0.000 | +0 | 7 (3↑ 2↓) | traditional_skills_job_form +3.0, czech_wastewater_discharge_permit +1.1, polish_ministry_accessibility_report +0.6 | italian_project_proposal -6.8, japanese_land_development_sign_form -1.2 | `d87f0696c` on `a46af76c7`, 16 d ago ⚠ stale: new commits |
+| #6002 | pakiat | Tables: right-to-left start edges, mode 14 end edges and style parts' inner lines as Word | -0.002 | +0.000 | +0 | 7 (3↑ 2↓) | traditional_skills_job_form +3.0, czech_wastewater_discharge_permit +1.1, polish_ministry_accessibility_report +0.6 | italian_project_proposal -6.8, japanese_land_development_sign_form -1.2 | `1574e8673` on `a46af76c7`, 16 d ago ⚠ stale: new commits |
 | #4564 | OPUZZLES | Tables: keep fitting hanging-indent labels at their grid width | -0.004 | -0.003 | +0 | 1 (0↑ 1↓) | – | australian_higher_education_guidelines -4.5 | `ce2d2deb8` on `9a6d89420`, 26 d ago |
 | #5317 | hshamilt | DOCX: keep Word 2010 custom number formats — patent \[0001\] paragraph numbering | -0.007 | -0.006 | +0 | 1 (0↑ 1↓) | – | case31 -8.1 | `d3a1298be` on `58cc5b81e`, 10 d ago ⚠ stale: new commits |
 | #2604 | finwarman | Choose justified breaks by spacing cost | -0.016 | -0.012 | +0 | 5 (2↑ 2↓) | squeeze-lead-space +23.0, squeeze-threshold-after-space +3.9 | czech_village_budget_commentary -43.9, squeeze-keep-slack -2.5 | `4f6ea07aa` on `9a6d89420`, 26 d ago ⚠ stale: new commits |
 | #6219 | pakiat | Paragraph defaults: a file without w:pPrDefault gets Word's 8 pt after | -0.017 | -0.009 | +0 | 1 (0↑ 1↓) | – | tabbed_cjk_justify -21.1 | `7a7522d7f` on `8669e71d5`, 5 d ago |
 | #7007 | kevinj24fr | Layout: a justified line takes one more word by a share that depends on its spaces | -0.019 | -0.016 | +0 | 7 (3↑ 3↓) | squeeze-lead-space +21.7, squeeze-threshold-after-hyphen +3.5, squeeze-threshold-after-space +1.8 | czech_village_budget_commentary -43.9, ul-trail-space-runs -3.7, squeeze-keep-slack -2.5 | `605514ad2` on `c6c2a816e`, 20 d ago ⚠ stale: new commits |
 | #7917 | voidm4p | Fonts: line metrics follow Windows rules on every platform, and Office cloud fonts are found | -0.020 | -0.007 | +0 | 3 (2↑ 1↓) | environmental_law_clinic_china +2.1, multi_font +0.8 | slovak_constitution_amendment_check -27.2 | `6a6307ac9` on `8669e71d5`, 5 d ago |
-| #4066 | jpc7k1 | Layout: keep with next splits the kept paragraph on the Mac, its last lines going over (#3850) | -0.029 | -0.024 | +0 | 2 (1↑ 1↓) | uk_commercial_lease_template +1.6 | feminist_voice_dissertation -37.5 | `d85a05224` on `a46af76c7`, 15 d ago |
+| #4066 | jpc7k1 | Layout: keep with next splits the kept paragraph on the Mac, its last lines going over (#3850) | -0.029 | -0.024 | +0 | 2 (1↑ 1↓) | uk_commercial_lease_template +1.6 | feminist_voice_dissertation -37.5 | `d85a05224` on `a46af76c7`, 16 d ago |
 | #6795 | TheGalitube | Honor preferred cell widths with mismatched table grids | -0.058 | -0.046 | +0 | 34 (5↑ 21↓) | autofit-saved-grid-absolute-plain-address +32.5, autofit-saved-grid-absolute-nested-address +32.2, text-box-table-autofit-wide +16.1 (+2 more) | parish_housing_data_profile -35.5, italian_academic_cv_form -33.2, turkish_journal_article_template -17.7 (+18 more) | `2600ca092` on `58cc5b81e`, 10 d ago |
 | #6671 | Menonro | Layout: text set out of its table cell is cut off at the cell's edges (#6670) | -0.088 | +0.026 | +0 | 18 (9↑ 3↓) | cell-label-double-level-center-para-left-text0 +2.1, cell-label-narrow-20-level-center-para-left-text0 +1.7, cell-label-narrow-35-level-center-para-left-text0 +1.6 (+6 more) | case204 -42.5, case210 -42.5, nested-table-picture-width -35.4 | `66f4ab36c` on `c6c2a816e`, 20 d ago |
 | #2578 | finwarman | Reserve page-colour clearance in initial header stories | -0.100 | -0.079 | -1 | 2 (0↑ 2↓) | – | traditional_skills_job_form -65.9, czech_village_council_minutes_2025 -55.8 | `850a6ee11` on `58cc5b81e`, 10 d ago |
@@ -227,29 +222,29 @@ still be right; the suite just has no document that exercises them.
 
 ## Combined branch
 
-**Every PR with a positive score**: 11 PRs merged into `main` cb4cc19f2 in this order, at these heads (merge commit `ee51b1e9c`, made in the bench job and not pushed): #5443 `869303eb0`, #5458 `b6b192db1`, #5439 `417337bb4`, #2552 `a00783f49`, #6632 `d71fd10fa`, #1172 `764530e39`, #6957 `010120fc3`, #6566 `d034736ce`, #2834 `c14375951`, #2674 `8812f4d7d`, #7442 `b31146a25`. Left out: code conflict with `main`: #2463, #2465, #2488, #2493, #2508, #2523, #2533, #2645, #3588, #3604, #4065, #4638, #4840, #5095, #5166, #5170, #5176, #5630, #5808, #6497, #6509, #6526, #6538, #6542, #6571, #6586, #6606, #6620, #6622, #6640, #6646, #6652, #6659, #6808, #7060; code conflict with PRs merged before it: #5455, #5457, #7928, #3462.
+**Every PR with a positive score**: 10 PRs merged into `main` 96d4e7598 in this order, at these heads (merge commit `d4aacc662`, made in the bench job and not pushed): #5458 `fb25368a7`, #5808 `3933affb5`, #6632 `d71fd10fa`, #5095 `a59d654c9`, #6957 `010120fc3`, #6566 `d034736ce`, #2834 `c14375951`, #6808 `c874d0e3c`, #2674 `8812f4d7d`, #7442 `b31146a25`. Left out: code conflict with `main`: #1172, #5455, #2463, #2465, #2488, #2493, #2508, #2523, #2533, #2645, #3462, #3588, #4065, #4638, #4840, #5166, #5170, #5630, #6497, #6509, #6526, #6538, #6542, #6571, #6586, #6606, #6620, #6622, #6640, #6646, #6652, #6659, #7060; code conflict with PRs merged before it: #5457, #3604.
 
 | | SSIM | Jaccard | Pages matching | Line match |
 |---|---|---|---|---|
-| `main` cb4cc19f2 | 75.22 | 57.28 | 1189/1220 | 93.7 |
-| combined | 76.49 (+1.268) | 58.75 (+1.474) | 1189/1220 (+0) | 93.7 (-0.00) |
+| `main` 96d4e7598 | 75.53 | 57.41 | 1188/1220 | 93.7 |
+| combined | 76.21 (+0.683) | 58.50 (+1.085) | 1189/1220 (+1) | 93.7 (-0.00) |
 
-The merged PRs' individual SSIM changes add up to +0.590; the difference to the combined +1.268 is where
-they overlap or interact. 137 fixtures change (91↑ 16↓). Regressions over 0.5: slovak_pedagogical_practice_agreement -32.1, oahu_burial_council_minutes -14.1, nested-adjacent-negative-large-offset -10.5, czech_municipal_grant_form -8.5, nested-adjacent-negative-positive -7.8, text-box-table-autofit-wide -4.0, vml-textbox-fill-color -3.7, vml-textbox-fill-default -3.7 (+8 more).
+The merged PRs' individual SSIM changes add up to +0.706; the difference to the combined +0.683 is where
+they overlap or interact. 141 fixtures change (66↑ 21↓). Regressions over 0.5: slovak_pedagogical_practice_agreement -32.1, oahu_burial_council_minutes -14.1, nested-adjacent-negative-large-offset -10.5, nested-adjacent-negative-positive -7.8, continued-gap-cell-after0-before4 -6.9, text-box-table-autofit-wide -4.0, vml-textbox-fill-color -3.7, vml-textbox-fill-default -3.7 (+13 more).
 
-**The same without #2792**: 11 PRs merged into `main` cb4cc19f2 in this order, at these heads (merge commit `3dcca4ee1`, made in the bench job and not pushed): #5443 `869303eb0`, #5458 `b6b192db1`, #5439 `417337bb4`, #2552 `a00783f49`, #6632 `d71fd10fa`, #1172 `764530e39`, #6957 `010120fc3`, #6566 `d034736ce`, #2834 `c14375951`, #2674 `8812f4d7d`, #7442 `b31146a25`. Left out: code conflict with `main`: #2463, #2465, #2488, #2493, #2508, #2523, #2533, #2645, #3588, #3604, #4065, #4638, #4840, #5095, #5166, #5170, #5176, #5630, #5808, #6497, #6509, #6526, #6538, #6542, #6571, #6586, #6606, #6620, #6622, #6640, #6646, #6652, #6659, #6808, #7060; code conflict with PRs merged before it: #5455, #5457, #7928, #3462; left out on purpose: #2792.
+**The same without #2792**: 10 PRs merged into `main` 96d4e7598 in this order, at these heads (merge commit `dcc3b58cf`, made in the bench job and not pushed): #5458 `fb25368a7`, #5808 `3933affb5`, #6632 `d71fd10fa`, #5095 `a59d654c9`, #6957 `010120fc3`, #6566 `d034736ce`, #2834 `c14375951`, #6808 `c874d0e3c`, #2674 `8812f4d7d`, #7442 `b31146a25`. Left out: code conflict with `main`: #1172, #5455, #2463, #2465, #2488, #2493, #2508, #2523, #2533, #2645, #3462, #3588, #4065, #4638, #4840, #5166, #5170, #5630, #6497, #6509, #6526, #6538, #6542, #6571, #6586, #6606, #6620, #6622, #6640, #6646, #6652, #6659, #7060; code conflict with PRs merged before it: #5457, #3604; left out on purpose: #2792.
 
 | | SSIM | Jaccard | Pages matching | Line match |
 |---|---|---|---|---|
-| `main` cb4cc19f2 | 75.22 | 57.28 | 1189/1220 | 93.7 |
-| combined | 76.49 (+1.268) | 58.75 (+1.474) | 1189/1220 (+0) | 93.7 (-0.00) |
+| `main` 96d4e7598 | 75.53 | 57.41 | 1188/1220 | 93.7 |
+| combined | 76.21 (+0.683) | 58.50 (+1.085) | 1189/1220 (+1) | 93.7 (-0.00) |
 
-The merged PRs' individual SSIM changes add up to +0.590; the difference to the combined +1.268 is where
-they overlap or interact. 137 fixtures change (91↑ 16↓). Regressions over 0.5: slovak_pedagogical_practice_agreement -32.1, oahu_burial_council_minutes -14.1, nested-adjacent-negative-large-offset -10.5, czech_municipal_grant_form -8.5, nested-adjacent-negative-positive -7.8, text-box-table-autofit-wide -4.0, vml-textbox-fill-color -3.7, vml-textbox-fill-default -3.7 (+8 more).
+The merged PRs' individual SSIM changes add up to +0.706; the difference to the combined +0.683 is where
+they overlap or interact. 141 fixtures change (66↑ 21↓). Regressions over 0.5: slovak_pedagogical_practice_agreement -32.1, oahu_burial_council_minutes -14.1, nested-adjacent-negative-large-offset -10.5, nested-adjacent-negative-positive -7.8, continued-gap-cell-after0-before4 -6.9, text-box-table-autofit-wide -4.0, vml-textbox-fill-color -3.7, vml-textbox-fill-default -3.7 (+13 more).
 
 ## Not benched
 
-- **Code conflicts with `main`** (589 PRs): not rerun until rebased.
+- **Code conflicts with `main`** (588 PRs): not rerun until rebased.
 - **Change no rendering file** (221): not benched.
 - **Doesn't build once merged with `main`:** #1303, #2512, #3160, #4408, #4645, #5176, #5737, #6361, #6400.
 - **Doesn't build with craft-libs `main`** (builds with the craft-libs versions it pins): –.

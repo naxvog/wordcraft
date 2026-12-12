@@ -1853,5 +1853,10 @@
 "n": 9992,
 "title": "Integration batch integration-wordcraft-20261207-13",
 "state": "MERGED"
+},
+{
+"n": 10618,
+"title": "Paste: lines copied from a web page stay separate lines (#6193)",
+"state": "MERGED"
 }
 ]

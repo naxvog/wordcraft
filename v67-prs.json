@@ -120,11 +120,13 @@
 "title": "Layout: character scale (w:w) measures each scaled advance like Word",
 "author": "naxvog",
 "draft": false,
-"head": "62b58eb51d24cc8da97af648e20124d26ada93d7",
+"head": "b9c3e250b0355423face9dd5a6616f4563d4ccd8",
 "mine": true,
 "conflicts": [],
 "render": true,
-"stale": []
+"stale": [
+"new commits"
+]
 },
 {
 "n": 10672,
@@ -964,9 +966,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 1715,
@@ -1700,9 +1700,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 2128,
@@ -2662,9 +2660,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 2508,
@@ -3432,9 +3428,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 2885,
@@ -4567,9 +4561,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 3777,
@@ -4667,9 +4659,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 3828,
@@ -4724,9 +4714,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 3884,
@@ -4881,9 +4869,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 4136,
@@ -5449,9 +5435,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 4494,
@@ -6563,9 +6547,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 4905,
@@ -7082,9 +7064,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 5098,
@@ -7682,9 +7662,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 5293,
@@ -8543,9 +8521,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 5767,
@@ -8615,9 +8591,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 5791,
@@ -8628,9 +8602,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 5808,
@@ -8641,9 +8613,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 5819,
@@ -9068,9 +9038,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 6127,
@@ -9134,9 +9102,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 6166,
@@ -10358,11 +10324,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits",
-"measured with its own craft-libs pins",
-"main changed ctx.rs, flow.rs, pass.rs"
-]
+"stale": []
 },
 {
 "n": 6652,
@@ -10580,7 +10542,7 @@
 "title": "Mailings: bound sparse recipient expansion without silently dropping records",
 "author": "dylanmtaylor",
 "draft": false,
-"head": "6372a25889ce17db24b0d57b9998e92687bcdffa",
+"head": "85c55f2778ccc046774a243aa4766bc4a09a9499",
 "mine": false,
 "conflicts": [],
 "render": false,
@@ -10718,9 +10680,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 6843,
@@ -11052,9 +11012,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 7009,
@@ -11461,9 +11419,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 7878,
@@ -11853,9 +11809,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 8152,
@@ -11934,7 +11888,7 @@
 "title": "Compare: reconcile a relocated section break behind a structural gate (part of #8146)",
 "author": "reubgr",
 "draft": false,
-"head": "54f1fafdcac4294c1a9d5f9829d2465609ec2904",
+"head": "0d6fd48614b3a0d804c296360383aa20cd4a7ea2",
 "mine": false,
 "conflicts": [],
 "render": false,
@@ -11945,13 +11899,15 @@
 "title": "Fonts: keep forked legacy families such as TH SarabunIT\u0e59 separate from stale typographic names",
 "author": "skszone01",
 "draft": false,
-"head": "9194c47c187461e1cb16e71397b44890d5db0d92",
+"head": "19fcab8bfbb3db1c4fdcb896a75f95bea36759b7",
 "mine": false,
 "conflicts": [
 "crates/fonts/src/fontdb/names.rs"
 ],
 "render": true,
-"stale": []
+"stale": [
+"new commits"
+]
 },
 {
 "n": 8239,
@@ -12001,9 +11957,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 8297,
@@ -12033,9 +11987,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 8356,
@@ -12162,9 +12114,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 8627,
@@ -12197,9 +12147,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 8655,
@@ -12237,9 +12185,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 8686,
@@ -12368,9 +12314,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 8997,
@@ -12381,16 +12325,14 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 9001,
 "title": "Lists: indent bulleted list items on Tab from any caret offset",
 "author": "batistalucasv",
 "draft": false,
-"head": "422d53f49b7ed80ab6b719925815e98f80ac1c30",
+"head": "2f5401ffc38fba4d054d35fde16529e2936c28b2",
 "mine": false,
 "conflicts": [],
 "render": false,
@@ -12579,7 +12521,9 @@
 "draft": false,
 "head": "c50438ce4ab55754d798c334259002e0e43db331",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/cmd/paste.rs"
+],
 "render": false,
 "stale": []
 },
@@ -12592,9 +12536,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 9946,
@@ -12616,9 +12558,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 9985,
@@ -12889,7 +12829,7 @@
 "title": "Improve navigation pane and context menu",
 "author": "plsxmc",
 "draft": false,
-"head": "ef1f49aef12b0079bec7f9ceedb0cf28d2f36511",
+"head": "ce89a990d867c3f2985519d86a8ad3cc7b0973fb",
 "mine": false,
 "conflicts": [],
 "render": false,
@@ -12949,7 +12889,9 @@
 "draft": false,
 "head": "ec2f1a21f510b5048ed9e3f49935876d9f7cdb58",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/cmd/paste.rs"
+],
 "render": true,
 "stale": []
 },
@@ -13538,7 +13480,7 @@
 "title": "fix(equation): drag equation by its frame grip (#3431)",
 "author": "batistalucasv",
 "draft": false,
-"head": "ae55a49b5cd037485e924fe99f7f17473bf39ec0",
+"head": "2ef039519786a4e7279944a02f1395f003890cca",
 "mine": false,
 "conflicts": [],
 "render": false,
@@ -13551,7 +13493,9 @@
 "draft": false,
 "head": "68f775b6e6fafab6ae7934b45bf59a2ebf53a2be",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/cmd/paste.rs"
+],
 "render": false,
 "stale": []
 },
@@ -13975,7 +13919,9 @@
 "draft": false,
 "head": "5883bfe32ffb8c94e239df90bdfee351a1ceba09",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/cmd/paste.rs"
+],
 "render": true,
 "stale": []
 },
@@ -14035,22 +13981,11 @@
 "stale": []
 },
 {
-"n": 10618,
-"title": "Paste: lines copied from a web page stay separate lines (#6193)",
-"author": "batistalucasv",
-"draft": false,
-"head": "04c3b6711ce6d13bdab6c12d2d569762d6e5f8ac",
-"mine": false,
-"conflicts": [],
-"render": false,
-"stale": []
-},
-{
 "n": 10619,
 "title": "fix(clipboard): copied text keeps line breaks apart from paragraph marks (#3383)",
 "author": "batistalucasv",
 "draft": false,
-"head": "08e6d4e8721e19f6da6f6da986f8f5444086392d",
+"head": "9c99a72834254837e0c9b16859db66ec91abee39",
 "mine": false,
 "conflicts": [],
 "render": false,
@@ -14107,7 +14042,9 @@
 "draft": true,
 "head": "45f40133b085cbffa2991821ec623b1ce11a6918",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/cmd/paste.rs"
+],
 "render": false,
 "stale": []
 },
@@ -14118,7 +14055,9 @@
 "draft": true,
 "head": "60e5bce27a73703c29f6fe6b56db3898c5c2440e",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/cmd/paste.rs"
+],
 "render": false,
 "stale": []
 },
@@ -14215,7 +14154,7 @@
 "title": "Layout: fit widthless page-anchored frames to their text",
 "author": "yoriswind",
 "draft": false,
-"head": "1784951c61f918d477b8950c26abca36cceb709a",
+"head": "8bb07ca6735c9a4f479dfd3c141d5768e00ac3c9",
 "mine": false,
 "conflicts": [],
 "render": true,
@@ -14226,7 +14165,7 @@
 "title": "Review: expose has_changes and disable Changes buttons when empty",
 "author": "Andr1mon",
 "draft": false,
-"head": "1193aec0d12ddfe07b5b706ae9fdde6868099db7",
+"head": "3e3e8e24b11dfb8ca554090496d0a1ae3fdb21dd",
 "mine": false,
 "conflicts": [],
 "render": false,
@@ -14249,6 +14188,72 @@
 "author": "batistalucasv",
 "draft": false,
 "head": "53bba2b1ad712e0e98677b7b9134ef62aef07d38",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 10678,
+"title": "Reject unknown Replace All options",
+"author": "yoriswind",
+"draft": false,
+"head": "54acd2252c38cd0028a75db190c367b4ef35fb56",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 10679,
+"title": "#7286: link bookmarks in notes and text boxes from PDF export",
+"author": "Nghiathan13",
+"draft": false,
+"head": "04018b4133697c64156aa0a2b5010087c733447a",
+"mine": false,
+"conflicts": [],
+"render": true,
+"stale": []
+},
+{
+"n": 10680,
+"title": "Undo: stop asking to save after returning to the saved state",
+"author": "codeiou",
+"draft": true,
+"head": "d478bbbf9a6dc43d898cb5946500668af7641a39",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 10681,
+"title": "Land 8 approved PRs (2026-12-12)",
+"author": "benandez",
+"draft": true,
+"head": "50cd8cbf9f6c4e1aad19a2d609a87d18e38e7491",
+"mine": false,
+"conflicts": [],
+"render": true,
+"stale": []
+},
+{
+"n": 10693,
+"title": "validate: a password-protected .docx is Incomplete, not PKG-NOT-ZIP (#10682)",
+"author": "batistalucasv",
+"draft": false,
+"head": "ede3e84144d75ddf2a87d8e52e067749d4f9853f",
+"mine": false,
+"conflicts": [],
+"render": true,
+"stale": []
+},
+{
+"n": 10700,
+"title": "Apply numeric pictures to mail merge fields",
+"author": "yoriswind",
+"draft": false,
+"head": "b81c3c6974083b824251bbff480ee4b9f70920f9",
 "mine": false,
 "conflicts": [],
 "render": false,

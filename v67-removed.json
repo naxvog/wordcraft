@@ -1323,5 +1323,535 @@
 "n": 9983,
 "title": "Keep only visible source emphasis in Merge Formatting",
 "state": "MERGED"
+},
+{
+"n": 2552,
+"title": "Layout: a left tab whose text doesn't fit moves to the next line with it (#2531)",
+"state": "MERGED"
+},
+{
+"n": 3823,
+"title": "Layout: in older documents, tabs behind a float keep their text on the row",
+"state": "MERGED"
+},
+{
+"n": 5349,
+"title": "References: a new TOC gives numbered entries a stop for the tab after the number (#4185)",
+"state": "MERGED"
+},
+{
+"n": 5439,
+"title": "Layout: a raised or lowered run moves its line's box instead of growing it",
+"state": "MERGED"
+},
+{
+"n": 5443,
+"title": "Tables: a nested table in an older-mode document keeps its edge at its cell's text",
+"state": "MERGED"
+},
+{
+"n": 929,
+"title": "Wingdings and Symbol bullets with low character codes",
+"state": "MERGED"
+},
+{
+"n": 1222,
+"title": "M15: Mexican Spanish (es-MX) interface, Spanish proofing, and format language parity",
+"state": "CLOSED"
+},
+{
+"n": 1822,
+"title": "fix(engine): Normal template defaults persist; RTF preserves Normal styles",
+"state": "CLOSED"
+},
+{
+"n": 2454,
+"title": "Fix automatic leading on picture-only lines",
+"state": "MERGED"
+},
+{
+"n": 2709,
+"title": "Honor complete rounded percentage cell widths",
+"state": "MERGED"
+},
+{
+"n": 3235,
+"title": "DOCX: packages may unpack to 1 GiB on the desktop; the total limit is named as such",
+"state": "MERGED"
+},
+{
+"n": 3253,
+"title": "Subpixel (LCD) page text on Linux and the BSDs",
+"state": "CLOSED"
+},
+{
+"n": 3319,
+"title": "M2: preserve the first paragraph's style on rich paste",
+"state": "MERGED"
+},
+{
+"n": 3559,
+"title": "Tables: an older-mode table moves out by its default cell margin, not the first cell's own (#3407)",
+"state": "MERGED"
+},
+{
+"n": 3787,
+"title": "Layout: a page break at the end of the document or of a section starts no blank page",
+"state": "CLOSED"
+},
+{
+"n": 3788,
+"title": "DOCX: VML rectangles and text boxes filled with a picture are drawn with it",
+"state": "CLOSED"
+},
+{
+"n": 3789,
+"title": "Layout: objects placed from their line in headers and cells start at their paragraph's top above its space before",
+"state": "CLOSED"
+},
+{
+"n": 3790,
+"title": "Layout: text before a floating table or shape on its page wraps around it",
+"state": "CLOSED"
+},
+{
+"n": 3791,
+"title": "Layout: space before and after count next to floating tables and shapes",
+"state": "CLOSED"
+},
+{
+"n": 3792,
+"title": "Layout: a word too wide for the strip beside a floating table or shape is split across it",
+"state": "CLOSED"
+},
+{
+"n": 3793,
+"title": "Layout: a text box set to resize to fit its text takes its text's height",
+"state": "CLOSED"
+},
+{
+"n": 4449,
+"title": "Defaults for new documents: styles, page setup and page colour, persisted in ui.json",
+"state": "CLOSED"
+},
+{
+"n": 4456,
+"title": "File \u203a Options \u203a Defaults: edit the styles and page setup new documents start from",
+"state": "CLOSED"
+},
+{
+"n": 4458,
+"title": "Modify Style: \"Set as Default in the App\"",
+"state": "CLOSED"
+},
+{
+"n": 4580,
+"title": "Shapes: dashed outlines keep square and round caps inside each dash, as in Word",
+"state": "MERGED"
+},
+{
+"n": 4611,
+"title": "fix(engine): preserve tracked replacement paragraph breaks (#4530)",
+"state": "MERGED"
+},
+{
+"n": 4621,
+"title": "#4237: Set As Default saves a Normal template (Normal.dotx) that new documents start from",
+"state": "MERGED"
+},
+{
+"n": 4631,
+"title": "Equations: a \\name finishes where it can't continue (fixes #4255)",
+"state": "MERGED"
+},
+{
+"n": 4654,
+"title": "Equations: refuse nesting beyond reader limits (#3618)",
+"state": "MERGED"
+},
+{
+"n": 4856,
+"title": "Keep Select Similar from selecting intervening text (#4834)",
+"state": "MERGED"
+},
+{
+"n": 4900,
+"title": "Refresh Navigation search results after document edits (#4891)",
+"state": "MERGED"
+},
+{
+"n": 5067,
+"title": "DOCX: a Word 2007 locked canvas shows its shapes and WordArt, not just its picture (#5060)",
+"state": "MERGED"
+},
+{
+"n": 5134,
+"title": "Layout: right and centre tabs past the right margin end at the right indent from Word 2013",
+"state": "MERGED"
+},
+{
+"n": 5158,
+"title": "Encrypted files: wipe replaced spin hashes, the AES key schedule and the .doc RC4 keys (#3688, #3689)",
+"state": "CLOSED"
+},
+{
+"n": 5176,
+"title": "Tables: a percentage-width table before Word 2013 adds its outer cell margins",
+"state": "MERGED"
+},
+{
+"n": 5177,
+"title": "Line breaking: a slash with Thai on either side is a place to break after",
+"state": "MERGED"
+},
+{
+"n": 5200,
+"title": "Justified lines: a word after a run of spaces fits as in Word",
+"state": "MERGED"
+},
+{
+"n": 5345,
+"title": "fix(clipboard): preserve images when copying and pasting across docum\u2026",
+"state": "CLOSED"
+},
+{
+"n": 5516,
+"title": "docx: preserve picture outline, effects, and out-of-unit crops",
+"state": "CLOSED"
+},
+{
+"n": 5521,
+"title": "Lists: reject invalid explicit IDs (#5517)",
+"state": "MERGED"
+},
+{
+"n": 5539,
+"title": "Table Sort: refuse vertical merges before rows move (#5535)",
+"state": "MERGED"
+},
+{
+"n": 5574,
+"title": "Paragraph Sort: preserve section boundaries, controls and selection",
+"state": "MERGED"
+},
+{
+"n": 5628,
+"title": "Layout: footnotes carried onto an odd/even filler page keep the ending section's margins",
+"state": "MERGED"
+},
+{
+"n": 5864,
+"title": "Fix: pair edited paragraphs by text similarity during document comparison (#5861)",
+"state": "CLOSED"
+},
+{
+"n": 5872,
+"title": "Compare: diff style definitions as property-change revisions (#5841)",
+"state": "CLOSED"
+},
+{
+"n": 5902,
+"title": "Dialogs: add paragraph indentation and alignment to Modify Style (#5833)",
+"state": "CLOSED"
+},
+{
+"n": 5907,
+"title": "Tables: text wrapping options in Table Properties (#5884)",
+"state": "MERGED"
+},
+{
+"n": 5948,
+"title": "Charts: draw bubble charts instead of a placeholder (#5941)",
+"state": "CLOSED"
+},
+{
+"n": 5950,
+"title": "docx, engine: preserve and resolve row/cell ins/del and tblPrExChange revisions",
+"state": "CLOSED"
+},
+{
+"n": 5951,
+"title": "docx, engine: update range fields and preserve revisions and ffData in field results",
+"state": "CLOSED"
+},
+{
+"n": 5953,
+"title": "docx: round fractional file-unit measures and raise group nesting depth to 64",
+"state": "CLOSED"
+},
+{
+"n": 5968,
+"title": "Charts: vary colours by point for one-series bar, line, scatter and radar charts (#5955)",
+"state": "CLOSED"
+},
+{
+"n": 5969,
+"title": "Charts: line, scatter and radar points take their c:dPt line and marker colours (#5960)",
+"state": "CLOSED"
+},
+{
+"n": 5977,
+"title": "Charts: automatic colours from six on are shaded and tinted in groups, as in Word (#5961)",
+"state": "CLOSED"
+},
+{
+"n": 5979,
+"title": "Font: keep pending formatting when clicking on caret and return focus from ribbon (#5580)",
+"state": "MERGED"
+},
+{
+"n": 5980,
+"title": "Charts: a one-series chart with a point coloured on its own lists its categories in the legend (#5978)",
+"state": "CLOSED"
+},
+{
+"n": 6030,
+"title": "Tables: Word gives a table nothing from Normal Table, and Table Grid is based on it",
+"state": "MERGED"
+},
+{
+"n": 6053,
+"title": "Respect paragraph selections in Copy Formatting and Format Painter",
+"state": "MERGED"
+},
+{
+"n": 6093,
+"title": "Compare: write deleted text-box text as delText; track whole-paragraph mark deletions",
+"state": "CLOSED"
+},
+{
+"n": 6302,
+"title": "#6260: character shading and highlight are one fill per run of letters, with no seams between them",
+"state": "MERGED"
+},
+{
+"n": 6313,
+"title": "#6059: symbols such as \u25b2 \u203b \u2460 \u2163 \u2103 stand upright in vertical text, as Unicode's vertical orientation says",
+"state": "MERGED"
+},
+{
+"n": 6315,
+"title": "#6303: Insert Table takes the width of the caret's section and column",
+"state": "MERGED"
+},
+{
+"n": 6336,
+"title": "#6332: the \\# picture reads its - and + signs, quoted text and the x placeholder",
+"state": "MERGED"
+},
+{
+"n": 6474,
+"title": "picture: borders and frames keep a transparent background (#6444)",
+"state": "MERGED"
+},
+{
+"n": 6745,
+"title": "Open and Save As can start in a default folder you choose",
+"state": "MERGED"
+},
+{
+"n": 6864,
+"title": "macOS: Save Changes sheet per window, Find and Replace in its own window",
+"state": "DELETED"
+},
+{
+"n": 6921,
+"title": "Compare: a paragraph from the revised document keeps its list in the result (#6900)",
+"state": "MERGED"
+},
+{
+"n": 6923,
+"title": "Typing: a haraka typed into reopened right-to-left text joins its letter's run, so it sits on the letter (#6766)",
+"state": "MERGED"
+},
+{
+"n": 7006,
+"title": "Layout: at-least spacing, a line of only pictures takes no descent below them",
+"state": "MERGED"
+},
+{
+"n": 7087,
+"title": "macOS: the Paragraph dialog opens as a utility panel in a window of its own",
+"state": "DELETED"
+},
+{
+"n": 7261,
+"title": "Apply linked character styles to partial paragraph selections",
+"state": "MERGED"
+},
+{
+"n": 7369,
+"title": "macOS: Borders and Shading, Page Setup and Footnote and Endnote as utility panels",
+"state": "DELETED"
+},
+{
+"n": 7659,
+"title": "macOS: More Colors\u2026 shows the system Colors panel",
+"state": "DELETED"
+},
+{
+"n": 7769,
+"title": "fix(layout,fonts,engine): skip oversized table headers, clamp modern wrapping floats, clip fixed-table images, and align Verdana/Roboto metrics",
+"state": "CLOSED"
+},
+{
+"n": 7774,
+"title": "fix(geom,layout): banded CMYK/Lab decode, unified header/footer bounds, symbol fallbacks",
+"state": "CLOSED"
+},
+{
+"n": 7928,
+"title": "Fix automatic text and border contrast against dark page, cell, paragraph, and box backgrounds",
+"state": "CLOSED"
+},
+{
+"n": 8170,
+"title": "Pictures: HEIC and HEIF photos are inserted as a JPEG or PNG, behind the heif feature (#8167)",
+"state": "CLOSED"
+},
+{
+"n": 8294,
+"title": "Metafiles: draw Symbol-encoded WMF text with covering fonts",
+"state": "MERGED"
+},
+{
+"n": 8489,
+"title": "Date pictures: accept the A/P day-period token (#8384)",
+"state": "MERGED"
+},
+{
+"n": 8491,
+"title": "Keep the TOC caret out of a neighbouring generated list (#8301)",
+"state": "MERGED"
+},
+{
+"n": 8492,
+"title": "Refuse unknown fields in automation command params (#8350)",
+"state": "MERGED"
+},
+{
+"n": 8822,
+"title": "Table keys: Alt+Home/End and Alt+PageUp/PageDown go to the row's and column's end cells",
+"state": "CLOSED"
+},
+{
+"n": 8827,
+"title": "Mailings \u203a Greeting Line asks how to greet each recipient",
+"state": "CLOSED"
+},
+{
+"n": 8828,
+"title": "Mailings \u203a Address Block asks whether to include the country",
+"state": "CLOSED"
+},
+{
+"n": 8896,
+"title": "Mail merge: match spaces and underscores in recipient headers",
+"state": "MERGED"
+},
+{
+"n": 9033,
+"title": "Use craft_html::srcset_urls for clipboard srcset parsing (#8908)",
+"state": "MERGED"
+},
+{
+"n": 9042,
+"title": "layout: read East Asian theme script from Settings (#8903)",
+"state": "MERGED"
+},
+{
+"n": 9239,
+"title": "Show how to set heading pagination from the CLI",
+"state": "MERGED"
+},
+{
+"n": 9252,
+"title": "Document object lookup work counters",
+"state": "MERGED"
+},
+{
+"n": 9281,
+"title": "Promote / Demote of a list item drops its direct indent (#8905)",
+"state": "CLOSED"
+},
+{
+"n": 9555,
+"title": "Ruler indent markers follow a list paragraph's bullet and text (#8135)",
+"state": "CLOSED"
+},
+{
+"n": 9604,
+"title": "Home \u203a Shading in a table cell shades the cell (#7873)",
+"state": "CLOSED"
+},
+{
+"n": 9863,
+"title": "AutoSave: build ChangedOnDisk only where write_checked is (#9857)",
+"state": "MERGED"
+},
+{
+"n": 9877,
+"title": "Stored page numbers come from the printed pages in every view (#9871)",
+"state": "CLOSED"
+},
+{
+"n": 9889,
+"title": "Pasting tables keeps tracked cell-merge authors (#9867)",
+"state": "MERGED"
+},
+{
+"n": 9890,
+"title": "macOS: attach Save As to the active document window",
+"state": "MERGED"
+},
+{
+"n": 9901,
+"title": "Tables: paste cells with inline pictures into the destination grid",
+"state": "MERGED"
+},
+{
+"n": 9914,
+"title": "A table of figures keeps its page numbers when Update Field runs beside a table of contents (#9911)",
+"state": "CLOSED"
+},
+{
+"n": 9935,
+"title": "Contents and caption commands add the styles they use when the document lacks them (#9927)",
+"state": "CLOSED"
+},
+{
+"n": 9936,
+"title": "document.inspect gives each object its offset (#9928)",
+"state": "CLOSED"
+},
+{
+"n": 9938,
+"title": "Find Next after an edit keeps the Navigation pane's highlights and Results list (#9929)",
+"state": "CLOSED"
+},
+{
+"n": 9958,
+"title": "#9702: Compact font notices on text clusters",
+"state": "MERGED"
+},
+{
+"n": 9959,
+"title": "review: share discussion_root helper between engine and UI",
+"state": "MERGED"
+},
+{
+"n": 9981,
+"title": "Share the drawn object size lookup",
+"state": "MERGED"
+},
+{
+"n": 9988,
+"title": "Omit spelled-out list numbers past 999999",
+"state": "MERGED"
+},
+{
+"n": 9992,
+"title": "Integration batch integration-wordcraft-20261207-13",
+"state": "MERGED"
 }
 ]

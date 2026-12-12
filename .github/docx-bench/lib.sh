@@ -12,10 +12,21 @@ g() { git -C "$W/wc" -c core.hooksPath=/dev/null -c core.fsmonitor=false -c user
 # <tree> [rw]: fetch the tree's dependencies with network but without running its code. Run from /tmp, cargo and
 # rustup don't see the tree's .cargo/config or toolchain file (both could name a program from the PR to run here),
 # and RUSTUP_TOOLCHAIN/RUSTC/RUSTC_WRAPPER pin what runs anyway. rw lets cargo update a stale Cargo.lock.
-fetch() { local m=ro lk=--locked; [ "${2:-}" = rw ] && m=rw lk=
+# rw re-resolves Cargo.lock. Moving craft-libs can need a newer registry crate than the lock holds (craft-zip
+# wanting zip ^9.8.2 with zip 9.1.0 locked), which a minimal re-resolve refuses: unlock just the crate cargo names
+# as "previously selected", up to 8 times, so every other locked version stays.
+RELOCK='m="--manifest-path /src/Cargo.toml"
+for i in 1 2 3 4 5 6 7 8 9; do
+  out=$(cargo metadata -q --format-version 1 $m 2>&1 >/dev/null) && break
+  p=$(printf %s "$out" | sed -n "s/.*previously selected package .\([A-Za-z0-9_-]*\) v\([0-9][0-9A-Za-z.+-]*\).*/\1@\2/p" | head -1)
+  [ "$i" -lt 9 ] && [ -n "$p" ] || { printf "%s\n" "$out" >&2; exit 1; }
+  echo "unlocking $p" >&2; cargo update -q $m -p "$p" || exit 1
+done
+cargo fetch -q $m'
+fetch() { local m=ro cmd="cargo metadata -q --locked --format-version 1 --manifest-path /src/Cargo.toml >/dev/null && cargo fetch -q --manifest-path /src/Cargo.toml"
+  [ "${2:-}" = rw ] && m=rw cmd=$RELOCK
   docker run --rm "${USR[@]}" -v "$HOME/c/cargo:/cargo" -v "$1:/src:$m" -w /tmp \
-    -e RUSTUP_TOOLCHAIN=1.99.0 -e RUSTC=/opt/cargo/bin/rustc -e RUSTC_WRAPPER= docx-bench \
-    bash -c "cargo metadata -q $lk --format-version 1 --manifest-path /src/Cargo.toml >/dev/null && cargo fetch -q --manifest-path /src/Cargo.toml"; }
+    -e RUSTUP_TOOLCHAIN=1.99.0 -e RUSTC=/opt/cargo/bin/rustc -e RUSTC_WRAPPER= docx-bench bash -c "$cmd"; }
 # libs: point every craft-libs git dependency in wc/ at $LIBS, the craft-libs main commit the plan pinned for the
 # round, so a PR is measured on its own code and not on the craft-libs changes its pins happen to carry. sed only
 # edits text (it replaces a symlink with a file rather than following it); the caller re-resolves Cargo.lock.

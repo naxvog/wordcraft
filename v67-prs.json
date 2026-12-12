@@ -91,9 +91,7 @@
 "mine": true,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 6003,
@@ -104,9 +102,7 @@
 "mine": true,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 10666,
@@ -139,6 +135,17 @@
 "mine": true,
 "conflicts": [],
 "render": true,
+"stale": []
+},
+{
+"n": 10673,
+"title": "Pictures: a PNG cut off inside its image data draws the rows it has, as Word does",
+"author": "naxvog",
+"draft": true,
+"head": "a3ea987fc54f1ea47196b3c4f61bb943dd66b5e3",
+"mine": true,
+"conflicts": [],
+"render": false,
 "stale": []
 },
 {
@@ -12849,7 +12856,7 @@
 "title": "Add Apply Heading Styles tool",
 "author": "plsxmc",
 "draft": false,
-"head": "3c41caee3700c6515fe538b1984d88bda284fd24",
+"head": "068b061d738faccb385c2f4dcf568e9250eaf1e0",
 "mine": false,
 "conflicts": [],
 "render": false,
@@ -12871,7 +12878,7 @@
 "title": "Add section-level navigation commands",
 "author": "plsxmc",
 "draft": false,
-"head": "7dec3fc1bfb144780344845ec90dbd1ea0682411",
+"head": "94199d91f74bc0c5b8d518af726fc40b09718ab0",
 "mine": false,
 "conflicts": [],
 "render": false,
@@ -13510,6 +13517,17 @@
 "author": "yoriswind",
 "draft": false,
 "head": "2bd3c5a143d36a76577b76aecbe00c894ab04290",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 10455,
+"title": "fix(ui-egui): publish document selections to PRIMARY selection on Linux/BSD (#6473)",
+"author": "batistalucasv",
+"draft": false,
+"head": "a7b51478ea74661f5d267fab2b89257b1610308a",
 "mine": false,
 "conflicts": [],
 "render": false,
@@ -14197,10 +14215,43 @@
 "title": "Layout: fit widthless page-anchored frames to their text",
 "author": "yoriswind",
 "draft": false,
-"head": "fc2ee3aa3f8f3fe4e98b812c4dce2204d8364e4c",
+"head": "1784951c61f918d477b8950c26abca36cceb709a",
 "mine": false,
 "conflicts": [],
 "render": true,
+"stale": []
+},
+{
+"n": 10674,
+"title": "Review: expose has_changes and disable Changes buttons when empty",
+"author": "Andr1mon",
+"draft": false,
+"head": "1193aec0d12ddfe07b5b706ae9fdde6868099db7",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 10675,
+"title": "Review: reach DOCX comments that have a reference but no range",
+"author": "codeiou",
+"draft": false,
+"head": "aba3ef0869caaa5f5b47f402e5b946b8ffda9f88",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 10676,
+"title": "Paste: a bold face named as the font becomes its family with Bold on (#7724)",
+"author": "batistalucasv",
+"draft": false,
+"head": "53bba2b1ad712e0e98677b7b9134ef62aef07d38",
+"mine": false,
+"conflicts": [],
+"render": false,
 "stale": []
 }
 ]

@@ -1858,5 +1858,390 @@
 "n": 10618,
 "title": "Paste: lines copied from a web page stay separate lines (#6193)",
 "state": "MERGED"
+},
+{
+"n": 5458,
+"title": "Layout: a cell's end mark below its floating table adds no line, as in Word",
+"state": "MERGED"
+},
+{
+"n": 6003,
+"title": "Text effects: tracked WordArt runs keep their legacy effects (follow-up to #2548)",
+"state": "MERGED"
+},
+{
+"n": 3404,
+"title": "Fix #3403: a page break gets a paragraph of its own, like Word",
+"state": "MERGED"
+},
+{
+"n": 3828,
+"title": "fix(docx): write and read a turned object's effect extent as Word does",
+"state": "CLOSED"
+},
+{
+"n": 3829,
+"title": "fix(docx): a VML shape whose v:stroke is off or fully transparent has no outline",
+"state": "CLOSED"
+},
+{
+"n": 4089,
+"title": "Paragraph spacing in lines: read w:beforeLines / w:afterLines and lay them out like Word",
+"state": "MERGED"
+},
+{
+"n": 5159,
+"title": "Layout: an empty list paragraph that closes a continuous section keeps the space it removed, as in Word (#3976)",
+"state": "MERGED"
+},
+{
+"n": 5317,
+"title": "DOCX: keep Word 2010 custom number formats \u2014 patent [0001] paragraph numbering",
+"state": "CLOSED"
+},
+{
+"n": 5327,
+"title": "docx: a custom style with the id Normal no longer replaces the default paragraph style",
+"state": "CLOSED"
+},
+{
+"n": 5463,
+"title": "docx: VML WordArt letters take the shape fill's opacity",
+"state": "CLOSED"
+},
+{
+"n": 6100,
+"title": "Layout: an inline picture and the word right after it stay on one line, as in Word",
+"state": "MERGED"
+},
+{
+"n": 6521,
+"title": "Compare: keep the revised IF field when only its condition changed (#6271)",
+"state": "MERGED"
+},
+{
+"n": 6737,
+"title": "Extend cell paragraph shading over the cell margins",
+"state": "MERGED"
+},
+{
+"n": 6806,
+"title": "DATE fields: Italian month and weekday names (#6280)",
+"state": "CLOSED"
+},
+{
+"n": 6881,
+"title": "Tables: a repeated header row moves on with rows kept with the next, never left alone at the foot of a page (#6870)",
+"state": "MERGED"
+},
+{
+"n": 6957,
+"title": "Tables: a picture in front of the text counts in a cell's vertical alignment (#6939)",
+"state": "MERGED"
+},
+{
+"n": 8627,
+"title": "Layout: adjust only crossing vertical-merge cells at page breaks (#8526)",
+"state": "MERGED"
+},
+{
+"n": 8773,
+"title": "Layout: apply Times twin line height only for twin faces and Times-covered characters (#8568)",
+"state": "MERGED"
+},
+{
+"n": 9175,
+"title": "refactor(ui-egui): use craft_testkit::skip::skip for CRAFT_FONTS_REQUIRED (#9164)",
+"state": "MERGED"
+},
+{
+"n": 9310,
+"title": "ci(windows): run engine file_access tests and fail in CI if case-sensitive setup fails (#9303)",
+"state": "MERGED"
+},
+{
+"n": 9567,
+"title": "styles.modify: derive TextFill strict key lists from TextFill (#9461)",
+"state": "MERGED"
+},
+{
+"n": 9728,
+"title": "test(engine): create swapped out/Doc.txt and hardlink Other.txt in resolve_entry race test",
+"state": "MERGED"
+},
+{
+"n": 9946,
+"title": "Keep pages stacked after choosing Vertical page movement",
+"state": "MERGED"
+},
+{
+"n": 10322,
+"title": "Fix Picture Format icons, Cell Size, tracked changes, and font download feedback",
+"state": "MERGED"
+},
+{
+"n": 10338,
+"title": "Tables: a right-to-left table's column borders and handle resize it, mirrored (part of #10305)",
+"state": "MERGED"
+},
+{
+"n": 10349,
+"title": "Web: Save of an opened .md, .txt or .html is Save As to .docx, never a lossy overwrite (#8349)",
+"state": "MERGED"
+},
+{
+"n": 10373,
+"title": "fix(engine): track selection bounds for scoped Navigation results (#10350)",
+"state": "MERGED"
+},
+{
+"n": 10385,
+"title": "Use bounded JSON reader for crash recovery snapshots (#10377)",
+"state": "MERGED"
+},
+{
+"n": 10395,
+"title": "fix(compare): add bounded similarity scoring and token sampling (#5861)",
+"state": "CLOSED"
+},
+{
+"n": 10397,
+"title": "fix(compare): add bounded DP run alignment and positional fallback (#5861)",
+"state": "CLOSED"
+},
+{
+"n": 10400,
+"title": "perf(compare): borrow token text and CharProps in WordBuilder (#5861)",
+"state": "MERGED"
+},
+{
+"n": 10405,
+"title": "fix(dialogs): support RTL visual-logical mapping and char-indent tests in Modify Style (#5833)",
+"state": "MERGED"
+},
+{
+"n": 10411,
+"title": "Layout: a first-page header box splits its text at its even-page size when the section's numbers start at an even page (#9786 review)",
+"state": "MERGED"
+},
+{
+"n": 10413,
+"title": "fix(compare): map byte offsets across case and whitespace normalization (#5861)",
+"state": "MERGED"
+},
+{
+"n": 10419,
+"title": "fix(review): resolve style fmt_change, num_change, and inherited numbering (#5841)",
+"state": "CLOSED"
+},
+{
+"n": 10421,
+"title": "test(review): add style-change and inherited-numbering revision check tests (#5841)",
+"state": "CLOSED"
+},
+{
+"n": 10422,
+"title": "fix(compare): diff style definitions as tracked property-change revisions (#5841)",
+"state": "CLOSED"
+},
+{
+"n": 10423,
+"title": "test(compare): add style numbering and remapping tests (#5841)",
+"state": "CLOSED"
+},
+{
+"n": 10424,
+"title": "test(compare): add style edge-case and provenance tests (#5841)",
+"state": "CLOSED"
+},
+{
+"n": 10425,
+"title": "test(compare): add style integration tests with docx bridge and resolution (#5841)",
+"state": "CLOSED"
+},
+{
+"n": 10433,
+"title": "Hide table gridlines by default",
+"state": "MERGED"
+},
+{
+"n": 10437,
+"title": "Keep margin line numbers out of tagged PDF reading order",
+"state": "MERGED"
+},
+{
+"n": 10438,
+"title": "Skip unchanged file permissions when replacing a saved document",
+"state": "MERGED"
+},
+{
+"n": 10450,
+"title": "Use bookmarked cell values in table formulas",
+"state": "MERGED"
+},
+{
+"n": 10455,
+"title": "fix(ui-egui): publish document selections to PRIMARY selection on Linux/BSD (#6473)",
+"state": "MERGED"
+},
+{
+"n": 10477,
+"title": "Equations: Bold sets the math typed next, and bolds equations in a selection",
+"state": "MERGED"
+},
+{
+"n": 10482,
+"title": "fix(clipboard): copied lists reach other programs as lists (#10296)",
+"state": "MERGED"
+},
+{
+"n": 10483,
+"title": "fix(doc): keep a cut or moved text box's link when it is pasted back (#10051)",
+"state": "MERGED"
+},
+{
+"n": 10484,
+"title": "Advance forward Delete through tracked deletions",
+"state": "MERGED"
+},
+{
+"n": 10488,
+"title": "Keep PDF links clickable in rotated table cells",
+"state": "MERGED"
+},
+{
+"n": 10493,
+"title": "fix(compare): only auto-switch mostly-CJK paragraphs to character diff (#10471)",
+"state": "MERGED"
+},
+{
+"n": 10497,
+"title": "Layout: a page frame with an x placement but no y keeps its horizontal place (#10379)",
+"state": "MERGED"
+},
+{
+"n": 10501,
+"title": "Consecutive shaded paragraphs are one band, with no line where they meet (#10496)",
+"state": "MERGED"
+},
+{
+"n": 10503,
+"title": "Create Link refuses occupied text boxes (#10498)",
+"state": "MERGED"
+},
+{
+"n": 10514,
+"title": "Draw CMYK JPEG pictures within the decode budget",
+"state": "MERGED"
+},
+{
+"n": 10519,
+"title": "Table styles: Normal Table's names are kept for it",
+"state": "MERGED"
+},
+{
+"n": 10521,
+"title": "Keep fractional inline picture heights in OpenDocument layout",
+"state": "MERGED"
+},
+{
+"n": 10523,
+"title": "Exercise the swapped-entry regression on case-insensitive volumes",
+"state": "MERGED"
+},
+{
+"n": 10526,
+"title": "Share the document read limit with bounded file reads",
+"state": "MERGED"
+},
+{
+"n": 10529,
+"title": "Strip the leading byte order mark from inline CSV recipients",
+"state": "MERGED"
+},
+{
+"n": 10530,
+"title": "Reject unknown mail merge rules before editing the document",
+"state": "MERGED"
+},
+{
+"n": 10531,
+"title": "Report missing recipient columns used by conditional merge rules",
+"state": "MERGED"
+},
+{
+"n": 10532,
+"title": "Read unquoted comparison values in mail merge fields",
+"state": "MERGED"
+},
+{
+"n": 10533,
+"title": "Refuse invalid mail merge ranges before printing or saving",
+"state": "MERGED"
+},
+{
+"n": 10534,
+"title": "Treat negative and positive zero as equal in recipient lists",
+"state": "MERGED"
+},
+{
+"n": 10535,
+"title": "Leave Preview Results when a recipient list becomes empty",
+"state": "MERGED"
+},
+{
+"n": 10536,
+"title": "Reject a missing comment ID before deleting its thread",
+"state": "MERGED"
+},
+{
+"n": 10537,
+"title": "Keep the original comment when an edit exceeds the paragraph limit",
+"state": "MERGED"
+},
+{
+"n": 10538,
+"title": "Make DEFINED reject non-finite formula results",
+"state": "MERGED"
+},
+{
+"n": 10539,
+"title": "Keep the remainder in MOD with large table values",
+"state": "MERGED"
+},
+{
+"n": 10575,
+"title": "Document the Supplemental Arrows-C exception in emoji fallback",
+"state": "MERGED"
+},
+{
+"n": 10607,
+"title": "Paste: add the missing space after sentence punctuation (#6931)",
+"state": "MERGED"
+},
+{
+"n": 10624,
+"title": "Keep punctuation between Hebrew and English in RTL paragraphs",
+"state": "MERGED"
+},
+{
+"n": 10646,
+"title": "Fonts: discard fallback misses from an older system font scan",
+"state": "MERGED"
+},
+{
+"n": 10676,
+"title": "Paste: a bold face named as the font becomes its family with Bold on (#7724)",
+"state": "MERGED"
+},
+{
+"n": 10681,
+"title": "Land 8 approved PRs (2026-12-12)",
+"state": "MERGED"
+},
+{
+"n": 10693,
+"title": "validate: a password-protected .docx is Incomplete, not PKG-NOT-ZIP (#10682)",
+"state": "MERGED"
 }
 ]

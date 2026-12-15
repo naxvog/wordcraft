@@ -54,7 +54,7 @@
 "title": "Links: Ctrl/Cmd-click opens only links that parse as URLs (#3732)",
 "author": "naxvog",
 "draft": false,
-"head": "276b97f0b0e4bece7bdfc9218fb6060041fb82bd",
+"head": "936349c59fefc7344a37d442540905e694c814fe",
 "mine": true,
 "conflicts": [],
 "render": false,
@@ -65,13 +65,13 @@
 "title": "Layout: contextual spacing reaches across a continuous section break, as in Word",
 "author": "naxvog",
 "draft": false,
-"head": "6fac39b321985481d77b0caa44794e57837b8c5d",
+"head": "f947406bb8aaca42850cb4f9a5c3026ea902ec62",
 "mine": true,
-"conflicts": [
-"crates/layout/src/flow.rs"
-],
+"conflicts": [],
 "render": true,
-"stale": []
+"stale": [
+"new commits"
+]
 },
 {
 "n": 5457,
@@ -96,9 +96,7 @@
 "mine": true,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 10671,
@@ -831,9 +829,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 1511,
@@ -955,9 +951,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 1715,
@@ -3815,11 +3809,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits",
-"measured with its own craft-libs pins",
-"main changed hit.rs"
-]
+"stale": []
 },
 {
 "n": 3154,
@@ -4044,9 +4034,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 3337,
@@ -4690,9 +4678,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 3884,
@@ -4870,9 +4856,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 4220,
@@ -6534,9 +6518,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 4912,
@@ -6699,9 +6681,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 5004,
@@ -6738,9 +6718,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 5007,
@@ -7631,9 +7609,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 5293,
@@ -8389,9 +8365,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 5707,
@@ -11725,9 +11699,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 8123,
@@ -11932,9 +11904,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 8297,
@@ -11966,9 +11936,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 8356,
@@ -12099,9 +12067,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 8651,
@@ -12355,9 +12321,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 9541,
@@ -12713,7 +12677,7 @@
 "title": "Improve style commands and selection handling",
 "author": "plsxmc",
 "draft": false,
-"head": "ca8824d0fa0e106d84df88fb7805f3d41cd57dc5",
+"head": "b70a66af85a8b2fc2562f6fef02494c7bc595561",
 "mine": false,
 "conflicts": [
 "crates/engine/src/cmd/column.rs",
@@ -13066,9 +13030,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 10382,
@@ -13318,17 +13280,6 @@
 "author": "StrajnarFilip",
 "draft": false,
 "head": "f7932bedb020c8c135303f95372b50b2a82b1347",
-"mine": false,
-"conflicts": [],
-"render": true,
-"stale": []
-},
-{
-"n": 10588,
-"title": "Keep captions with ODT tables that have a top margin",
-"author": "StrajnarFilip",
-"draft": false,
-"head": "9721b18ad8a2b5912875493b82f340d6991bc2be",
 "mine": false,
 "conflicts": [],
 "render": true,
@@ -13627,9 +13578,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 10680,
@@ -14106,6 +14055,28 @@
 "author": "StrajnarFilip",
 "draft": false,
 "head": "8c1a77d824b82b321b0fa60d267b53a5d8f283dd",
+"mine": false,
+"conflicts": [],
+"render": true,
+"stale": []
+},
+{
+"n": 11063,
+"title": "Keep the surviving paragraph mark\u2019s formatting revision after a join",
+"author": "StrajnarFilip",
+"draft": false,
+"head": "cc70b4ab57b8da474b6b5eda510a6ab1467495cd",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 11070,
+"title": "Integration batch integration-wordcraft-20261215-41",
+"author": "autocraft-bot",
+"draft": false,
+"head": "9def882b476da45b9249206c243c2a4e923d0647",
 "mine": false,
 "conflicts": [],
 "render": true,

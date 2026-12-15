@@ -2243,5 +2243,10 @@
 "n": 10693,
 "title": "validate: a password-protected .docx is Incomplete, not PKG-NOT-ZIP (#10682)",
 "state": "MERGED"
+},
+{
+"n": 10588,
+"title": "Keep captions with ODT tables that have a top margin",
+"state": "MERGED"
 }
 ]

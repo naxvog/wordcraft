@@ -28,11 +28,12 @@ fetch() { local m=ro cmd="cargo metadata -q --locked --format-version 1 --manife
   docker run --rm "${USR[@]}" -v "$HOME/c/cargo:/cargo" -v "$1:/src:$m" -w /tmp \
     -e RUSTUP_TOOLCHAIN=1.99.0 -e RUSTC=/opt/cargo/bin/rustc -e RUSTC_WRAPPER= docx-bench bash -c "$cmd"; }
 # libs: point every craft-libs git dependency in wc/ at $LIBS, the craft-libs main commit the plan pinned for the
-# round, so a PR is measured on its own code and not on the craft-libs changes its pins happen to carry. sed only
+# round, so a PR is measured on its own code and not on the craft-libs changes its pins happen to carry. A fork
+# of craft-libs counts too: a PR that needs its own craft-libs changes shows up as not building until they land. sed only
 # edits text (it replaces a symlink with a file rather than following it); the caller re-resolves Cargo.lock.
 libs() { [[ "${LIBS:-}" =~ ^[0-9a-f]{40}$ ]] || { echo "LIBS: not a commit"; return 1; }
   g ls-files -z -- 'Cargo.toml' '*/Cargo.toml' | (cd "$W/wc" && xargs -0 -r sed -i -E \
-    "/github\.com\/storytold\/craft-libs/ s/rev *= *\"[0-9a-f]{7,40}\"/rev = \"$LIBS\"/"); }
+    "/github\.com\/[^\/\"]+\/craft-libs/ { s/github\.com\/[^\/\"]+\/craft-libs/github.com\/storytold\/craft-libs/; s/rev *= *\"[0-9a-f]{7,40}\"/rev = \"$LIBS\"/ }"); }
 # builds <tree>: whether wordcraft-cli compiles (no network), re-resolving a stale Cargo.lock first
 builds() {
   fetch "$1" rw >/dev/null 2>&1 &&

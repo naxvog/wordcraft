@@ -2518,5 +2518,15 @@
 "n": 11070,
 "title": "Integration batch integration-wordcraft-20261215-41",
 "state": "MERGED"
+},
+{
+"n": 4652,
+"title": "Links: Ctrl/Cmd-click opens only links that parse as URLs (#3732)",
+"state": "MERGED"
+},
+{
+"n": 11693,
+"title": "Integration batch integration-wordcraft-20261221-3",
+"state": "MERGED"
 }
 ]

@@ -50,17 +50,6 @@
 "stale": []
 },
 {
-"n": 4652,
-"title": "Links: Ctrl/Cmd-click opens only links that parse as URLs (#3732)",
-"author": "naxvog",
-"draft": false,
-"head": "8a94220cdf02de9660d5a3dbf1877512f9026dbf",
-"mine": true,
-"conflicts": [],
-"render": false,
-"stale": []
-},
-{
 "n": 10671,
 "title": "Layout: character scale (w:w) measures each scaled advance like Word",
 "author": "naxvog",
@@ -931,9 +920,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 1715,
@@ -1672,9 +1659,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 2128,
@@ -4269,9 +4254,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 3465,
@@ -4293,9 +4276,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 3473,
@@ -4372,9 +4353,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 3520,
@@ -4637,9 +4616,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 3858,
@@ -5530,9 +5507,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 4571,
@@ -6517,9 +6492,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 4905,
@@ -7311,9 +7284,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 5182,
@@ -7942,9 +7913,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 5454,
@@ -8445,9 +8414,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 5767,
@@ -8458,9 +8425,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 5772,
@@ -8515,9 +8480,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 5791,
@@ -8528,9 +8491,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 5808,
@@ -8541,9 +8502,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 5819,
@@ -8802,9 +8761,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 6009,
@@ -8915,9 +8872,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 6112,
@@ -9127,9 +9082,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 6203,
@@ -9234,9 +9187,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 6220,
@@ -10265,9 +10216,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 6657,
@@ -10421,9 +10370,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 6746,
@@ -10583,9 +10530,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 6843,
@@ -10646,9 +10591,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 6864,
@@ -11862,16 +11805,14 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 8297,
 "title": "Office add-ins: strict manifests, per-action permissions, pane trust, sync timeout (stacked on #2586)",
 "author": "alosslessdev",
 "draft": false,
-"head": "4775a774509a29baeebfcba1c098b3ee7d937a39",
+"head": "8a1a7431715d15902a1a6d71a8ea0c14587347e2",
 "mine": false,
 "conflicts": [
 "Cargo.lock",
@@ -12003,13 +11944,9 @@
 "title": "Confirm format loss and guard the selected Linux Save As destination",
 "author": "jaredforrest",
 "draft": true,
-"head": "88a24b2a2cfa3d0dc9a1a80466114a8620b483e5",
+"head": "d2eb4280e44df7a02ed55b1547622a222490de42",
 "mine": false,
-"conflicts": [
-"crates/engine/src/cmd/file.rs",
-"crates/engine/src/io.rs",
-"crates/engine/src/session/snapshot.rs"
-],
+"conflicts": [],
 "render": false,
 "stale": []
 },
@@ -12022,9 +11959,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 8651,
@@ -12084,9 +12019,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 8737,
@@ -12323,9 +12256,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 9856,
@@ -12447,9 +12378,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 10046,
@@ -12725,9 +12654,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 10181,
@@ -12909,11 +12836,13 @@
 "title": "Move craft-libs to 60f7753d93 (Wayland wl_data_device clipboard, deferred clipboard text, latest main)",
 "author": "batistalucasv",
 "draft": false,
-"head": "8380cd20dfe4386fff103ec92aea8919c9b78454",
+"head": "b072dec3921e7864dddcc101cf26454835424ee7",
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": []
+"stale": [
+"new commits"
+]
 },
 {
 "n": 10399,
@@ -13531,9 +13460,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 10975,
@@ -13544,9 +13471,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 10986,
@@ -14742,22 +14667,44 @@
 "stale": []
 },
 {
-"n": 11693,
-"title": "Integration batch integration-wordcraft-20261221-3",
-"author": "autocraft-bot",
-"draft": false,
-"head": "9c48b6dfb8da41ec29667d6fbd63fbd3d6af189b",
-"mine": false,
-"conflicts": [],
-"render": false,
-"stale": []
-},
-{
 "n": 11694,
 "title": "Layout: a header row taller than a page breaks where the page ends, as in Word",
 "author": "pakiat",
 "draft": false,
 "head": "06391fb69ac53c353caad5200e7c46a813a5f221",
+"mine": false,
+"conflicts": [],
+"render": true,
+"stale": []
+},
+{
+"n": 11697,
+"title": "Layout: Apple's Helvetica lines are 1.2 em, as in Word for Mac (#9320)",
+"author": "kevinj24fr",
+"draft": false,
+"head": "21aa36f627fa22cf408ad21a1e7136dd079a87b6",
+"mine": false,
+"conflicts": [],
+"render": true,
+"stale": []
+},
+{
+"n": 11698,
+"title": "Layout: paragraphs with the same text frame stack in it (#9320)",
+"author": "kevinj24fr",
+"draft": false,
+"head": "f9f907bbbaf75222d3250d12c8c895820d02b131",
+"mine": false,
+"conflicts": [],
+"render": true,
+"stale": []
+},
+{
+"n": 11699,
+"title": "Layout: a page break before an empty section mark starts one page",
+"author": "kevinj24fr",
+"draft": false,
+"head": "77567a7a35342c7af0b230e477c6f7d61b98d650",
 "mine": false,
 "conflicts": [],
 "render": true,

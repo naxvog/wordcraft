@@ -2248,5 +2248,275 @@
 "n": 10588,
 "title": "Keep captions with ODT tables that have a top margin",
 "state": "MERGED"
+},
+{
+"n": 5455,
+"title": "Layout: contextual spacing reaches across a continuous section break, as in Word",
+"state": "MERGED"
+},
+{
+"n": 5457,
+"title": "Layout: a hidden end-of-cell mark after a closing line break takes no room",
+"state": "MERGED"
+},
+{
+"n": 10666,
+"title": "Line breaking: a hyphen before an opening guillemet is a place to break, as in Word",
+"state": "MERGED"
+},
+{
+"n": 3072,
+"title": "Add Thai Distributed and Khmer Justify paragraph alignments",
+"state": "CLOSED"
+},
+{
+"n": 5293,
+"title": "Layout: footnotes stay in place below an empty section mark kept on a full page (#3974)",
+"state": "MERGED"
+},
+{
+"n": 5394,
+"title": "update: pin craft-update to the Windows relaunch fix",
+"state": "CLOSED"
+},
+{
+"n": 6083,
+"title": "Equations: stacked scripts in the linear format nest to the right (#6074)",
+"state": "MERGED"
+},
+{
+"n": 6103,
+"title": "Vertical text: a narrow ideographic comma or full stop stays in its own square (#6060)",
+"state": "MERGED"
+},
+{
+"n": 6937,
+"title": "Layout: keep with next doesn't move a paragraph holding a page break, so no empty page (#6919)",
+"state": "MERGED"
+},
+{
+"n": 7007,
+"title": "Layout: a justified line takes one more word by a share that depends on its spaces",
+"state": "MERGED"
+},
+{
+"n": 7008,
+"title": "Layout: the mark kept with a closing page break takes no line number",
+"state": "MERGED"
+},
+{
+"n": 7766,
+"title": "Fonts: TH Sarabun New and TH SarabunPSK stand in for each other",
+"state": "MERGED"
+},
+{
+"n": 7884,
+"title": "fix(clipboard): preserve table structure when copying tables alone",
+"state": "CLOSED"
+},
+{
+"n": 8051,
+"title": "Compare: resolve pre-existing tracked deletions before diffing (#5920)",
+"state": "MERGED"
+},
+{
+"n": 8460,
+"title": "Scale WordCraft print jobs to the selected queue paper",
+"state": "MERGED"
+},
+{
+"n": 8686,
+"title": "Layout tests: isolate times_twin_fallback in a private FontDb (#8549)",
+"state": "MERGED"
+},
+{
+"n": 8987,
+"title": "Photo pages redraw without decoding photos again",
+"state": "MERGED"
+},
+{
+"n": 8997,
+"title": "Pages with detailed WMF/EMF drawings redraw about 1.7x as fast",
+"state": "MERGED"
+},
+{
+"n": 9578,
+"title": "fix(ui): show WordCraft profile fonts in the picker",
+"state": "MERGED"
+},
+{
+"n": 9985,
+"title": "Reuse text box anchor lookups within a ribbon pass",
+"state": "MERGED"
+},
+{
+"n": 10065,
+"title": "Warn about repeated visual headings without outline levels",
+"state": "MERGED"
+},
+{
+"n": 10147,
+"title": "Engine: add network-only backed-up in-place fallback with recovery and ADR (#10034)",
+"state": "MERGED"
+},
+{
+"n": 10246,
+"title": "fix(ui): persist View \u203a Ruler visibility across restarts",
+"state": "CLOSED"
+},
+{
+"n": 10272,
+"title": "Move craft-libs to 157b024ae1 (deferred clipboard text observation, macOS native updates)",
+"state": "CLOSED"
+},
+{
+"n": 10295,
+"title": "Include headers, footers, and comments in CLI text on request",
+"state": "MERGED"
+},
+{
+"n": 10454,
+"title": "Read fully specified RnCn table formula references",
+"state": "MERGED"
+},
+{
+"n": 10515,
+"title": "Embedded objects: save the file an embedded object holds (#8823)",
+"state": "MERGED"
+},
+{
+"n": 10578,
+"title": "Keep check boxes in one font across chart and SmartArt label states",
+"state": "MERGED"
+},
+{
+"n": 10594,
+"title": "Keep ODT radio groups editable and warn on Word export",
+"state": "MERGED"
+},
+{
+"n": 10597,
+"title": "Use the font resolver\u2019s Times New Roman family list for fallback height",
+"state": "MERGED"
+},
+{
+"n": 10651,
+"title": "Keep overtype replacements on character cluster boundaries",
+"state": "MERGED"
+},
+{
+"n": 10662,
+"title": "Find and replace regex matches across paragraph boundaries",
+"state": "MERGED"
+},
+{
+"n": 10667,
+"title": "Layout: fit widthless page-anchored frames to their text",
+"state": "MERGED"
+},
+{
+"n": 10675,
+"title": "Review: reach DOCX comments that have a reference but no range",
+"state": "MERGED"
+},
+{
+"n": 10678,
+"title": "Reject unknown Replace All options",
+"state": "MERGED"
+},
+{
+"n": 10700,
+"title": "Apply numeric pictures to mail merge fields",
+"state": "MERGED"
+},
+{
+"n": 10758,
+"title": "Keep inline tables beside wrapped body drawings",
+"state": "MERGED"
+},
+{
+"n": 10783,
+"title": "Layout: before Word 2013 layout, tight and through drawings ignore their distance from text above and below (#6355)",
+"state": "MERGED"
+},
+{
+"n": 10807,
+"title": "Layout: a kept heading before an empty paragraph closing a section stays on its page (#3934)",
+"state": "MERGED"
+},
+{
+"n": 10819,
+"title": "Embedded objects: double-click asks to open the file with an app or save it (#8823)",
+"state": "MERGED"
+},
+{
+"n": 10826,
+"title": "Clarify generated-list updates in the References ribbon",
+"state": "MERGED"
+},
+{
+"n": 10862,
+"title": "Advance Ctrl+Delete past tracked deletions",
+"state": "MERGED"
+},
+{
+"n": 10884,
+"title": "Mail merge: a SKIPIF or NEXTIF with no merge field never fires (#10877)",
+"state": "MERGED"
+},
+{
+"n": 10889,
+"title": "Don't clamp decode_memory's CMYK JPEG conversion to MAX_DECODED_BYTES",
+"state": "MERGED"
+},
+{
+"n": 10959,
+"title": "Keep captions with inline pictures and following text",
+"state": "MERGED"
+},
+{
+"n": 10976,
+"title": "Keep selected objects when inserting page breaks",
+"state": "MERGED"
+},
+{
+"n": 11001,
+"title": "fix(doc): preserve manual break (brk) in merge_shallow and split_at (#10990)",
+"state": "MERGED"
+},
+{
+"n": 11002,
+"title": "engine(paste): verify regular face weight < 600 in bold_face_to_flag",
+"state": "MERGED"
+},
+{
+"n": 11003,
+"title": "options: update pasteAdjustsSpacing descriptions to . ! ?",
+"state": "MERGED"
+},
+{
+"n": 11007,
+"title": "doc(edit): share #10498 empty-box predicate in KeptLinks::keep to reject manual breaks",
+"state": "MERGED"
+},
+{
+"n": 11021,
+"title": "fix(engine): restore math state and caret when a paste command fails (#11005)",
+"state": "MERGED"
+},
+{
+"n": 11050,
+"title": "Justify Balinese, Javanese and Kawi between syllables",
+"state": "MERGED"
+},
+{
+"n": 11063,
+"title": "Keep the surviving paragraph mark\u2019s formatting revision after a join",
+"state": "MERGED"
+},
+{
+"n": 11070,
+"title": "Integration batch integration-wordcraft-20261215-41",
+"state": "MERGED"
 }
 ]

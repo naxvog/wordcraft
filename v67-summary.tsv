@@ -122,3 +122,4 @@
 4493: dependencies don't resolve once merged
 5095: dependencies don't resolve once merged
 10259: dependencies don't resolve once merged
+6112: bench failed: doesn't build once merged with main

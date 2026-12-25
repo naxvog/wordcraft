@@ -2528,5 +2528,90 @@
 "n": 11693,
 "title": "Integration batch integration-wordcraft-20261221-3",
 "state": "MERGED"
+},
+{
+"n": 5682,
+"title": "#5583: name the w:altChunk content left out on open",
+"state": "CLOSED"
+},
+{
+"n": 6380,
+"title": "Preserve text box style colors when saving DOCX",
+"state": "CLOSED"
+},
+{
+"n": 6470,
+"title": "Compare: a field whose result changed stays a live field (#6268)",
+"state": "MERGED"
+},
+{
+"n": 6649,
+"title": "Layout: a keep-with-next chain too long for a page breaks at the page bottom (#6593)",
+"state": "MERGED"
+},
+{
+"n": 6659,
+"title": "Layout: how far the word ending a justified line may overrun it goes with the line's spaces (#6655)",
+"state": "CLOSED"
+},
+{
+"n": 7918,
+"title": "DOCX: picture effects, source run boundaries, theme-font slots and themed style colours survive a save",
+"state": "CLOSED"
+},
+{
+"n": 7919,
+"title": "Pictures: glow and outer shadow on screen and in PDF, SVG pictures as vectors, picture frames sized as Word fits them",
+"state": "CLOSED"
+},
+{
+"n": 7920,
+"title": "References: a generated TOC entry's number keeps its own typeface, without the heading's size or colour",
+"state": "CLOSED"
+},
+{
+"n": 7921,
+"title": "Layout: line breaks, hyphenation and page fit match Word in more cases",
+"state": "CLOSED"
+},
+{
+"n": 8737,
+"title": "HTML import: `<mark>` becomes a highlight, not run shading (#8694)",
+"state": "CLOSED"
+},
+{
+"n": 9856,
+"title": "fix(engine): log failed Markdown head reads and HTML paste imports",
+"state": "MERGED"
+},
+{
+"n": 10518,
+"title": "Move craft-libs to 25f0602418 (KeyTips off, painted I-beam, F6, maximized window, RTL tables)",
+"state": "CLOSED"
+},
+{
+"n": 10576,
+"title": "Move craft-libs to b074773 (list labels follow the numbering) (wordcraft#10047)",
+"state": "CLOSED"
+},
+{
+"n": 11516,
+"title": "fix(layout): derive tight/through slot pitch from paragraph spacing",
+"state": "CLOSED"
+},
+{
+"n": 11544,
+"title": "fix(layout): account for list label gap in widthless frame natural_width (#11472)",
+"state": "CLOSED"
+},
+{
+"n": 11608,
+"title": "Skip blank paragraphs when applying lists",
+"state": "MERGED"
+},
+{
+"n": 11697,
+"title": "Layout: Apple's Helvetica lines are 1.2 em, as in Word for Mac (#9320)",
+"state": "MERGED"
 }
 ]

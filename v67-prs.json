@@ -4,13 +4,9 @@
 "title": "Layout: exact-spaced picture lines, page-bottom leading under borders and in keep with next, paragraph border groups take between borders and end at page breaks",
 "author": "naxvog",
 "draft": false,
-"head": "7fafa1f752afe5986a75ce396f98c2154ae58e01",
+"head": "628eaa15701d2f51c137e27361f84f85f68f1aa5",
 "mine": true,
-"conflicts": [
-"crates/layout/src/boxes.rs",
-"crates/layout/src/flow.rs",
-"crates/layout/src/page.rs"
-],
+"conflicts": [],
 "render": true,
 "stale": [
 "new commits"
@@ -21,7 +17,7 @@
 "title": "Table of contents: leave a heading's tracked deletions out of its entry (#4535)",
 "author": "naxvog",
 "draft": false,
-"head": "03c9ab23117f55c62f4978db856863a6f79e0841",
+"head": "898c5aa651af42e3562f171b4630b82d62ba300a",
 "mine": true,
 "conflicts": [],
 "render": false,
@@ -67,15 +63,9 @@
 "title": "Layout: a text-wrapping break that clears floats starts the next line below them",
 "author": "naxvog",
 "draft": false,
-"head": "786ffd0717231917e43f5802fed33b7471f93ea5",
+"head": "48d1198a32a061ebe15d8d11517eb4c01c25a7c7",
 "mine": true,
-"conflicts": [
-"Cargo.lock",
-"Cargo.toml",
-"crates/doc/src/props/char_props.rs",
-"crates/doc/src/props/table_props.rs",
-"crates/engine/src/cmd/tools/compare.rs"
-],
+"conflicts": [],
 "render": true,
 "stale": []
 },
@@ -4263,9 +4253,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 3465,
@@ -4287,9 +4275,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 3473,
@@ -4366,9 +4352,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 3520,
@@ -4630,9 +4614,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 3858,
@@ -7628,9 +7610,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 5302,
@@ -7926,9 +7906,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 5454,
@@ -7939,9 +7917,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 5461,
@@ -8412,9 +8388,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 5767,
@@ -8425,9 +8399,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 5772,
@@ -10053,9 +10025,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 6614,
@@ -10558,16 +10528,14 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 6864,
 "title": "macOS: Save Changes sheet per window, Find and Replace in its own window",
 "author": "mocenigo",
 "draft": false,
-"head": "df7cd89d56c6a6c7bf6dcde661dc2e1a975cb7a2",
+"head": "7dd6148e72c8bab3e695d41b3d0d04fe86fd307f",
 "mine": false,
 "conflicts": [
 "Cargo.lock",
@@ -10914,9 +10882,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 7140,
@@ -11103,7 +11069,7 @@
 "title": "macOS: More Colors\u2026 shows the system Colors panel",
 "author": "mocenigo",
 "draft": false,
-"head": "faeb3d24de8496aa541b81f1e70e92a993fe1f4e",
+"head": "31e6b2d8db6ca7f379dafd03c03a35b0d9cbc77f",
 "mine": false,
 "conflicts": [
 "Cargo.lock",
@@ -11262,9 +11228,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 7944,
@@ -11847,7 +11811,7 @@
 "title": "Protect the working document from export copies",
 "author": "jaredforrest",
 "draft": false,
-"head": "d34befb80cea4a9c0065a398b8b5784241e2cc8b",
+"head": "4b3d5e4ae14c265dacd187780b0a4bb4f5580871",
 "mine": false,
 "conflicts": [],
 "render": false,
@@ -11858,7 +11822,7 @@
 "title": "Confirm format loss and guard the selected Linux Save As destination",
 "author": "jaredforrest",
 "draft": false,
-"head": "41bdeb10388a90862619aab86b1331576a406afb",
+"head": "8b3ded4fa61cd55140c3d8c0e771338e1c80e69c",
 "mine": false,
 "conflicts": [],
 "render": false,
@@ -11933,9 +11897,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 8740,
@@ -12269,9 +12231,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 10046,
@@ -12725,9 +12685,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 10399,
@@ -13140,9 +13098,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 10738,
@@ -14118,9 +14074,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 11527,
@@ -14131,9 +14085,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 11528,
@@ -14458,9 +14410,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 11683,
@@ -14524,9 +14474,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 11699,
@@ -14537,9 +14485,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 11701,
@@ -14924,7 +14870,7 @@
 "title": "Content controls: Delete and Backspace leave a check box its mark (#11897)",
 "author": "codeiou",
 "draft": false,
-"head": "68f9e2ac7b9e5f81fd1123dabae74dffbcb9aa24",
+"head": "6cd48a7601f0a221c473b0b6d72da4a60d437904",
 "mine": false,
 "conflicts": [],
 "render": false,
@@ -14968,9 +14914,11 @@
 "title": "Accept and Reject go on every piece of a selected table column or block (#11925)",
 "author": "codeiou",
 "draft": false,
-"head": "9196d9f63516dc740e242ba8dd3f1ec0e63e191b",
+"head": "9305ad42818e71aaf3be1743b1d1e6e6f5aae775",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/cmd/format.rs"
+],
 "render": false,
 "stale": []
 },
@@ -14979,11 +14927,13 @@
 "title": "caret: Down, Up and the page keys go on past a page without text (#11903)",
 "author": "codeiou",
 "draft": false,
-"head": "08efbbff907a852ed81ddae69327fc64534257c3",
+"head": "aa263c53818cbb28e3486e16cf069a9104340696",
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": []
+"stale": [
+"new commits"
+]
 },
 {
 "n": 11952,
@@ -15585,6 +15535,182 @@
 "author": "armandlelong",
 "draft": true,
 "head": "1f9ee4f9f4d1ff5b06d3d3b960b6814cc5dd5363",
+"mine": false,
+"conflicts": [],
+"render": true,
+"stale": []
+},
+{
+"n": 12065,
+"title": "Use Spanish desktop shortcuts for files, formatting and alignment (#7073)",
+"author": "StrajnarFilip",
+"draft": false,
+"head": "cabc88979436dc5a6652556d12a88c8b1faf0905",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 12067,
+"title": "Apply the chosen face when grouped fonts share a family name (#10513)",
+"author": "StrajnarFilip",
+"draft": false,
+"head": "4a467fa5d2fceac371a16738dc33ddc12864a4e9",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 12068,
+"title": "Cross-reference: insert only the caption number and follow renumbering (#1758)",
+"author": "StrajnarFilip",
+"draft": false,
+"head": "6c0b57952de8508493cb0f5c7e368c38cd1c1361",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 12070,
+"title": "Templates: refresh creation dates and summary fields in new documents (#8386)",
+"author": "StrajnarFilip",
+"draft": false,
+"head": "26bd8e1ae64eb021c24826699c0009caac1e9441",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 12073,
+"title": "Multilevel List: add padded decimal and statute-style heading presets (#7015)",
+"author": "StrajnarFilip",
+"draft": false,
+"head": "a98420361bb24c81ae812e68bd4117531ea0a0b8",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 12074,
+"title": "Tables: Left and Right no longer bounce between cells at right-to-left text (#10905)",
+"author": "codeiou",
+"draft": false,
+"head": "d0047b4e99946e95f19886946019740c7b15d215",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 12075,
+"title": "PDF export: a link skips a bookmark that is not on any page (#10702)",
+"author": "codeiou",
+"draft": false,
+"head": "79ca9ad49193068668a13ef666732f0cfd269818",
+"mine": false,
+"conflicts": [],
+"render": true,
+"stale": []
+},
+{
+"n": 12081,
+"title": "Drag an in-front-of-text shape over a picture in a table cell (#10789)",
+"author": "StrajnarFilip",
+"draft": false,
+"head": "303760a3da283f614134a29ead587595c991618e",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 12083,
+"title": "fix: New Comment keeps the selection on the commented text (#12079)",
+"author": "jayzed80",
+"draft": false,
+"head": "c2eee9e48b9715bd586f56c6c6450b157db47d88",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 12084,
+"title": "Selection: skip the page scan for local text highlights (#11797)",
+"author": "StrajnarFilip",
+"draft": false,
+"head": "620613eaa3565126078cc41c1c4fbc6746f881f0",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 12085,
+"title": "Typing: avoid rescanning the story for each new paragraph (#3973)",
+"author": "StrajnarFilip",
+"draft": false,
+"head": "fccd1294f36fe2245c0332ea47d839e306fa2850",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 12086,
+"title": "Picture Format: enter crop edges in pixels and keep the picture's scale (#1901)",
+"author": "StrajnarFilip",
+"draft": false,
+"head": "113c926b0b3fb4ea88fd6c113c80016d7449bfd1",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 12088,
+"title": "fix: Inspect Document's Remove All is one undo step (#12080)",
+"author": "jayzed80",
+"draft": false,
+"head": "bea427d2f04eef578e5d05daa8fa407b68f444be",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 12090,
+"title": "Avoid repeated content control lookups on typing and Backspace (#11709)",
+"author": "StrajnarFilip",
+"draft": false,
+"head": "ff78de4aa9d24ff20ee1fac783371bf7598b6e37",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 12091,
+"title": "Find the first and last caret positions without scanning the whole story (#12082)",
+"author": "StrajnarFilip",
+"draft": false,
+"head": "31114c89d6d106def1daf66410089dc2fbb886db",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 12092,
+"title": "Stretch interior non-breaking spaces when justifying OpenDocument text (#8393)",
+"author": "StrajnarFilip",
+"draft": false,
+"head": "3881e2fe0542f940b4022ad13450e9fc8731e8ac",
 "mine": false,
 "conflicts": [],
 "render": true,

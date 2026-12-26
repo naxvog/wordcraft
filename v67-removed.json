@@ -2613,5 +2613,10 @@
 "n": 11697,
 "title": "Layout: Apple's Helvetica lines are 1.2 em, as in Word for Mac (#9320)",
 "state": "MERGED"
+},
+{
+"n": 11969,
+"title": "fix(doc): keep cell background pictures when inserting a file (#11861)",
+"state": "MERGED"
 }
 ]

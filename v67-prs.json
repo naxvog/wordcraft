@@ -8,9 +8,7 @@
 "mine": true,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 4635,
@@ -1643,10 +1641,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"measured with its own craft-libs pins",
-"main changed headers.rs, lib.rs, pass.rs"
-]
+"stale": []
 },
 {
 "n": 2120,
@@ -5758,9 +5753,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"measured with its own craft-libs pins"
-]
+"stale": []
 },
 {
 "n": 4661,
@@ -10011,10 +10004,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"measured with its own craft-libs pins",
-"main changed math/nodes.rs"
-]
+"stale": []
 },
 {
 "n": 6611,
@@ -15013,17 +15003,6 @@
 "stale": []
 },
 {
-"n": 11969,
-"title": "fix(doc): keep cell background pictures when inserting a file (#11861)",
-"author": "StrajnarFilip",
-"draft": false,
-"head": "c6d3a998dc40d5236c4d841eb8410257142cd47e",
-"mine": false,
-"conflicts": [],
-"render": false,
-"stale": []
-},
-{
 "n": 11971,
 "title": "Macros: report completed commands when a run stops at an error (#11777)",
 "author": "StrajnarFilip",
@@ -15633,7 +15612,7 @@
 "title": "fix: New Comment keeps the selection on the commented text (#12079)",
 "author": "jayzed80",
 "draft": false,
-"head": "c2eee9e48b9715bd586f56c6c6450b157db47d88",
+"head": "0fd608d650cf69254333f06aadd5cf55098821ae",
 "mine": false,
 "conflicts": [],
 "render": false,
@@ -15711,6 +15690,39 @@
 "author": "StrajnarFilip",
 "draft": false,
 "head": "3881e2fe0542f940b4022ad13450e9fc8731e8ac",
+"mine": false,
+"conflicts": [],
+"render": true,
+"stale": []
+},
+{
+"n": 12093,
+"title": "Edit shadows and glows in the Format Shape pane (#6644)",
+"author": "StrajnarFilip",
+"draft": false,
+"head": "32bf9ae9352d07ded7f809698e05dfdee2a6ec4a",
+"mine": false,
+"conflicts": [],
+"render": false,
+"stale": []
+},
+{
+"n": 12094,
+"title": "Use the font\u2019s vertical forms for Chinese brackets and colon (#6320)",
+"author": "StrajnarFilip",
+"draft": false,
+"head": "b00c9c908b2ac342a29fc8e0c3de9a4c09863e6b",
+"mine": false,
+"conflicts": [],
+"render": true,
+"stale": []
+},
+{
+"n": 12095,
+"title": "Limit pointer object searches to the page under the pointer (#7960)",
+"author": "StrajnarFilip",
+"draft": false,
+"head": "be0575d00e119fb3ec468575291d9e6aa4efacb8",
 "mine": false,
 "conflicts": [],
 "render": true,

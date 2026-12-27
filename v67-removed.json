@@ -2618,5 +2618,210 @@
 "n": 11969,
 "title": "fix(doc): keep cell background pictures when inserting a file (#11861)",
 "state": "MERGED"
+},
+{
+"n": 4635,
+"title": "Table of contents: leave a heading's tracked deletions out of its entry (#4535)",
+"state": "MERGED"
+},
+{
+"n": 2953,
+"title": "Clipboard: WordCraft Fragment, so another window pastes a copy with its formatting",
+"state": "CLOSED"
+},
+{
+"n": 3378,
+"title": "M15: add a configurable default document zoom (#2080)",
+"state": "MERGED"
+},
+{
+"n": 8100,
+"title": "New: replace an untouched blank document with a real untitled document",
+"state": "CLOSED"
+},
+{
+"n": 8101,
+"title": "Review: red comment boxes and fixed-size comment cards",
+"state": "CLOSED"
+},
+{
+"n": 8105,
+"title": "Comments: keep the marked range fixed when typing after it",
+"state": "CLOSED"
+},
+{
+"n": 9001,
+"title": "Lists: Tab demotes style-inherited bullet items at the start of the item",
+"state": "CLOSED"
+},
+{
+"n": 11022,
+"title": "fix(engine): remap session clipboard revisions across documents",
+"state": "CLOSED"
+},
+{
+"n": 11167,
+"title": "Compare: exclude restored formatting revisions from the change count",
+"state": "MERGED"
+},
+{
+"n": 11267,
+"title": "Align joined paragraphs that move below the shared line",
+"state": "MERGED"
+},
+{
+"n": 11398,
+"title": "Enter custom formats in Insert Date and Time",
+"state": "MERGED"
+},
+{
+"n": 11542,
+"title": "fix(edit): preserve spanned paragraph props on cross-paragraph replace (#11473)",
+"state": "MERGED"
+},
+{
+"n": 11771,
+"title": "Layout: a check box's line is as tall as its font's, whichever face draws the box",
+"state": "MERGED"
+},
+{
+"n": 11846,
+"title": "fix(doc): reuse stored media when a pasted picture has the same bytes (#5837)",
+"state": "CLOSED"
+},
+{
+"n": 11877,
+"title": "fix(paste): read a vertical tab as a line break (#3383)",
+"state": "MERGED"
+},
+{
+"n": 11879,
+"title": "fix: a line break in a comment, address or title is not lost on save (#3383)",
+"state": "MERGED"
+},
+{
+"n": 11906,
+"title": "Content controls: Delete and Backspace leave a check box its mark (#11897)",
+"state": "MERGED"
+},
+{
+"n": 11914,
+"title": "fix(references): a contents table and cross-references reuse their hidden bookmarks (#10026)",
+"state": "MERGED"
+},
+{
+"n": 11956,
+"title": "Content controls: drop tracked revisions when replacing control content (#11931)",
+"state": "MERGED"
+},
+{
+"n": 11971,
+"title": "Macros: report completed commands when a run stops at an error (#11777)",
+"state": "MERGED"
+},
+{
+"n": 11975,
+"title": "Skip blank paragraphs in Define New Bullet, Multilevel List, and Number Format (#11970)",
+"state": "MERGED"
+},
+{
+"n": 11985,
+"title": "Fields: stored page numbers ignore hidden text and field codes shown in the editor (#9899)",
+"state": "MERGED"
+},
+{
+"n": 11986,
+"title": "compare: refuse originals under enforced tracked-changes protection (#11181)",
+"state": "MERGED"
+},
+{
+"n": 11988,
+"title": "File \u203a Info: the word count is the one the status bar shows (#11941)",
+"state": "MERGED"
+},
+{
+"n": 11993,
+"title": "Fields: show date and time for US English CREATEDATE and SAVEDATE (#11983)",
+"state": "MERGED"
+},
+{
+"n": 11999,
+"title": "Layout: keep the full height of a line shared through consecutive hidden marks (#7834)",
+"state": "MERGED"
+},
+{
+"n": 12006,
+"title": "Comments: nested and overlapping comments shade their own ranges, not the paragraph from its start (#11673)",
+"state": "MERGED"
+},
+{
+"n": 12012,
+"title": "Repeat and macros: discard failed commands from the recording (#11778)",
+"state": "MERGED"
+},
+{
+"n": 12016,
+"title": "Track Changes: record inline field insertions and restore replaced text on rejection (#11824)",
+"state": "MERGED"
+},
+{
+"n": 12019,
+"title": "Save: preserve the active document's save metadata on export (#12013)",
+"state": "MERGED"
+},
+{
+"n": 12032,
+"title": "Clarify the AutoFit and float gap history and test the half-point limits (#9142)",
+"state": "MERGED"
+},
+{
+"n": 12036,
+"title": "References: a REF to a bookmark holding an equation keeps its result",
+"state": "MERGED"
+},
+{
+"n": 12070,
+"title": "Templates: refresh creation dates and summary fields in new documents (#8386)",
+"state": "MERGED"
+},
+{
+"n": 12073,
+"title": "Multilevel List: add padded decimal and statute-style heading presets (#7015)",
+"state": "MERGED"
+},
+{
+"n": 12074,
+"title": "Tables: Left and Right no longer bounce between cells at right-to-left text (#10905)",
+"state": "MERGED"
+},
+{
+"n": 12084,
+"title": "Selection: skip the page scan for local text highlights (#11797)",
+"state": "MERGED"
+},
+{
+"n": 12085,
+"title": "Typing: avoid rescanning the story for each new paragraph (#3973)",
+"state": "MERGED"
+},
+{
+"n": 12088,
+"title": "fix: Inspect Document's Remove All is one undo step (#12080)",
+"state": "MERGED"
+},
+{
+"n": 12091,
+"title": "Find the first and last caret positions without scanning the whole story (#12082)",
+"state": "MERGED"
+},
+{
+"n": 12093,
+"title": "Edit shadows and glows in the Format Shape pane (#6644)",
+"state": "MERGED"
+},
+{
+"n": 12095,
+"title": "Limit pointer object searches to the page under the pointer (#7960)",
+"state": "MERGED"
 }
 ]

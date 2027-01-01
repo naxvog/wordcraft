@@ -2823,5 +2823,95 @@
 "n": 12095,
 "title": "Limit pointer object searches to the page under the pointer (#7960)",
 "state": "MERGED"
+},
+{
+"n": 4636,
+"title": "Engine: guard Session::run's pre-checks and after-command hooks (#3721)",
+"state": "MERGED"
+},
+{
+"n": 801,
+"title": "Equations: laid out and edited in place with equaSHion",
+"state": "CLOSED"
+},
+{
+"n": 1413,
+"title": "Ask Agent: hand a selection and an instruction to your own agent",
+"state": "CLOSED"
+},
+{
+"n": 1588,
+"title": "Localize checker findings and citation labels after catalog cutover",
+"state": "MERGED"
+},
+{
+"n": 3127,
+"title": "#2895: add Catalan spelling and suggestions",
+"state": "CLOSED"
+},
+{
+"n": 3222,
+"title": "Page break: Mod+Enter at paragraph end moves the caret to the new page",
+"state": "CLOSED"
+},
+{
+"n": 4655,
+"title": "DOCX: bound chart and SmartArt input work across sizes (#3728)",
+"state": "CLOSED"
+},
+{
+"n": 4781,
+"title": "DOCX: preserve settings safely across namespace aliases (#3626)",
+"state": "CLOSED"
+},
+{
+"n": 4786,
+"title": "DOCX: reuse namespace lookups within unchanged scopes",
+"state": "CLOSED"
+},
+{
+"n": 4849,
+"title": "DOCX: avoid repeated picture-name collision searches",
+"state": "CLOSED"
+},
+{
+"n": 6084,
+"title": "Equations: a script on a script prints back the same in linear text (#6075)",
+"state": "MERGED"
+},
+{
+"n": 6236,
+"title": "#6229: a number is one item in the linear format",
+"state": "MERGED"
+},
+{
+"n": 6453,
+"title": "#1534: more preset shapes and picture fills (#2393 on current main)",
+"state": "CLOSED"
+},
+{
+"n": 7732,
+"title": "feat: add native modal text editing through external Neovim",
+"state": "CLOSED"
+},
+{
+"n": 10174,
+"title": "fix(engine): normalize unreadable dark-mode text colors on paste (#8207)",
+"state": "MERGED"
+},
+{
+"n": 10885,
+"title": "Report a style's pagination, borders and shading in styles.manage",
+"state": "CLOSED"
+},
+{
+"n": 11758,
+"title": "Insert Picture: refuse a picture inside content locked against editing, collapsed caret included",
+"state": "MERGED"
+},
+{
+"n": 12188,
+"title": "Clipboard: pasting into another open document keeps tracked changes and cell merges (#10999)",
+"state": "CLOSED"
 }
 ]

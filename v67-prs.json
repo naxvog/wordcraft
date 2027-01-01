@@ -16920,9 +16920,11 @@
 "title": "Caret: skip hidden text when moving and selecting by word or sentence",
 "author": "codeiou",
 "draft": false,
-"head": "a10ff331cf51d0cec8d931baa06152de4cb78fb0",
+"head": "682ed5f2d0e45f4651407e39869cb2917f3ede3e",
 "mine": false,
-"conflicts": [],
+"conflicts": [
+"crates/engine/src/session/run.rs"
+],
 "render": false,
 "stale": []
 },

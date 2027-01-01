@@ -158,9 +158,7 @@
 "mine": true,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 12209,
@@ -1695,9 +1693,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 2128,
@@ -2248,9 +2244,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 2393,
@@ -2576,9 +2570,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 2493,
@@ -3073,7 +3065,7 @@
 "title": "#2532: keep imported picture soft edges",
 "author": "OPUZZLES",
 "draft": false,
-"head": "6142d5015100cf8e95d175c8a7e54f4f7f06c89c",
+"head": "ab6f455139a5c9874b0f624b8f9f97432033160e",
 "mine": false,
 "conflicts": [],
 "render": true,
@@ -4220,9 +4212,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 3465,
@@ -4244,9 +4234,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 3473,
@@ -4323,9 +4311,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 3520,
@@ -4698,9 +4684,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 4045,
@@ -5734,9 +5718,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 4661,
@@ -6162,11 +6144,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits",
-"measured with its own craft-libs pins",
-"main changed flow.rs"
-]
+"stale": []
 },
 {
 "n": 4795,
@@ -6177,9 +6155,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 4797,
@@ -6190,9 +6166,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 4807,
@@ -6385,7 +6359,7 @@
 "title": "Handle secondary bibliography sources and quoted citation tags (#4851)",
 "author": "OPUZZLES",
 "draft": false,
-"head": "cdbb86ebf73d249af43899ea5676a6a1bfce5ae2",
+"head": "a5004d5b87da4c970c89e1b35f38fa0d1a55ca82",
 "mine": false,
 "conflicts": [],
 "render": false,
@@ -6775,9 +6749,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 5061,
@@ -7565,9 +7537,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 5307,
@@ -7854,9 +7824,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 5454,
@@ -7867,9 +7835,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 5461,
@@ -8573,11 +8539,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits",
-"measured with its own craft-libs pins",
-"main changed ctx.rs, flow.rs, para.rs \u2026"
-]
+"stale": []
 },
 {
 "n": 5893,
@@ -8613,9 +8575,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 5986,
@@ -9120,9 +9080,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 6220,
@@ -9488,9 +9446,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 6425,
@@ -9814,9 +9770,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 6580,
@@ -11173,11 +11127,9 @@
 "title": "#7847: Redo history list beside Redo, and edit.redoTo",
 "author": "RickiNano",
 "draft": false,
-"head": "2435b6540aa17d9f0a0aa49fd2386607744214e0",
+"head": "333cdebd8544811c4d9fb7506ce62ff285813764",
 "mine": false,
-"conflicts": [
-"crates/engine/src/session/run.rs"
-],
+"conflicts": [],
 "render": false,
 "stale": []
 },
@@ -11215,9 +11167,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 8007,
@@ -11436,9 +11386,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 8164,
@@ -11895,9 +11843,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 9121,
@@ -12191,9 +12137,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 10064,
@@ -13380,9 +13324,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 11158,
@@ -13571,9 +13513,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 11236,
@@ -14147,9 +14087,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 11584,
@@ -14230,9 +14168,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 11637,
@@ -14433,9 +14369,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 11702,
@@ -14550,9 +14484,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 11789,
@@ -14587,9 +14519,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 11800,
@@ -14971,9 +14901,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 11982,
@@ -15121,9 +15049,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 12023,
@@ -15220,9 +15146,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 12041,
@@ -15269,9 +15193,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 12049,
@@ -15282,9 +15204,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 12056,
@@ -15295,9 +15215,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 12065,
@@ -15921,9 +15839,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 12264,
@@ -16293,9 +16209,7 @@
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": [
-"new commits"
-]
+"stale": []
 },
 {
 "n": 12370,
@@ -16337,11 +16251,13 @@
 "title": "Layout: stack paragraphs sharing a text frame in a table cell",
 "author": "codeiou",
 "draft": false,
-"head": "bdddccf2b3bb969fbb35847c409a55021c735743",
+"head": "8efe3788c3a2273cb29edafe244cfebc59e6ec35",
 "mine": false,
 "conflicts": [],
 "render": true,
-"stale": []
+"stale": [
+"new commits"
+]
 },
 {
 "n": 12383,
@@ -17318,7 +17234,7 @@
 "title": "Borders and Shading: apply to the selected cells or the table (#2428)",
 "author": "RickiNano",
 "draft": false,
-"head": "c47321ba92c61e0488489d63728e30909fa48145",
+"head": "b84d2179dc6faf26309b24a98a66189033857a65",
 "mine": false,
 "conflicts": [],
 "render": false,
